@@ -2,20 +2,27 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://maps.google.com https://www.google.com https://www.google.com.ar; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Palacio Studio">
+<meta property="og:title" content="Tarjeta Palacio Studio · Palacio Studio">
+<meta property="og:description" content="Tarjeta Palacio Studio de Palacio Studio: cada turno suma un sello y te llevás premios.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Tarjeta de cliente de Palacio Studio: cada turno suma un sello y te llevás premios.">
+<meta name="description" content="Tarjeta Palacio Studio de Palacio Studio: cada turno suma un sello y te llevás premios.">
 <meta name="theme-color" content="#0E0E0E">
 <meta name="robots" content="noindex">
-<title>Tarjeta de cliente · Palacio Studio</title>
+<title>Tarjeta Palacio Studio · Palacio Studio</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Montserrat:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 
 :root{
   --d0:2.05s;
-  --oscuro:#0E0E0E; --acento:#8C8270; --fondo:#F4F1EC; --papel:#FAF9F6; --texto:#1B1A18; --suave:#767471; --resalte:#D6CEBD; --serif:"Bodoni Moda", Didot, "Bodoni 72", Georgia, serif; --sans:"Montserrat", system-ui, sans-serif;
+  --oscuro:#0E0E0E; --acento:#8C8270; --fondo:#F4F1EC; --papel:#FAF9F6; --texto:#1B1A18; --suave:#767471; --resalte:#D6CEBD; --serif:"Cinzel", "Trajan Pro", Georgia, serif; --sans:"Montserrat", system-ui, sans-serif; --cursiva:"Great Vibes", "Snell Roundhand", cursive; --cursiva-estilo:normal; --cursiva-peso:400; --serif-esc:1.12; --tv-serif-esc:1.12; --tv-serif-ls:.06em;
   --line:color-mix(in srgb, var(--texto) 16%, transparent);
   --tv-acento:var(--acento); --tv-oscuro:var(--oscuro); --tv-papel:var(--papel); --tv-texto:var(--texto); --tv-resalte:var(--resalte); --tv-serif:var(--serif); --tv-sans:var(--sans);
   color-scheme:light;
@@ -25,7 +32,7 @@
 .tv-card{position:relative; display:block; width:100%; aspect-ratio:1.6; container-type:inline-size; border-radius:4.4% / 7.04%; overflow:hidden; box-shadow:0 22px 40px -20px rgba(0,0,0,.55), 0 2px 8px rgba(0,0,0,.14); -webkit-user-select:none; user-select:none}
 .tv-front, .tv-back{position:absolute; inset:0; overflow:hidden; --tv-bg:var(--tv-card, var(--tv-papel)); --tv-ink:var(--tv-acento); --tv-txt:var(--tv-texto); --tv-t2:#fff; --tv-d1:var(--tv-oscuro); --tv-d2:#fff}
 .tv-oscuro{--tv-bg:var(--tv-card, var(--tv-oscuro)); --tv-ink:var(--tv-resalte); --tv-txt:var(--tv-resalte); --tv-t2:color-mix(in srgb, var(--tv-ink) 22%, var(--tv-bg)); --tv-d1:var(--tv-bg); --tv-d2:color-mix(in srgb, var(--tv-ink) 80%, #fff)}
-.tv-front{background:var(--tv-bg)}
+.tv-front{background:var(--tv-tex, none) center / cover, var(--tv-bg)}
 /* adornos */
 .tv-toldo{position:absolute; top:0; left:0; right:0; height:7cqw; display:flex}
 .tv-toldo i{flex:1; border-radius:0 0 999px 999px; background:var(--tv-ink)}
@@ -137,7 +144,7 @@
 .tv-logo.entero img, .tv-blogo.entero img{width:84%; height:84%; object-fit:contain}
 .tv-logo.compuesto, .tv-blogo.compuesto{background:transparent}
 .tv-ini{font-family:var(--tv-serif); font-size:14cqw; line-height:1; color:var(--tv-acento)}
-.tv-nom{position:absolute; left:37cqw; right:3cqw; top:12.4cqw; font-family:var(--tv-serif); font-size:calc(4.8cqw * var(--tv-serif-esc, 1)); line-height:1.1; color:var(--tv-txt); text-align:center; text-transform:var(--tv-serif-tt, uppercase); letter-spacing:var(--tv-serif-ls, .05em); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.tv-nom{position:absolute; left:37cqw; right:3cqw; top:12.4cqw; font-family:var(--tv-serif); font-size:max(2.4cqw, min(calc(4.8cqw * var(--tv-serif-esc, 1)), calc(60cqw / (var(--tv-n, 10) * .86)))); line-height:1.1; color:var(--tv-txt); text-align:center; text-transform:var(--tv-serif-tt, uppercase); letter-spacing:var(--tv-serif-ls, .05em); white-space:nowrap; overflow:hidden; text-overflow:ellipsis} /* se achica según el largo del nombre para que entre entero */
 .tv-b-damero .tv-nom, .tv-b-marco .tv-nom{top:10.6cqw}
 .tv-stamps{position:absolute; left:37.2cqw; width:58.5cqw; top:39.5cqw; transform:translate(var(--tv-sx, 0cqw), calc(-50% + var(--tv-sy, 0cqw))); display:grid; justify-content:center; gap:3.1cqw 1.8cqw}
 /* logo grande arriba (para logos tipo firma) */
@@ -257,6 +264,28 @@
 .tv-an-adorno .tv-orbita .d, .tv-an-adorno .tv-toldo i:nth-child(odd){animation:tv-tw 2.8s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){ .tv-st.anim, .tv-st.anim.on svg, .tv-st.pop{animation:none; opacity:1; transform:none} .tv-st.gift svg, .tv-destellos .d, .tv-acab-holografico{animation:none} .tv-pasada, .tv-chispas{display:none} .tv-an-sellos .tv-st.on::after{display:none} .tv-an-adorno *{animation:none!important} }
 
+/* texturas de la tarjeta y adornos nuevos (15/12/2026) */
+.tv-doble{position:absolute; inset:2.6cqw; border:.32cqw solid var(--tv-ink); border-radius:2.4cqw; pointer-events:none; opacity:.9}
+.tv-doble::after{content:""; position:absolute; inset:1.1cqw; border:.16cqw solid var(--tv-ink); border-radius:1.6cqw; opacity:.8}
+.tv-b-doble .tv-nom{top:10.6cqw}
+.tv-b-doble.tv-centro .tv-stamps{top:45.4cqw; gap:2.6cqw 2.2cqw}
+.tv-hojas{position:absolute; width:17cqw; height:17cqw; color:var(--tv-ink); opacity:.75; pointer-events:none}
+.tv-hojas svg{width:100%; height:100%}
+.tv-hojas.a{left:1.6cqw; bottom:1.6cqw}
+.tv-hojas.b{right:1.6cqw; top:1.6cqw; transform:rotate(180deg)}
+
+/* adornos de línea (ORN) */
+.tv-o{position:absolute; width:15cqw; height:15cqw; color:var(--tv-ink); opacity:.78; pointer-events:none; z-index:0}
+.tv-o svg{display:block; width:100%; height:100%; overflow:visible}
+.tv-o.o-tl{left:2.2cqw; top:2.2cqw} .tv-o.o-tr{right:2.2cqw; top:2.2cqw} .tv-o.o-bl{left:2.2cqw; bottom:2.2cqw} .tv-o.o-br{right:2.2cqw; bottom:2.2cqw}
+.tv-o.o-sx{transform:scaleX(-1)} .tv-o.o-sy{transform:scaleY(-1)} .tv-o.o-sxy{transform:scale(-1, -1)}
+.tv-o.o-arr, .tv-o.o-aba{left:50%; width:46cqw; height:2.8cqw; margin-left:-23cqw} .tv-o.o-arr{top:1.8cqw} .tv-o.o-aba{bottom:1.8cqw}
+.tv-o-laurel{width:19cqw; height:19cqw} .tv-o-flor{width:17cqw; height:17cqw; opacity:.6} .tv-o-palma{width:22cqw; height:22cqw; opacity:.5} .tv-o-luna, .tv-o-constelacion{width:14cqw; height:14cqw}
+.tv-o-eucalipto{width:10cqw; height:17cqw; top:0 !important; opacity:.7} .tv-o-corchetes{width:9cqw; height:9cqw} .tv-o-sol{width:16cqw; height:16cqw}
+.tv-o-portal{width:auto; height:auto; position:absolute; inset:2.8cqw 7cqw 2.4cqw; border:max(1px, .3cqw) solid var(--tv-ink); border-radius:50% 50% 1.8cqw 1.8cqw / 30% 30% 1.8cqw 1.8cqw; opacity:.75; pointer-events:none}
+.tv-o-portal::after{content:""; position:absolute; inset:1cqw; border:max(1px, .15cqw) solid var(--tv-ink); border-radius:inherit; opacity:.7}
+.tv-o-puntillado{width:auto; height:auto; position:absolute; inset:2.4cqw; border:max(2px, .6cqw) dotted var(--tv-ink); border-radius:2.6cqw; opacity:.6; pointer-events:none}
+
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0}
@@ -315,7 +344,7 @@ html:not(.modo-mi) .solo-mi{display:none!important}
 .how{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px}
 .how li{display:flex; gap:12px; align-items:flex-start; font-size:15.5px}
 .how b{flex:none; width:28px; height:28px; border-radius:50%; background:var(--oscuro); color:var(--papel); display:flex; align-items:center; justify-content:center; font-size:14px; padding-top:2px}
-h2{font-family:var(--serif); font-weight:400; font-size:26px; margin:0 0 4px; line-height:1.15}
+h2{font-family:var(--serif); font-weight:400; font-size:calc(28px * var(--serif-esc, 1)); margin:0 0 4px; line-height:1.15}
 .sub{margin:0 0 14px; color:var(--suave); font-size:14.5px}
 .form{display:grid; gap:13px}
 .form label, .lbl{display:grid; gap:5px; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--suave)}
@@ -383,6 +412,7 @@ h2{font-family:var(--serif); font-weight:400; font-size:26px; margin:0 0 4px; li
 .tr-hole{position:fixed; inset:0; z-index:120; overflow:hidden; pointer-events:none}
 .tr-hole i{position:absolute; left:50%; top:50%; width:0; height:0; border-radius:50%; transform:translate(-50%, -50%); box-shadow:0 0 0 150vmax var(--oscuro)}
 html.tr-sigue, html.tr-sigue body{background:var(--oscuro)}
+/* Bienvenida (splash) de las páginas públicas: la usan la tarjeta y el sitio (sitio.html). */
 /* bienvenida */
 .splash{position:fixed; inset:0; z-index:100; background:var(--oscuro); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; cursor:pointer}
 .splash.sale{animation:sp-out .35s ease forwards}
@@ -676,19 +706,26 @@ html.sp-vuela .flip{visibility:hidden}
 .sp-marco::before{content:""; position:absolute; inset:12%; border-radius:50%; border:3px solid color-mix(in srgb, var(--resalte) 70%, transparent); background:radial-gradient(circle at 30% 26%, rgba(255,255,255,.2), rgba(255,255,255,0) 55%); opacity:0; animation:sp-in .6s ease 1.1s forwards}
 .sp-marco .sp-logo{position:relative; width:62%; height:62%; transform:none; opacity:0; animation:sp-nitido .8s cubic-bezier(.2,.7,.3,1) 1.15s forwards} .sp-marco .sp-logo.firma{width:70%; height:auto; max-height:46%} .sp-marco .sp-logo.ini{font-size:min(84px, 20vw)}
 .sp-espejo .sp-sub{margin-top:30px; animation-delay:1.75s}
+
 /* Decoración de las páginas públicas (la de la tarjeta y la del menú): fondo del encabezado,
    borde de abajo, detalles que se mueven, color del encabezado y cómo entra el contenido.
    Lo elige el TarjetaEditor (Diseño → Decoración de la página) y vale igual para las dos. */
 /* decoraciones de la página: fondo, borde del encabezado y detalles del encabezado */
 /* el fondo del encabezado se mete 3px abajo del borde dibujado: así no queda una rayita entre los dos (redondeo de píxeles en el celular) */
-.hero{background:var(--hero-img, linear-gradient(var(--hero, var(--oscuro)), var(--hero, var(--oscuro)))) top / 100% calc(100% - var(--corte-h, 40px) + 3px) no-repeat}
+.hero{background:var(--hero-img, linear-gradient(var(--hero, var(--oscuro)), var(--hero, var(--oscuro)))) top / 100% 100% no-repeat, var(--hero-fin, var(--hero, var(--oscuro)))}
+html.corte-sin-mascara .hero{background:var(--hero-img, linear-gradient(var(--hero, var(--oscuro)), var(--hero, var(--oscuro)))) top / 100% calc(100% - var(--corte-h, 40px) + 3px) no-repeat}
+.hero.con-mascara .wave{fill:transparent}
+.hero.con-mascara .corte-feston, .hero.con-mascara .corte-nubes{background:none}
+.wave .linea{fill:none; stroke:var(--hd, var(--resalte)); stroke-width:3; stroke-linecap:round}
+.wave .linea.gruesa{stroke-width:7} .wave .linea.punteada{stroke-width:5; stroke-dasharray:1 9}
+.wave .linea.l2{transform:translateY(-8px); stroke-width:2; opacity:.75}
 .hero .wave, .hero > [class^="corte-"]{position:relative; z-index:1}
 .hero > :not(.hdeco){position:relative; z-index:1}
 .wave{fill:var(--hero-fin, var(--hero, var(--oscuro)))}
-.wave .w2{fill:color-mix(in srgb, var(--hero-fin, var(--hero, var(--oscuro))) 40%, var(--fondo))}
+.wave .w2{fill:color-mix(in srgb, var(--fondo) 62%, transparent)}
 .corte-feston{display:block; height:16px; margin:20px -16px 0; background:radial-gradient(circle at 50% 0, var(--hero-fin, var(--hero, var(--oscuro))) 11px, transparent 11.5px) 0 0 / 22px 16px repeat-x}
 .corte-nubes{display:block; height:26px; margin:20px -16px 0; background:radial-gradient(circle at 50% 0, var(--hero-fin, var(--hero, var(--oscuro))) 16px, transparent 16.5px) 0 0 / 48px 26px repeat-x, radial-gradient(circle at 50% 0, var(--hero-fin, var(--hero, var(--oscuro))) 10px, transparent 10.5px) 24px 0 / 48px 20px repeat-x}
-.corte-toldo{display:flex; height:24px; margin:20px -16px 0}
+.corte-toldo{display:flex; height:24px; margin:20px -16px 0; background:var(--fondo)}
 .corte-toldo i{flex:1; border-radius:0 0 999px 999px; background:var(--acento)}
 .corte-toldo i:nth-child(even){background:var(--papel)}
 .corte-recto{display:block; height:28px}
@@ -814,6 +851,272 @@ html.bot-rectos .resena-btn, html.bot-rectos .resena-est{border-radius:6px}
 @media (prefers-reduced-motion: reduce){ .resena, .resena-btn, .resena-btn::after, .resena-est svg, .resena-ir, .resena.abierta .resena-ya{animation:none} .resena-btn::after{display:none} }
 
 
+/* texturas en el encabezado (15/12/2026): claro = letras oscuras, oscuro = letras claras */
+html.enc-tx .hero{background-image:var(--hero-velo, none), var(--hero-img); background-size:auto; background-repeat:repeat; background-position:center top; background-color:var(--hero-fin)}
+html.enc-tx.corte-sin-mascara .hero{background-size:auto; background-repeat:repeat}
+html.enc-txclaro{--hero-txt:var(--texto); --hero-tag:var(--texto); --hero-baj:var(--texto); --hd:var(--acento); --hero-velo:radial-gradient(70% 62% at 50% 52%, rgba(255,255,255,.62), rgba(255,255,255,.18) 62%, rgba(255,255,255,0) 100%)}
+html.enc-txosc{--hero-txt:#fff; --hero-tag:var(--resalte); --hero-baj:color-mix(in srgb, #fff 88%, transparent); --hd:var(--resalte); --hero-velo:radial-gradient(70% 62% at 50% 52%, rgba(0,0,0,.42), rgba(0,0,0,.12) 62%, rgba(0,0,0,0) 100%)}
+/* detalles: marco doble, arco y ramitas (estética «palacio») */
+.hd-marco{position:absolute; inset:12px 12px 8px; border:1.4px solid color-mix(in srgb, var(--hd, var(--resalte)) 85%, transparent); border-radius:22px}
+.hd-marco::after{content:""; position:absolute; inset:6px; border:.8px solid color-mix(in srgb, var(--hd, var(--resalte)) 60%, transparent); border-radius:17px}
+.hd-arco{position:absolute; left:50%; top:10px; width:min(300px, 76%); height:calc(100% - 4px); transform:translateX(-50%); border:1.4px solid color-mix(in srgb, var(--hd, var(--resalte)) 85%, transparent); border-bottom:0; border-radius:999px 999px 0 0}
+.hd-arco::after{content:""; position:absolute; inset:7px 7px 0; border:.8px solid color-mix(in srgb, var(--hd, var(--resalte)) 55%, transparent); border-bottom:0; border-radius:999px 999px 0 0}
+.hd-rama{position:absolute; width:min(90px, 22vw); height:min(90px, 22vw); color:var(--hd, var(--resalte)); opacity:.55}
+.hd-rama svg{width:100%; height:100%}
+.hd-rama.a{left:6px; bottom:14px}
+.hd-rama.b{right:6px; top:8px; transform:rotate(180deg)}
+.hd-rama.c{right:12%; bottom:20px; width:min(60px, 14vw); height:min(60px, 14vw); transform:scaleX(-1); opacity:.5}
+em.cur{font-family:var(--cursiva, var(--serif)); font-style:var(--cursiva-estilo, italic); font-weight:var(--cursiva-peso, 400); text-transform:none; letter-spacing:0; font-size:calc(1.18em * var(--cursiva-esc, 1)); line-height:1; display:inline-block}
+.hd-o{position:absolute; width:min(120px, 22vw); height:min(120px, 22vw); color:var(--hd, var(--resalte)); opacity:.72}
+.hero > .tf-nav-btn{position:absolute; z-index:5}
+.hd-o svg{display:block; width:100%; height:100%; overflow:visible}
+.hd-o.o-tl{left:10px; top:10px} .hd-o.o-tr{right:10px; top:10px} .hd-o.o-bl{left:10px; bottom:10px} .hd-o.o-br{right:10px; bottom:10px}
+.hd-o.o-sx{transform:scaleX(-1)} .hd-o.o-sy{transform:scaleY(-1)} .hd-o.o-sxy{transform:scale(-1, -1)}
+.hd-o.o-arr{display:none} .hd-o.o-aba{left:50%; bottom:8px; width:min(300px, 70vw); height:18px; transform:translateX(-50%) scaleY(-1)}
+.hd-o-corchetes{width:min(64px, 16vw); height:min(64px, 16vw)} .hd-o-eucalipto{width:min(70px, 16vw); height:min(118px, 28vw); top:0 !important}
+.hd-o-palma, .hd-o-flor{opacity:.5; width:min(150px, 32vw); height:min(150px, 32vw)}
+.hd-o-portal{height:auto; position:absolute; left:50%; top:12px; bottom:0; width:min(340px, 80%); transform:translateX(-50%); border:1.4px solid color-mix(in srgb, var(--hd, var(--resalte)) 85%, transparent); border-bottom:0; border-radius:999px 999px 0 0}
+.hd-o-portal::after{content:""; position:absolute; inset:8px 8px 0; border:1px dashed color-mix(in srgb, var(--hd, var(--resalte)) 55%, transparent); border-bottom:0; border-radius:inherit}
+.hd-o-puntillado{width:auto; height:auto; position:absolute; inset:12px 12px 6px; border:3px dotted color-mix(in srgb, var(--hd, var(--resalte)) 70%, transparent); border-radius:20px}
+@media (min-width:900px){ .hd-o{width:150px; height:150px} .hd-o-palma, .hd-o-flor{width:190px; height:190px} }
+/* páginas cortas: el pie queda abajo de todo (en compu o tablet) */
+body{min-height:100vh; min-height:100dvh; display:flex; flex-direction:column}
+/* una palabra muy larga (o un texto sin espacios) corta en renglones y nunca se sale de la pantalla */
+body{overflow-wrap:break-word}
+h1, h2, h3, h4, p, li, dd, dt, figcaption, blockquote, small, summary, label, .hero p, .caja{overflow-wrap:anywhere}
+body > .foot{margin-top:auto}
+body > main, body > .foot{width:100%; box-sizing:border-box}
+
+/* ===== Encabezado estándar (16/12/2026): el mismo en Inicio, Servicios, Tarjeta, Turnos y Mayoristas =====
+   Mismo alto (--enc-alto), mismo logo (--enc-logo × el tamaño elegido), mismos títulos y botones.
+   El contenido arranca siempre a la misma altura; lo que sobra queda abajo, antes del borde. */
+:root{--enc-logo:120px; --enc-alto:430px; --enc-btn:42px; --pag-ancho:760px} /* --pag-ancho: el ancho del contenido (Inicio, Servicios, Turnos) */
+html.enc-a-compacto{--enc-alto:350px} html.enc-a-alto{--enc-alto:500px} html.enc-a-auto{--enc-alto:0px}
+.hero{display:flex; flex-direction:column; align-items:center; box-sizing:border-box; min-height:var(--enc-alto); padding:28px 16px 0}
+.hero::after{content:""; order:1; flex:1 0 18px}
+.hero > .wave, .hero > [class^="corte-"]{order:2; align-self:stretch; width:auto; max-width:none; margin-inline:-16px} /* (sin tope: el borde llega de punta a punta) */
+.hero > .wave{margin-top:0} .hero > [class^="corte-"]{margin-top:0}
+.hero > *{max-width:100%}
+.hero .logo, .hero .logo-ini{width:calc(min(var(--enc-logo), 32vw) * var(--logo-tam, 1)); height:calc(min(var(--enc-logo), 32vw) * var(--logo-tam, 1)); margin:0 auto; flex:none; box-sizing:border-box}
+.hero .logo.firma{width:calc(min(var(--enc-logo) * 2.35, 72vw) * var(--logo-tam, 1)); height:auto; max-height:calc(var(--enc-logo) * 1.1 * var(--logo-tam, 1))}
+.hero .logo-ini{font-size:calc(min(var(--enc-logo), 32vw) * .45 * var(--logo-tam, 1))}
+.hero .tagline{margin:14px auto 0; font-size:12.5px; font-weight:600; letter-spacing:.16em; line-height:1.3}
+.hero h1{margin:6px auto 0; font-size:calc(clamp(30px, 8.5vw, 44px) * var(--serif-esc, 1)); line-height:1.08; max-width:18ch; text-wrap:balance}
+.hero p.baj{margin:10px auto 0; max-width:34ch; font-size:15.5px; font-weight:300; line-height:1.4; text-wrap:balance}
+/* botones del encabezado: todos del mismo tamaño */
+.hero .hero-turno, .hero .hero-menu, .hero .hero-fotos, .hero .hero-cta{box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; gap:8px; height:var(--enc-btn); padding:0 18px; font-size:14.5px; font-weight:700; letter-spacing:.03em; line-height:1; white-space:nowrap; border-width:1.5px; border-style:solid}
+.hero .hero-turno{border-color:transparent}
+.hero .hero-turno svg, .hero .hero-menu svg, .hero .hero-fotos svg, .hero .hero-cta svg{width:18px; height:18px; margin:0; flex:none}
+.hero > .hero-turno, .hero > .hero-menu, .hero > .hero-cta{margin:16px auto 0}
+.hero > .hero-acc{margin-top:16px}
+.hero > .hero-acc + .hero-turno{margin-top:10px}
+/* el menú «compacto» sigue siendo una franja baja */
+html.mn-c-compacta .hero{min-height:0; display:grid}
+html.mn-c-compacta .hero::after{display:none}
+html.mn-c-compacta .hero > .wave, html.mn-c-compacta .hero > [class^="corte-"]{margin-top:18px}
+@media (min-width:900px){ :root{--enc-logo:128px} .hero h1{max-width:24ch} .hero p.baj{max-width:52ch} }
+
+/* ===== Forma de los botones (Diseño → Botones), igual en todas las páginas =====
+   Redondeados = esquinas suaves · Píldora = bien redondos · Rectos = casi en ángulo. (La fila de páginas tiene su propia forma.) */
+:root{--bot-r:12px} html.bot-pildora{--bot-r:999px} html.bot-rectos{--bot-r:4px}
+html .hero .hero-turno, html .hero .hero-menu, html .hero .hero-fotos, html .hero .hero-cta, html .btn, html .boton, html .send, html .ver-mia, html .ya a,
+html .fila-fotos button, html .foot-links a, html .car-bar, html .car-env, html .hero-pres .btn{border-radius:var(--bot-r)}
+/* distancia estándar del final del encabezado (o de la fila de páginas) a lo primero de la página: la de Servicios */
+:root{--pag-sep:40px}
+body > main, #main{padding-top:var(--pag-sep)}
+body > main > div:empty{display:none}        /* (un contenedor vacío sumaba un hueco de más en Servicios) */
+body > main > .flip{margin-top:0}
+/* fotos (Diseño → Fotos): tamaño, forma y tamaño de los carretes, iguales en todas las páginas */
+html.fa-cuadrada{--foto-ar:1 / 1; --banda-ar:1 / 1} html.fa-vertical{--foto-ar:3 / 4; --banda-ar:4 / 5} html.fa-panoramica{--foto-ar:16 / 9; --banda-ar:16 / 6} html.fa-horizontal{--foto-ar:4 / 3; --banda-ar:16 / 7}
+html.fg-chica{--ft-col:.55fr; --foto-max:240px} html.fg-mediana{--ft-col:1fr; --foto-max:420px} html.fg-grande{--ft-col:1.6fr; --foto-max:620px} html.fg-completa{--ft-col:1fr; --foto-max:100%}
+html.cg-chico{--car-w:min(46%, 220px); --fila-w:96px} html.cg-mediano{--car-w:min(64%, 320px); --fila-w:112px} html.cg-grande{--car-w:min(78%, 420px); --fila-w:132px} html.cg-entero{--car-w:100%; --fila-w:180px}
+html.fa-cuadrada{--fila-ar:1 / 1} html.fa-vertical{--fila-ar:3 / 4} html.fa-panoramica{--fila-ar:4 / 3}
+html.enc-txclaro .hero .hero-turno{background:var(--acento); color:var(--papel)}   /* «Pedir turno» legible sobre mármol y texturas claras */
+
+/* Navegación entre páginas del sitio (nav.js): fila de botones arriba del encabezado y transición */
+.tf-nav{position:relative; z-index:3; display:flex; gap:6px; justify-content:center; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin:-10px -16px 16px; padding:2px 16px 4px; grid-column:1 / -1}
+.tf-nav::-webkit-scrollbar{display:none}
+.tf-nav a{flex:none; color:inherit; text-decoration:none; font-family:var(--sans); font-size:13.5px; font-weight:650; letter-spacing:.02em; padding:7px 14px 6px; border-radius:999px; border:1px solid color-mix(in srgb, currentColor 32%, transparent); background:color-mix(in srgb, currentColor 6%, transparent); transition:background .2s, color .2s, border-color .2s; white-space:nowrap}
+.tf-nav a:hover{background:color-mix(in srgb, currentColor 14%, transparent)}
+.tf-nav{--nv-on:var(--resalte); --nv-on-t:var(--oscuro)}
+.tf-nav a{position:relative; overflow:hidden; transition:background .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s, background-size .3s}
+.tf-nav a.on{background:var(--nv-on); color:var(--nv-on-t); border-color:var(--nv-on)}
+.tf-nav a{border-radius:var(--bot-r, 999px)} /* sigue la forma de los botones (Diseño → Botones) */
+@media (max-width:520px){ .tf-nav{justify-content:flex-start} }
+.tf-tr{position:fixed; inset:0; z-index:130; pointer-events:none; overflow:hidden}
+.tf-tr i{position:absolute; left:var(--x, 50%); top:var(--y, 50%); width:0; height:0; border-radius:50%; transform:translate(-50%, -50%); background:var(--oscuro)}
+.tf-tr.cierra i{animation:tf-cierra .45s cubic-bezier(.6,0,.4,1) forwards}
+.tf-tr.abre{background:transparent}
+.tf-tr.abre i{left:50%; top:50%; width:0; height:0; background:transparent; box-shadow:0 0 0 150vmax var(--oscuro); animation:tf-abre .8s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes tf-cierra{to{width:300vmax; height:300vmax}}
+@keyframes tf-abre{to{width:170vmax; height:170vmax}}
+@media (prefers-reduced-motion: reduce){ .tf-tr{display:none} }
+
+/* estilos de los botones de páginas (C.pagina.nav) */
+.nv-c-acento{--nv-on:var(--acento); --nv-on-t:var(--papel)} .nv-c-papel{--nv-on:var(--papel); --nv-on-t:var(--texto)} .nv-c-oscuro{--nv-on:var(--oscuro); --nv-on-t:var(--papel)}
+.nv-f-contorno a{background:transparent}
+.nv-f-solida a{background:color-mix(in srgb, currentColor 16%, transparent); border-color:transparent}
+.tf-nav.nv-f-cuadrada a{border-radius:3px}
+.nv-f-texto a, .nv-f-subrayado a{background:none; border-color:transparent; padding-inline:9px}
+.nv-f-texto a.on{background:none; color:inherit; border-color:transparent; text-decoration:underline 2px var(--nv-on); text-underline-offset:6px}
+.tf-nav.nv-f-subrayado a{border-radius:0; border-width:0 0 2px; border-style:solid}
+.nv-f-subrayado a.on{background:none; color:inherit; border-color:var(--nv-on)}
+.nv-f-vidrio a{background:color-mix(in srgb, #fff 14%, transparent); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-color:color-mix(in srgb, #fff 32%, transparent)}
+.nv-e-subir a:is(:hover, :focus-visible, :active){transform:translateY(-2px); box-shadow:0 8px 16px -8px rgba(0,0,0,.45)}
+.nv-e-zoom a:is(:hover, :focus-visible, :active){transform:scale(1.07)}
+.nv-e-linea a::after{content:""; position:absolute; left:50%; right:50%; bottom:3px; height:2px; border-radius:2px; background:currentColor; transition:left .25s, right .25s}
+.nv-e-linea a:is(:hover, :focus-visible, :active)::after{left:12px; right:12px}
+.nv-e-brillo a::before{content:""; position:absolute; top:0; bottom:0; left:-70%; width:45%; background:linear-gradient(100deg, transparent, rgba(255,255,255,.5), transparent); transform:skewX(-20deg); transition:left .7s; pointer-events:none}
+.nv-e-brillo a:is(:hover, :focus-visible, :active)::before{left:140%}
+.nv-e-relleno a:not(.on){background-image:linear-gradient(var(--nv-on), var(--nv-on)); background-size:0 100%; background-repeat:no-repeat}
+.nv-e-relleno a:not(.on):is(:hover, :focus-visible, :active){background-size:100% 100%; color:var(--nv-on-t)}
+.nv-a-izq{justify-content:flex-start} .nv-a-der{justify-content:flex-end} .nv-a-estirar a{flex:1 1 0; text-align:center}
+.nv-t-chico a{font-size:12px; padding:5px 11px 4px} .nv-t-grande a{font-size:15.5px; padding:10px 19px 9px}
+.nv-l-serif a, .nv-x-serif a{font-family:var(--serif); font-weight:400; font-size:15px; letter-spacing:0} .nv-x-mayus a{text-transform:uppercase; letter-spacing:.14em; font-size:11.5px}
+/* dónde van */
+.tf-nav.nv-l-debajo, .tf-nav.nv-l-fija{position:sticky; top:0; z-index:60; margin:0; padding:10px 16px; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px)}
+.tf-nav.nv-l-debajo{background:color-mix(in srgb, var(--fondo) 90%, transparent); color:var(--texto); box-shadow:0 1px 0 color-mix(in srgb, var(--texto) 10%, transparent)}
+.tf-nav.nv-l-fija{background:color-mix(in srgb, var(--oscuro) 92%, transparent); color:var(--papel)}
+.tf-nav.nv-l-abajo{position:fixed; left:0; right:0; bottom:0; z-index:60; margin:0; padding:8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); background:color-mix(in srgb, var(--oscuro) 94%, transparent); color:var(--papel); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); box-shadow:0 -8px 22px -14px rgba(0,0,0,.55)}
+html.nv-abajo body{padding-bottom:calc(62px + env(safe-area-inset-bottom, 0px))}
+.tf-nav.nv-l-abajo a{white-space:normal; line-height:1.15; min-width:0; padding-inline:8px}
+.tf-nav.nv-l-abajo.nv-a-estirar a{padding-inline:3px; font-size:12px; letter-spacing:.02em}
+html.nv-abajo .car-bar, html.nv-abajo .cinta{bottom:calc(70px + env(safe-area-inset-bottom, 0px))}
+.tf-nav.nv-l-menu{position:fixed; top:62px; right:12px; z-index:80; margin:0; padding:10px; display:none; flex-direction:column; align-items:stretch; gap:6px; min-width:210px; max-width:calc(100vw - 24px); max-height:calc(100vh - 80px); overflow:auto; background:color-mix(in srgb, var(--oscuro) 96%, transparent); color:var(--papel); border-radius:18px; box-shadow:0 18px 40px -14px rgba(0,0,0,.6)}
+.tf-nav.nv-l-menu.abierto{display:flex; animation:nv-cae .22s ease-out}
+.tf-nav.nv-l-menu a{text-align:left}
+@keyframes nv-cae{from{opacity:0; transform:translateY(-8px)}}
+.tf-nav-btn{position:absolute; top:12px; right:12px; z-index:5; width:42px; height:42px; padding:0; border-radius:50%; border:1px solid color-mix(in srgb, currentColor 35%, transparent); background:color-mix(in srgb, currentColor 10%, transparent); color:inherit; display:grid; place-items:center; cursor:pointer}
+.tf-nav-btn svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round}
+@media (min-width:900px){ .tf-nav.nv-l-abajo{left:50%; right:auto; transform:translateX(-50%); bottom:14px; border-radius:999px; padding:8px 10px; max-width:calc(100vw - 40px)} html.nv-abajo body{padding-bottom:80px} .tf-nav.nv-l-abajo.nv-a-estirar a{flex:1 1 auto; padding-inline:14px; font-size:13px} }
+
+/* ===== estándar (16/12/2026) ===== */
+/* todos los botones de páginas miden lo mismo */
+.tf-nav a{box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; height:34px; padding:0 14px; line-height:1; white-space:nowrap}
+.nv-t-chico a{height:30px; padding:0 11px} .nv-t-grande a{height:40px; padding:0 19px}
+.tf-nav.nv-l-abajo a{height:auto; min-height:38px; padding-block:6px}
+/* arriba: barra propia antes del encabezado */
+.tf-navbar{position:sticky; top:0; z-index:60; background:var(--hero-fin, var(--hero, var(--oscuro))); color:var(--hero-txt, var(--papel)); padding:calc(10px + env(safe-area-inset-top, 0px)) 0 10px; box-shadow:0 1px 0 color-mix(in srgb, currentColor 14%, transparent)}
+.tf-navbar > .tf-nav{margin:0; padding:0 16px}
+html.enc-tx .tf-navbar{background:color-mix(in srgb, var(--hero-fin, var(--oscuro)) 94%, transparent); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px)}
+/* no entran todas en una fila: la barra se pliega («Página actual ▾» y la lista entera abajo) */
+.tf-navbar{--nv-tog-h:38px}
+.tf-nav-tog{display:none}
+.tf-navbar.plegada{padding-inline:16px; display:flex; justify-content:center}
+.tf-navbar.plegada .tf-nav-tog{display:inline-flex; align-items:center; justify-content:center; gap:8px; height:var(--nv-tog-h); min-width:min(260px, 100%); padding:0 18px; border-radius:999px; border:1px solid color-mix(in srgb, currentColor 30%, transparent); background:color-mix(in srgb, currentColor 8%, transparent); color:inherit; font-family:var(--sans); font-size:14px; font-weight:700; letter-spacing:.02em; cursor:pointer}
+.tf-navbar.plegada .tf-nav-tog{border-radius:var(--bot-r, 999px)}
+.tf-nav-tog svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; transition:transform .2s}
+.tf-navbar.abierta .tf-nav-tog svg{transform:rotate(180deg)}
+.tf-navbar.plegada > .tf-nav{display:none; position:absolute; left:12px; right:12px; top:calc(100% + 6px); flex-direction:column; align-items:stretch; gap:6px; padding:10px; margin:0; border-radius:18px; background:var(--papel, #fff); color:var(--texto, #222); box-shadow:0 20px 40px -18px rgba(0,0,0,.45), 0 0 0 1px color-mix(in srgb, var(--texto, #000) 8%, transparent); max-height:calc(100vh - 90px); overflow:auto}
+.tf-navbar.plegada.abierta > .tf-nav{display:flex; animation:nv-cae .2s ease-out}
+.tf-navbar.plegada > .tf-nav a{width:100%; height:44px; justify-content:flex-start; padding:0 16px; font-size:15px; border-color:color-mix(in srgb, currentColor 14%, transparent)}
+.tf-navbar.plegada > .tf-nav a.on{background:var(--nv-on); color:var(--nv-on-t)}
+.tf-navbar.nv-caja-debajo, .tf-navbar.nv-caja-fija{padding:0; box-shadow:none; background:none; position:sticky; top:0; z-index:60}
+.tf-navbar.nv-caja-debajo.plegada{background:color-mix(in srgb, var(--fondo) 92%, transparent); padding:10px 16px; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); color:var(--texto)}
+.tf-navbar.nv-caja-fija.plegada{background:color-mix(in srgb, var(--oscuro) 94%, transparent); padding:10px 16px; color:var(--papel)}
+.tf-navbar.nv-caja-debajo > .tf-nav, .tf-navbar.nv-caja-fija > .tf-nav{position:static}
+.tf-navbar.nv-caja-debajo.plegada > .tf-nav, .tf-navbar.nv-caja-fija.plegada > .tf-nav{position:absolute}
+/* vista previa: «Página aún no disponible» */
+.tf-nd{position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(20,20,28,.45); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); animation:tf-nd-in .2s ease}
+.tf-nd.fuera{opacity:0; transition:opacity .2s}
+.tf-nd-c{width:min(320px, 100%); background:var(--papel, #fff); color:var(--texto, #222); border-radius:18px; padding:22px 20px 18px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:6px; box-shadow:0 24px 50px -20px rgba(0,0,0,.5); font-family:var(--sans)}
+.tf-nd-c svg{width:34px; height:34px; fill:none; stroke:var(--acento, #555); stroke-width:2; stroke-linecap:round; margin-bottom:4px}
+.tf-nd-c b{font-family:var(--serif); font-weight:400; font-size:22px; line-height:1.15}
+.tf-nd-c small{font-size:13.5px; line-height:1.4; opacity:.75}
+.tf-nd-c button{margin-top:12px; height:40px; padding:0 20px; border-radius:999px; border:0; background:var(--acento, #555); color:var(--papel, #fff); font:inherit; font-weight:700; font-size:14px; cursor:pointer}
+@keyframes tf-nd-in{from{opacity:0}}
+
+/* ===== fondo de la barra (16/12/2026) ===== */
+/* parte del encabezado: va adentro, con su fondo y su animación */
+.hero > .tf-navbar.en-enc{order:0; position:relative; top:auto; z-index:6; align-self:stretch; background:none; box-shadow:none; color:inherit; margin:-14px -16px 10px; padding:0 0 4px; -webkit-backdrop-filter:none; backdrop-filter:none}
+.tf-navbar.en-enc.plegada{padding:0 16px 4px}
+.tf-navbar.en-enc.plegada > .tf-nav{position:fixed; left:12px; right:12px; top:60px; z-index:90}
+/* franja de contraste */
+.tf-navbar.nb-contraste{background:var(--oscuro); color:var(--papel); box-shadow:none}
+.tf-navbar.nb-contraste .tf-nav{--nv-on:var(--resalte); --nv-on-t:var(--oscuro)}
+/* como el fondo de la página */
+.tf-navbar.nb-fondo{background:color-mix(in srgb, var(--fondo) 94%, transparent); color:var(--texto); box-shadow:0 1px 0 color-mix(in srgb, var(--texto) 10%, transparent); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px)}
+.tf-navbar.nb-fondo .tf-nav{--nv-on:var(--acento); --nv-on-t:var(--papel)}
+.tf-navbar.nv-caja-debajo.nb-contraste, .tf-navbar.nv-caja-fija.nb-contraste{background:var(--oscuro); color:var(--papel); padding:10px 0}
+.tf-navbar.nv-caja-debajo.nb-fondo{padding:10px 0}
+/* carrete de píldoras: se deslizan (nunca se pliegan) */
+.tf-nav.carrete{scroll-snap-type:x proximity; scroll-behavior:smooth}
+.tf-nav.carrete a{scroll-snap-align:center}
+.tf-nav.carrete.desborda{justify-content:flex-start; -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%); mask-image:linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%); scroll-padding-inline:24px}
+/* en el Inicio (si tiene los botones grandes a las páginas) no va la fila: se navega con esos botones */
+html.pg-inicio .tf-navbar, html.pg-inicio .tf-nav, html.pg-inicio .tf-nav-btn{display:none !important}
+/* la barra adentro del encabezado suma su alto: así el encabezado mide lo mismo en todas las páginas */
+.hero:has(> .tf-navbar.en-enc){min-height:calc(var(--enc-alto, 430px) + 52px)}
+html.enc-a-auto .hero:has(> .tf-navbar.en-enc){min-height:0}
+
+/* ===== dónde van y cómo se ven (16/12/2026, tanda l) ===== */
+/* debajo / fija: el fondo lo pone la barra (Parte del encabezado · Franja de contraste · Como el fondo de la página) */
+.tf-navbar > .tf-nav.nv-l-debajo, .tf-navbar > .tf-nav.nv-l-fija{position:static; background:none; color:inherit; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; padding:0 16px}
+.tf-navbar.nv-caja-debajo, .tf-navbar.nv-caja-fija{padding-block:10px}
+.tf-navbar.nv-caja-debajo.nb-encabezado, .tf-navbar.nv-caja-fija.nb-encabezado{background:var(--hero-fin, var(--hero, var(--oscuro))); color:var(--hero-txt, var(--papel)); box-shadow:0 1px 0 color-mix(in srgb, currentColor 14%, transparent)}
+html.enc-tx .tf-navbar.nv-caja-debajo.nb-encabezado{background:color-mix(in srgb, var(--hero-fin, var(--oscuro)) 94%, transparent); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px)}
+.tf-navbar.nv-caja-debajo.nb-contraste, .tf-navbar.nv-caja-fija.nb-contraste{background:var(--oscuro); color:var(--papel)}
+.tf-navbar.nv-caja-debajo.nb-fondo, .tf-navbar.nv-caja-fija.nb-fondo{background:color-mix(in srgb, var(--fondo) 94%, transparent); color:var(--texto)}
+.tf-navbar.nv-caja-debajo.plegada, .tf-navbar.nv-caja-fija.plegada{padding:10px 16px}
+.tf-navbar.nb-encabezado .tf-nav{--nv-on:var(--hero-tag, var(--resalte)); --nv-on-t:var(--oscuro)}
+/* adentro del encabezado, con sus botones */
+.hero > .tf-navbar.en-hero{order:0; position:relative; top:auto; z-index:6; align-self:stretch; background:none; box-shadow:none; color:inherit; margin:16px -16px 0; padding:0; -webkit-backdrop-filter:none; backdrop-filter:none}
+.tf-navbar.en-hero > .tf-nav{margin:0; padding:2px 16px}
+.tf-navbar.en-hero.plegada{padding:0 16px}
+.tf-navbar.en-hero.plegada > .tf-nav{position:fixed; left:12px; right:12px; z-index:90}
+.hero:has(> .tf-navbar.en-hero){min-height:calc(var(--enc-alto, 430px) + var(--nv-h, 56px))}
+html.enc-a-auto .hero:has(> .tf-navbar.en-hero){min-height:0}
+.hero:has(> .tf-navbar.en-enc){min-height:calc(var(--enc-alto, 430px) + var(--nv-h, 52px))}
+/* bien centrado (arriba y adentro): la píldora «Página ▾» y la fila */
+.tf-navbar.plegada{justify-content:center; text-align:center}
+.tf-navbar.plegada .tf-nav-tog{margin-inline:auto}
+/* botones uno arriba del otro (como «Ver los servicios») */
+.tf-nav.nv-s-botones{flex-direction:column; align-items:center; gap:10px; overflow:visible; flex-wrap:nowrap}
+.tf-nav.nv-s-botones a{width:min(100%, 300px); height:var(--enc-btn, 42px); gap:8px; padding:0 18px; font-size:14.5px; font-weight:700; letter-spacing:.03em; border:1.5px solid color-mix(in srgb, var(--hero-tag, var(--resalte)) 70%, transparent); background:transparent}
+.tf-nav.nv-s-botones a svg{width:18px; height:18px; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.tf-navbar:not(.en-hero):not(.en-enc):not(.nb-encabezado):not(.nb-contraste) .tf-nav.nv-s-botones a, :not(.tf-navbar) > .tf-nav.nv-s-botones a{border-color:color-mix(in srgb, var(--acento) 55%, transparent); color:var(--texto)}
+/* botones grandes (como los del Inicio), uno abajo del otro o en carrete */
+.tf-nav.nv-s-grandes, .tf-nav.nv-s-grandesc{gap:10px; overflow:visible; padding:4px 16px}
+.tf-nav.nv-s-grandes{flex-direction:column; align-items:stretch; max-width:520px; margin-inline:auto}
+.tf-nav.nv-s-grandesc{flex-direction:row; justify-content:flex-start; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:16px; padding-bottom:8px}
+@media (min-width:700px){ .tf-nav.nv-s-grandesc{justify-content:safe center} }
+.tf-nav.nv-s-grandes a, .tf-nav.nv-s-grandesc a{height:auto; min-height:64px; justify-content:flex-start; text-align:left; white-space:normal; line-height:1.2; gap:12px; padding:12px 14px; border-radius:var(--bot-r2, 18px); background:var(--papel, #fff); color:var(--texto, #222); border:1px solid color-mix(in srgb, var(--texto, #222) 10%, transparent); box-shadow:0 1px 2px rgba(0,0,0,.05), 0 12px 26px -18px rgba(0,0,0,.4); font-family:var(--sans); font-size:15px; letter-spacing:0; text-transform:none}
+.tf-nav.nv-s-grandesc a{flex:0 0 min(78%, 260px); scroll-snap-align:start}
+.tf-nav.nv-s-grandes a:hover, .tf-nav.nv-s-grandesc a:hover{background:var(--papel, #fff); transform:translateY(-2px)}
+.tf-nav .nv-ic{width:40px; height:40px; border-radius:13px; flex:none; display:flex; align-items:center; justify-content:center; background:color-mix(in srgb, var(--acento) 12%, transparent); color:var(--acento)}
+.tf-nav .nv-ic svg, .tf-nav .nv-fl{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.tf-nav .nv-tx{flex:1; min-width:0}
+.tf-nav .nv-tx b{display:block; font-weight:700}
+.tf-nav .nv-tx small{display:block; margin-top:2px; font-size:12.5px; font-weight:500; opacity:.68}
+.tf-nav .nv-fl{flex:none; opacity:.45}
+html.bot-rectos .tf-nav{--bot-r2:6px}
+/* las barras con botones grandes no se quedan pegadas arriba al bajar (ocupan lugar) */
+.tf-navbar.nv-caja-gr{position:relative; top:auto; padding-block:14px}
+.tf-navbar.nv-caja-gr.nb-encabezado, .tf-navbar.nv-caja-gr.en-hero, .tf-navbar.nv-caja-gr.en-enc{box-shadow:none}
+
+.tf-nav a[hidden]{display:none !important}
+/* la página actual en los botones apilados: con el color de «actual», legible sobre cualquier fondo */
+.tf-nav.nv-s-botones a.on{background:var(--nv-on); color:var(--nv-on-t); border-color:var(--nv-on)}
+
+/* la lista desplegada: siempre sobre su propio recuadro claro (antes quedaba transparente debajo del encabezado) */
+.tf-navbar.plegada > .tf-nav.tf-nav{background:var(--papel, #fff); color:var(--texto, #222); padding:10px; box-shadow:0 22px 44px -18px rgba(0,0,0,.45); border:1px solid color-mix(in srgb, var(--texto, #222) 10%, transparent)}
+.tf-navbar.plegada > .tf-nav.tf-nav a{color:var(--texto, #222); background:transparent; border-color:color-mix(in srgb, var(--texto, #222) 12%, transparent)}
+.tf-navbar.plegada > .tf-nav.tf-nav a.on{background:var(--nv-on); color:var(--nv-on-t); border-color:var(--nv-on)}
+.tf-navbar.plegada > .tf-nav.tf-nav a::before, .tf-navbar.plegada > .tf-nav.tf-nav a::after{display:none}
+/* encabezados claros (claro, mármol, lino…): la página marcada con el acento y letra clara, legible en la fila y en la lista */
+html.enc-txclaro .tf-nav, html.enc-claro .tf-nav, html.enc-txclaro .tf-navbar.nb-encabezado .tf-nav, html.enc-claro .tf-navbar.nb-encabezado .tf-nav{--nv-on:var(--acento); --nv-on-t:var(--papel)}
+
+/* ===== tamaño (Botones de las páginas → Tamaño) para todos los estilos (17/12/2026) ===== */
+.tf-nav.nv-s-botones.nv-t-chico a{height:36px; font-size:13px; padding:0 14px} .tf-nav.nv-s-botones.nv-t-grande a{height:50px; font-size:16px; padding:0 22px; width:min(100%, 340px)}
+.tf-nav.nv-s-botones.nv-t-chico a svg{width:15px; height:15px} .tf-nav.nv-s-botones.nv-t-grande a svg{width:21px; height:21px}
+.tf-nav.nv-t-chico.nv-s-grandes a, .tf-nav.nv-t-chico.nv-s-grandesc a{min-height:52px; padding:9px 12px; font-size:13.5px; gap:10px}
+.tf-nav.nv-t-grande.nv-s-grandes a, .tf-nav.nv-t-grande.nv-s-grandesc a{min-height:78px; padding:15px 18px; font-size:16.5px; gap:14px}
+.tf-nav.nv-t-chico .nv-ic{transform:scale(.85)} .tf-nav.nv-t-grande .nv-ic{transform:scale(1.15)}
+/* la lista plegada (celular): el botón que la abre y sus renglones */
+.tf-navbar:has(> .tf-nav.nv-t-chico){--nv-tog-h:32px} .tf-navbar:has(> .tf-nav.nv-t-grande){--nv-tog-h:46px}
+.tf-navbar.plegada:has(> .tf-nav.nv-t-chico) .tf-nav-tog{font-size:12.5px} .tf-navbar.plegada:has(> .tf-nav.nv-t-grande) .tf-nav-tog{font-size:16px}
+.tf-navbar.plegada > .tf-nav.nv-t-chico a{height:38px; font-size:13.5px} .tf-navbar.plegada > .tf-nav.nv-t-grande a{height:52px; font-size:17px}
+
 /* botones */
 html.bot-pildora .send, html.bot-pildora .ver-mia, html.bot-pildora .ya a{border-radius:999px}
 html.bot-rectos .send, html.bot-rectos .ver-mia, html.bot-rectos .ya a, html.bot-rectos .foot-links a, html.bot-rectos .foot-links button{border-radius:4px}
@@ -821,7 +1124,6 @@ html.bot-rectos .send, html.bot-rectos .ver-mia, html.bot-rectos .ya a, html.bot
 html.rec-sombra .card, html.rec-sombra .ya{border:0; box-shadow:0 14px 34px -20px rgba(0,0,0,.4), 0 2px 6px rgba(0,0,0,.05)}
 html.rec-linea .card, html.rec-linea .ya{background:transparent; border:1.5px solid color-mix(in srgb, var(--acento) 38%, transparent)}
 html.rec-color .card, html.rec-color .ya{background:color-mix(in srgb, var(--resalte) 20%, #fff); border-color:transparent}
-.hero h1{font-size:calc(clamp(30px, 8vw, 40px) * var(--serif-esc, 1))}
 h2{font-size:calc(26px * var(--serif-esc, 1))}
 .mi-cuenta{font-size:calc(26px * var(--serif-esc, 1))}
 .rise{opacity:0; transform:translateY(16px); animation:rise .55s cubic-bezier(.2,.8,.3,1) forwards}
@@ -838,7 +1140,7 @@ html.sin-splash{--d0:0s}
 </style>
 </head>
 <body>
-<script id="cfg" type="application/json">{"nombre":"Palacio Studio","tarjeta":"Tarjeta de cliente","leyenda":"","frase":"tarjeta de cliente","inicial":"P","logo":"logo.png","logoAjuste":"entero","logoFondo":"","resena":"https://www.google.com/maps/place/Palaciostudio+Skin+%26+Beauty/@-34.3426564,-58.7907793,17z/data=!4m8!3m7!1s0x95bb61af720a1c05:0xd86996862d7fa592!8m2!3d-34.3426564!4d-58.7907793!9m1!1b1!16s%2Fg%2F11z6tmgcmv?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D","resenaTxt":"","logoPag":"logo-pagina.png","logoTar":"logo-tarjeta.png","logoForma":"circulo","logoTam":100,"dorso":{"sinTitulo":true,"leyenda":"","extra":"@palaciostudio_cb","forma":"circulo","tam":167},"icono":"chispa","regaloIcono":"regalo","borde":"acuarela","estilo":"claro","disp":"costado","sello":"relleno","fondoTarjeta":"","ajuste":{"tam":100,"x":0,"y":0,"filas":0,"sep":100},"contorno":"doble","esquinas":"redondeadas","acabado":"brillo","anim":"brillo","forma":"circulo","unidad":"turno","url":"","pais":"54","prefijo":"tf_palaciostudio_67e6_","premios":{"regalo":10,"regaloTxt":"Un servicio de regalo","desc":5,"descTipo":"pct","pct":10,"descTxt":""},"firma":true,"momento":"termine tu turno","titular":"Cintia Buch","fecha":"14/12/2026","contacto":{"whatsapp":"5491144039048","whatsappVer":"11 4403-9048","mail":"","instagram":"palaciostudio_cb","web":"https://www.instagram.com/palaciostudio_cb/","webTxt":"Ver la web"},"textos":{"titulo":"","bajada":"","datos":"Te pedimos lo justo para comunicarnos con vos."},"pedirMail":"opcional","pedirCumple":"no","driveAdmin":true,"splash":"circulo","splashCol":null,"pagina":{"fondo":"liso","corte":"recto","heroDeco":"burbujas","encabezado":"claro","botones":"pildora","recuadros":"blanco","entrada":"zoom","ambiente":"nada"},"menu":"../menu/","menuVer":"Ver los servicios"}</script>
+<script id="cfg" type="application/json">{"nombre":"Palacio Studio","tarjeta":"Tarjeta Palacio Studio","leyenda":"","frase":"tarjeta Palacio Studio","inicial":"P","logo":"logo.png","logoAjuste":"entero","logoFondo":"","resena":"https://www.google.com/maps/place/Palaciostudio+Skin+%26+Beauty/@-34.3426564,-58.7907793,17z/data=!4m8!3m7!1s0x95bb61af720a1c05:0xd86996862d7fa592!8m2!3d-34.3426564!4d-58.7907793!9m1!1b1!16s%2Fg%2F11z6tmgcmv?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D","resenaTxt":"","logoPag":"logo-pagina.png","logoTar":"logo-tarjeta.png","logoForma":"circulo","logoTam":100,"dorso":{"sinTitulo":true,"leyenda":"","extra":"@palaciostudio_cb","forma":"circulo","tam":167},"icono":"chispa","regaloIcono":"regalo","borde":"ramita","estilo":"claro","disp":"costado","sello":"relleno","fondoTarjeta":"","texturaTarjeta":"","texColorTarjeta":"","tarFrente":"logo","tarFoto":"","ajuste":{"tam":100,"x":0,"y":0,"filas":0,"sep":100},"contorno":"doble","esquinas":"redondeadas","acabado":"brillo","anim":"brillo","forma":"circulo","unidad":"turno","url":"","pais":"54","prefijo":"tf_palaciostudio_y6yn_","premios":{"regalo":10,"regaloTxt":"Un servicio de regalo","desc":5,"descTipo":"pct","pct":10,"descTxt":""},"firma":true,"momento":"termine tu turno","titular":"Cintia Buch","fecha":"17/12/2026","contacto":{"whatsapp":"5491144039048","whatsappVer":"11 4403-9048","mail":"","instagram":"palaciostudio_cb","web":"https://www.instagram.com/palaciostudio_cb/","webTxt":"Ver la web"},"textos":{"titulo":"","bajada":"","datos":"Te pedimos lo justo para comunicarnos con vos."},"pedirMail":"obligatorio","pedirCumple":"opcional","driveAdmin":true,"splash":"circulo","splashCol":null,"pagina":{"fondo":"tx-marmol","corte":"recto","heroDeco":"burbujas","encabezado":"claro","botones":"redondeados","recuadros":"blanco","entrada":"zoom","encAlto":"normal","corteLinea":"nada","ambiente":"burbujas","encColor":"","fondoColor":"","nav":{"lugar":"debajo","inicio":"grandes","estilo":"grandesc","fondo":"encabezado","forma":"pildora","efecto":"brillo","alin":"centro","tam":"chico","color":"resalte","letra":"sans"},"fotoTam":"","fotoForma":"","carTam":""},"menu":"../servicios/","nav":{"items":[{"k":"inicio","t":"Inicio","u":"../inicio/"},{"k":"info","t":"Información","u":"../inicio/#info"},{"k":"servicios","t":"Servicios","u":"../servicios/"},{"k":"tarjeta","t":"Tarjeta","u":"../tarjeta/"}],"actual":"tarjeta","entre":"transicion","enc":{"alto":"normal","px":0}},"splashTexto":"","menuVer":"Ver los servicios"}</script>
 <div class="splash" id="splash" aria-hidden="true"></div>
 <script>
 /* ==========================================================================
@@ -921,7 +1223,31 @@ var TV = (function(){
   var ADORNOS = { toldo: 'Toldo', ondas: 'Ondas', orbita: 'Órbita con destellos', damero: 'Damero', marco: 'Marco fino', puntos: 'Lunares', rayas: 'Rayas', esquinas: 'Esquinas art déco',
     puntilla: 'Puntilla', ramita: 'Ramitas', cinta: 'Cinta en la esquina', arcos: 'Arcos boho', destellos: 'Destellos', ticket: 'Ticket troquelado',
     banderines: 'Banderines', costura: 'Costura', confeti: 'Confeti', corazones: 'Corazones', estrellas: 'Estrellas', flores: 'Flores', diagonal: 'Diagonal',
-    acuarela: 'Acuarela', terrazo: 'Terrazo', geometrico: 'Geométrico', barbero: 'Poste de barbero', gotas: 'Esmalte que chorrea', luces: 'Luces de camarín', aros: 'Marcas de taza', peine: 'Peine', granos: 'Granos de café', vapor: 'Vapor', pinceladas: 'Pinceladas', tijeras: 'Tijera y línea de corte', lisa: 'Sin adorno' };
+    acuarela: 'Acuarela', terrazo: 'Terrazo', geometrico: 'Geométrico', barbero: 'Poste de barbero', gotas: 'Esmalte que chorrea', luces: 'Luces de camarín', aros: 'Marcas de taza', peine: 'Peine', granos: 'Granos de café', vapor: 'Vapor', pinceladas: 'Pinceladas', tijeras: 'Tijera y línea de corte', doble: 'Marco doble dorado', hojasoro: 'Hojas en las esquinas', lisa: 'Sin adorno' };
+  /* adornos de línea (15/12/2026): sirven en la tarjeta (prefijo tv) y en el encabezado (prefijo hd). ORN[k] = [nombre, dónde, svg] */
+  var ORN = {
+    abanico: ['Abanicos art déco', 'esq4', '<svg viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4L64 4M4 4L56 34M4 4L34 56M4 4L4 64M64 4A60 60 0 0 1 4 64M48 4A44 44 0 0 1 4 48M32 4A28 28 0 0 1 4 32"/><circle cx="4" cy="4" r="2.6" fill="currentColor"/></svg>'],
+    laurel: ['Laurel en las esquinas', 'abajo2', '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 94C22 78 40 64 76 48"/><path d="M11.9 88.3Q15.9 83.8 11.9 75.3Q7.9 83.8 11.9 88.3ZM11.9 88.3Q15 92.9 23.5 91.4Q16.9 85.9 11.9 88.3ZM19.2 81.9Q23.2 77.6 19.2 69.7Q15.2 77.6 19.2 81.9ZM19.2 81.9Q22 86.3 30 84.8Q23.9 79.4 19.2 81.9ZM27.2 75.5Q31.2 71.5 27.2 64.1Q23.2 71.5 27.2 75.5ZM27.2 75.5Q29.8 79.9 37.2 78.2Q31.6 73 27.2 75.5ZM36.2 69.2Q40.2 65.5 36.2 58.6Q32.2 65.5 36.2 69.2ZM36.2 69.2Q38.5 73.5 45.5 71.7Q40.4 66.6 36.2 69.2ZM46.4 62.9Q50.4 59.4 46.4 53.1Q42.4 59.4 46.4 62.9ZM46.4 62.9Q48.5 67.2 54.9 65.2Q50.4 60.2 46.4 62.9ZM58.2 56.5Q62.2 53.3 58.2 47.5Q54.2 53.3 58.2 56.5ZM58.2 56.5Q60 60.7 65.9 58.5Q61.9 53.7 58.2 56.5ZM76 48Q81.6 49.4 86.4 42Q77.6 42.4 76 48Z"/></svg>'],
+    filete: ['Filete clásico', 'lineas', '<svg viewBox="0 0 200 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H84M116 6H190"/><path d="M100 1L106 6L100 11L94 6Z" fill="currentColor"/><circle cx="88" cy="6" r="1.6" fill="currentColor"/><circle cx="112" cy="6" r="1.6" fill="currentColor"/></svg>'],
+    portal: ['Portal en arco', 'marco', ''],
+    luna: ['Luna y estrellas', 'tr', '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 12A30 30 0 1 0 74 58A24 24 0 1 1 40 12Z"/><path d="M78 31L80 38L78 45L76 38ZM71 38L78 36L85 38L78 40ZM14 25L15.4 30L14 35L12.6 30ZM9 30L14 28.6L19 30L14 31.4ZM56 81.5L57.3 86L56 90.5L54.7 86ZM51.5 86L56 84.7L60.5 86L56 87.3Z" fill="currentColor" stroke="none"/><circle cx="82" cy="20" r="1.6" fill="currentColor"/><circle cx="20" cy="70" r="1.3" fill="currentColor"/></svg>'],
+    sol: ['Sol de rayos finos', 'br', '<svg viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M26 4A22 22 0 0 1 4 26"/><path d="M18 4A14 14 0 0 1 4 18"/><path d="M33.9 6.1L51.9 7.3M33.3 10.2L43.1 12.3M32.2 14.3L49.1 20.4M30.5 18.1L39.3 22.8M28.3 21.6L42.8 32.2M25.6 24.8L32.8 31.8M22.5 27.6L33.6 41.8M19 30L24 38.6M15.2 31.8L22 48.5M11.3 33.1L13.7 42.8M7.1 33.8L9 51.7"/></svg>'],
+    eucalipto: ['Rama de eucalipto', 'tr', '<svg viewBox="0 0 60 100" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 0C26 20 34 40 24 66C20 76 22 84 26 92"/><path d="M29 10L36 12M41 13m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M30 24L23 26M18 27m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M29 38L36 40M41 41m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M25 52L18 54M13 55m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M23 66L30 68M35 69m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M23 80L16 82M11 83m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"/></svg>'],
+    flor: ['Flor de línea', 'esqF', '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 34Q59 25.6 50 10Q41 25.6 50 34ZM50 34Q61.8 37.6 70.8 22Q52.8 22 50 34ZM50 34Q52.8 46 70.8 46Q61.8 30.4 50 34ZM50 34Q41 42.4 50 58Q59 42.4 50 34ZM50 34Q38.2 30.4 29.2 46Q47.2 46 50 34ZM50 34Q47.2 22 29.2 22Q38.2 37.6 50 34Z"/><circle cx="50" cy="34" r="4"/><path d="M50 58C52 72 46 84 50 98M50 80C58 72 68 72 74 66C66 64 56 68 50 80Z"/></svg>'],
+    puntillado: ['Marco de puntitos', 'marco', ''],
+    corchetes: ['Esquinas finas', 'esq4', '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 30V4H30"/><path d="M10 22V10H22" opacity=".6"/><circle cx="4" cy="4" r="2" fill="currentColor"/></svg>'],
+    ondasfinas: ['Ondas finas', 'lineas', '<svg viewBox="0 0 216 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0 7q6 -4 12 0t12 0q6 -4 12 0t12 0q6 -4 12 0t12 0q6 -4 12 0t12 0q6 -4 12 0t12 0q6 -4 12 0t12 0q6 -4 12 0t12 0q6 -4 12 0t12 0q6 -4 12 0t12 0"/><path d="M0 13q6 -4 12 0t12 0q6 -4 12 0t12 0q6 -4 12 0t12 0q6 -4 12 0t12 0q6 -4 12 0t12 0q6 -4 12 0t12 0q6 -4 12 0t12 0q6 -4 12 0t12 0q6 -4 12 0t12 0" opacity=".55"/></svg>'],
+    palma: ['Hoja de palma', 'esqP', '<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4Q30 22 72 70"/><path d="M8.1 6.9L14.2 -9.1M8.1 6.9L-8.4 12.2M12.4 10.2L19.4 -8.1M12.4 10.2L-6.6 16.2M16.9 13.9L24.8 -6.9M16.9 13.9L-4.6 20.7M21.5 17.9L30.3 -5.3M21.5 17.9L-2.4 25.5M26.4 22.3L36.1 -3.3M26.4 22.3L-0 30.6M31.4 27L41.8 -0.2M31.4 27L3.3 35.9M36.6 32.1L46.1 7.2M36.6 32.1L11 40.2M42.1 37.5L50.6 15.1M42.1 37.5L18.9 44.8M47.7 43.3L55.3 23.2M47.7 43.3L26.9 49.8M53.5 49.4L60.2 31.8M53.5 49.4L35.2 55.2M59.5 55.9L65.3 40.7M59.5 55.9L43.7 60.9M65.6 62.8L70.5 49.9M65.6 62.8L52.3 67" stroke-width="1"/></svg>'],
+    constelacion: ['Constelación', 'tr', '<svg viewBox="0 0 90 70" fill="none" stroke="currentColor" stroke-width=".9"><path d="M10 14L30 8L46 22L40 42L62 36L78 52" stroke-dasharray="2 3"/><circle cx="10" cy="14" r="2.6" fill="currentColor"/><circle cx="30" cy="8" r="1.8" fill="currentColor"/><circle cx="46" cy="22" r="2.6" fill="currentColor"/><circle cx="40" cy="42" r="1.8" fill="currentColor"/><circle cx="62" cy="36" r="2.6" fill="currentColor"/><circle cx="78" cy="52" r="1.8" fill="currentColor"/></svg>'],
+    rombos: ['Rombos art déco', 'esq4', '<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4H40M4 4V40M4 12H24M12 4V24"/><path d="M30 18L34 22L30 26L26 22Z" fill="currentColor"/><path d="M18 30L22 34L18 38L14 34Z" fill="currentColor"/></svg>']
+  };
+  var ORN_POS = { esq4: [['tl', ''], ['tr', 'sx'], ['bl', 'sy'], ['br', 'sxy']], abajo2: [['bl', ''], ['br', 'sx']], lineas: [['arr', ''], ['aba', 'sy']], tr: [['tr', '']], br: [['br', 'sxy']], esqF: [['br', '']], esqP: [['br', 'sxy'], ['tl', '']] };
+  function ornamento(k, pre){
+    var o = ORN[k]; if(!o) return '';
+    if(o[1] === 'marco') return '<span class="' + pre + '-o ' + pre + '-o-' + k + '" aria-hidden="true"></span>';
+    return ORN_POS[o[1]].map(function(p){ return '<span class="' + pre + '-o ' + pre + '-o-' + k + ' o-' + p[0] + (p[1] ? ' o-' + p[1] : '') + '" aria-hidden="true">' + o[2] + '</span>'; }).join('');
+  }
+  Object.keys(ORN).forEach(function(k){ delete ADORNOS.lisa; ADORNOS[k] = ORN[k][0]; }); ADORNOS.lisa = 'Sin adorno';
   /* contorno, esquinas, acabado y forma de los sellos */
   var CONTORNOS = { ninguno: 'Sin contorno', fino: 'Fino', doble: 'Doble', punteado: 'Punteado', dorado: 'Dorado', plateado: 'Plateado' };
   var ESQUINAS = { redondeadas: 'Redondeadas', rectas: 'Rectas', muy: 'Muy redondeadas' };
@@ -996,10 +1322,13 @@ var TV = (function(){
     [[20, 14, .5], [70, 8, .32], [132, 18, .56], [150, 60, .36], [112, 88, .5], [44, 90, .34], [8, 56, .42], [92, 46, .26]].forEach(function(q, i){ h += '<g transform="translate(' + q[0] + ' ' + q[1] + ') scale(' + q[2] + ')"><path style="animation-delay:' + (i * .52).toFixed(2) + 's" d="' + DESTELLO + '"/></g>'; });
     return h + '</svg>'; })();
   function adorno(borde, lugar){
+    if(ORN[borde]) return ornamento(borde, 'tv');
     if(borde === 'toldo'){ var t = '<span class="tv-toldo" aria-hidden="true">'; for(var k = 0; k < 13; k++) t += '<i></i>'; return t + '</span>'; }
     if(borde === 'ondas') return '<svg class="tv-ondas" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h400v10c-25 0-25 10-50 10S325 10 300 10s-25 10-50 10-25-10-50-10-25 10-50 10-25-10-50-10S75 20 50 20 25 10 0 10z"/></svg>';
     if(borde === 'damero') return '<span class="tv-damero" aria-hidden="true"></span>' + (lugar === 'dorso' ? '<span class="tv-damero abajo" aria-hidden="true"></span>' : '');
     if(borde === 'marco') return '<span class="tv-marco" aria-hidden="true"></span>';
+    if(borde === 'doble') return '<span class="tv-doble" aria-hidden="true"></span>';
+    if(borde === 'hojasoro') return '<span class="tv-hojas a" aria-hidden="true">' + HOJAS + '</span><span class="tv-hojas b" aria-hidden="true">' + HOJAS + '</span>';
     if(borde === 'puntos') return '<span class="tv-puntos" aria-hidden="true"></span>';
     if(borde === 'rayas') return '<span class="tv-rayas" aria-hidden="true"></span>' + (lugar === 'dorso' ? '<span class="tv-rayas abajo" aria-hidden="true"></span>' : '');
     if(borde === 'esquinas') return '<span class="tv-esq a" aria-hidden="true">' + ESQ + '</span><span class="tv-esq b" aria-hidden="true">' + ESQ + '</span><span class="tv-esq c" aria-hidden="true">' + ESQ + '</span><span class="tv-esq d" aria-hidden="true">' + ESQ + '</span>';
@@ -1061,9 +1390,20 @@ var TV = (function(){
       (ACABADOS[o.acabado] && o.acabado !== 'mate' ? '<span class="tv-acab tv-acab-' + o.acabado + '" aria-hidden="true"></span>' : '') +
       (o.anim === 'brillo' || o.anim === 'completa' ? '<span class="tv-pasada" aria-hidden="true"></span>' : '') + (o.anim === 'chispas' ? CHISPAS : '');
   }
-  function enmarcada(o){ return o.borde === 'marco' || o.borde === 'costura'; }
-  function fondo(o){ return /^#[0-9a-f]{6}$/i.test(o.fondo || '') ? ' style="--tv-card:' + o.fondo + '"' : ''; }
+  function enmarcada(o){ return /^(marco|costura|doble|portal|puntillado)$/.test(o.borde || ''); }
+  function fondo(o){
+    var t = o.textura && textura(o.textura, o.texColor), st = /^#[0-9a-f]{6}$/i.test(o.fondo || '') ? '--tv-card:' + o.fondo + ';' : '';
+    if(t) st = '--tv-card:' + t.base + ';--tv-tex:' + t.img.replace(/"/g, "'") + ';';
+    return st ? ' style="' + st + '"' : '';
+  }
+  // o.frente: 'logo' (normal) | 'texto' (sin imagen: solo el nombre) | 'foto' (otra imagen, o.frenteFoto, en vez del logo)
+  function frenteDe(o){
+    if(o.frente === 'texto') return Object.assign({}, o, { logo: null, logoRedondo: '', disp: 'centro', dorso: Object.assign({ forma: 'ninguno' }, o.dorso || {}) });
+    if(o.frente === 'foto' && o.frenteFoto) return Object.assign({}, o, { logo: o.frenteFoto, logoRedondo: '', logoAjuste: 'cubrir', logoFondo: '' });
+    return o;
+  }
   function frente(o){
+    o = frenteDe(o);
     var R = Math.max(2, Math.min(12, o.regalo | 0 || 10)), D = o.desc | 0, S = o.sellos == null ? Math.min(3, Math.max(1, (D || R) - 1)) : Math.max(0, Math.min(R, o.sellos | 0));
     var centro = o.disp === 'centro', A = o.ajuste || {}, filas = Math.max(0, Math.min(3, A.filas | 0));
     var escala = Math.max(.5, Math.min(1.3, (+A.tam || 100) / 100)), sep = Math.max(.4, Math.min(2, (+A.sep || 100) / 100));
@@ -1085,7 +1425,7 @@ var TV = (function(){
     var borde = ADORNOS[o.borde] ? o.borde : 'toldo'; centroAct = centro;
     return '<div class="tv-front' + clases(o) + '"' + fondo(o) + '>' + adorno(borde, 'frente') +
       (centro ? '<span class="tv-cab">' + (o.logo ? logoHtml(o, 'tv-wm') : '<span class="tv-cnom">' + esc(o.nombre || '') + '</span>') + '</span>' + (o.logo ? '<span class="tv-csub">' + esc(o.nombre || '') + '</span>' : (leyenda(o) ? '<span class="tv-csub">' + esc(leyenda(o)) + '</span>' : ''))
-        : circulo(o, 'tv-logo') + '<span class="tv-nom">' + esc(o.nombre || '') + '</span>') +
+        : circulo(o, 'tv-logo') + '<span class="tv-nom" style="--tv-n:' + Math.max(8, String(o.nombre || '').length) + '">' + esc(o.nombre || '') + '</span>') +
       '<span class="tv-stamps' + (una ? ' una' : '') + '" style="grid-template-columns:repeat(' + cols + ',' + tam.toFixed(2) + 'cqw);--tv-tam:' + tam.toFixed(2) + 'cqw;gap:' + gy.toFixed(2) + 'cqw ' + gx.toFixed(2) + 'cqw' + mover + '">' + h + '</span>' +
       capas(o) + '</div>';
   }
@@ -1100,9 +1440,10 @@ var TV = (function(){
        tinta / tinta2 (color del texto y de la leyenda sobre ese fondo), forma ('circulo' | 'libre' | 'ninguno'; vacío = automático),
        tam y tamTitulo (%), adorno (false = sin adorno) } */
   function dorso(o){
+    o = frenteDe(o);
     var D = o.dorso || {}, borde = ADORNOS[o.borde] ? o.borde : 'toldo', hex = /^#[0-9a-f]{6}$/i;
     centroAct = o.disp === 'centro';
-    var orn = D.adorno !== false && /^(orbita|damero|marco|puntos|rayas|esquinas|puntilla|ramita|arcos|destellos|cinta|banderines|costura|confeti|corazones|estrellas|flores|diagonal|acuarela|terrazo|geometrico|barbero|granos|vapor|pinceladas|tijeras|gotas|luces|aros|peine)$/.test(borde) ? adorno(borde, 'dorso') : '';
+    var orn = D.adorno !== false && /^(orbita|damero|marco|puntos|rayas|esquinas|puntilla|ramita|arcos|destellos|cinta|banderines|costura|confeti|corazones|estrellas|flores|diagonal|acuarela|terrazo|geometrico|barbero|granos|vapor|pinceladas|tijeras|gotas|luces|aros|peine|doble|hojasoro|abanico|laurel|filete|portal|luna|sol|eucalipto|flor|puntillado|corchetes|ondasfinas|palma|constelacion|rombos)$/.test(borde) ? adorno(borde, 'dorso') : '';
     var forma = /^(circulo|libre|ninguno)$/.test(D.forma || '') ? D.forma : (o.disp === 'centro' && o.logo ? 'libre' : 'circulo');
     if(forma === 'libre' && !o.logo) forma = 'circulo';
     var tam = Math.max(.5, Math.min(1.8, (+D.tam || 100) / 100)), tt = Math.max(.6, Math.min(1.6, (+D.tamTitulo || 100) / 100));
@@ -1118,13 +1459,121 @@ var TV = (function(){
       (tit ? '<span class="tv-bnom"' + (tt !== 1 ? ' style="font-size:calc(' + (6.2 * tt).toFixed(2) + 'cqw * var(--tv-serif-esc, 1))"' : '') + '>' + esc(tit) + '</span>' : '') +
       (ley ? '<span class="tv-fid">' + esc(ley) + '</span>' : '') + (D.extra ? '<span class="tv-bextra">' + esc(D.extra) + '</span>' : '') + capas(o) + '</div>';
   }
-  return { ICONOS: ICONOS, REGALOS: REGALOS, ADORNOS: ADORNOS, CONTORNOS: CONTORNOS, ESQUINAS: ESQUINAS, ACABADOS: ACABADOS, FORMAS: FORMAS, ANIMS: ANIMS, icono: icono, regaloSvg: regaloSvg, frente: frente, dorso: dorso };
+  /* ---------- texturas (mármol, madera, piedra, lino…): para la tarjeta, el encabezado y el fondo ----------
+     TEXTURAS[k] = [nombre, color de base, oscura?, se le elige el color?]. textura(k, color) → { img: CSS background, base, oscura, nombre }.
+     Todo se dibuja con filtros de SVG (ruido, contornos y luz rasante), sin fotos: pesa poco y se repite sin cortes. */
+  var TEXTURAS = {
+    marmol: ['Mármol blanco', '#F4F2EF', false], calacatta: ['Mármol calacatta', '#F6F3EE', false], 'marmol-gris': ['Mármol gris', '#E2E1DE', false], 'marmol-rosa': ['Mármol rosa', '#F2E2DF', false],
+    'marmol-negro': ['Mármol negro', '#141414', true], 'marmol-verde': ['Mármol verde', '#12302A', true], granito: ['Granito', '#8E8B88', true],
+    piedra: ['Piedra', '#ECE6DE', false], travertino: ['Travertino', '#E5D9C6', false], arena: ['Arena', '#E9DFCF', false], hormigon: ['Hormigón', '#BDBAB4', false], cemento: ['Cemento', '#CFCCC7', false],
+    terrazo: ['Terrazo', '#F1EEE9', false], lino: ['Lino', '#EFE9DE', false], algodon: ['Papel de algodón', '#FAF7F0', false], papel: ['Papel kraft', '#D6BE98', false], crema: ['Crema', '#F6EDE2', false],
+    corcho: ['Corcho', '#C29467', false], ratan: ['Ratán', '#DDBF8F', false], cuero: ['Cuero', '#6B3F25', true],
+    'madera-blanca': ['Madera blanca', '#E8E2D8', false], 'madera-clara': ['Madera clara', '#E2CBA6', false], 'madera-roble': ['Madera roble', '#BF9262', false], tablas: ['Tablas de roble', '#B98A59', false],
+    'madera-miel': ['Madera miel', '#B0743B', true], 'madera-nogal': ['Madera nogal', '#5A3A26', true], 'madera-ebano': ['Madera ébano', '#2A1E17', true],
+    oro: ['Oro', '#D7B26A', false], pizarra: ['Pizarra', '#1E2422', true], terciopelo: ['Terciopelo', '', true, true], saten: ['Satén', '', false, true], acuarela: ['Acuarela', '', false]
+  };
+  function svgTx(w, h, cuerpo){ return 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none">' + cuerpo + '</svg>') + '")'; }
+  function rgb(h){ var n = parseInt(h.slice(1), 16); return [(n >> 16) / 255, (n >> 8 & 255) / 255, (n & 255) / 255].map(function(x){ return x.toFixed(3); }); }
+  function ruido(tipo, bf, oct, seed){ return '<feTurbulence type="' + tipo + '" baseFrequency="' + bf + '" numOctaves="' + oct + '" seed="' + seed + '" stitchTiles="stitch" result="r"/>'; }
+  function tinta(color, a){ var c = rgb(color); return '<feColorMatrix in="r" values="0 0 0 0 ' + c[0] + ' 0 0 0 0 ' + c[1] + ' 0 0 0 0 ' + c[2] + ' ' + a + '"/>'; }
+  function capaF(id, cuerpo){ return '<filter id="' + id + '" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' + cuerpo + '</filter><rect width="100%" height="100%" filter="url(#' + id + ')"/>'; }
+  // capa de ruido de un color: alfa = m * ruido + b (con «turbulence» salen vetas; con «fractalNoise», nubes o motas)
+  function capa(id, tipo, bf, oct, seed, color, m, b, extra){ return capaF(id, ruido(tipo, bf, oct, seed) + tinta(color, m + ' 0 0 0 ' + b) + (extra || '')); }
+  // líneas de nivel del ruido: vetas de mármol (finas y largas) o anillos de la madera. t = valores de la tabla (picos = línea)
+  function contorno(id, bf, oct, seed, color, t, blur, suave){ return capaF(id, ruido('fractalNoise', bf, oct, seed) + (suave ? '<feGaussianBlur in="r" stdDeviation="' + suave + '" result="r"/>' : '') + tinta(color, '1 0 0 0 0') + '<feComponentTransfer><feFuncA type="table" tableValues="' + t + '"/></feComponentTransfer>' + (blur ? '<feGaussianBlur stdDeviation="' + blur + '"/>' : '')); }
+  // relieve con luz rasante (cuero, hormigón, papel): sombras oscuras y brillos claros
+  function relieve(id, bf, oct, seed, alto, sombra, brillo){
+    var luz = ruido('fractalNoise', bf, oct, seed) + '<feDiffuseLighting in="r" surfaceScale="' + alto + '" lighting-color="#fff" result="l"><feDistantLight azimuth="235" elevation="50"/></feDiffuseLighting>';
+    return capaF(id + 's', luz + '<feColorMatrix in="l" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ' + (-sombra) + ' 0 0 0 ' + (sombra * .72) + '"/>') +
+      capaF(id + 'b', luz + '<feColorMatrix in="l" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 ' + brillo + ' 0 0 0 ' + (-brillo * .82) + '"/>');
+  }
+  function picos(n, en, alto){ var v = []; for(var i = 0; i < n; i++) v.push(en.indexOf(i) >= 0 ? alto : 0); return v.join(' '); }
+  // vetas: los pliegues finos del ruido «turbulence» (alfa alta cerca del pliegue), con un halo suave; los puntitos sueltos quedan como inclusiones
+  function marmol(base, vn, nube, fuerte, sem){ var f = fuerte || 1, z = sem || 0, bl = '<feGaussianBlur stdDeviation=".8"/>';
+    return svgTx(900, 900, '<rect width="100%" height="100%" fill="' + base + '"/>' + capa('n', 'fractalNoise', '.0028', 4, 7 + z, nube, .9, -.32) +
+      capa('h', 'turbulence', '.0017 .004', 5, 11 + z, nube, -3, .85 * f, '<feGaussianBlur stdDeviation="5"/>') + capa('v', 'turbulence', '.0017 .004', 5, 11 + z, vn, -8, 1.04 * f, bl) +
+      capa('w', 'turbulence', '.0031 .0073', 5, 4 + z, vn, -12, .7 * f, '<feGaussianBlur stdDeviation="1.2"/>') + capa('x', 'turbulence', '.0011 .0026', 4, 21 + z, vn, -5, .6 * f, bl) + capa('m', 'fractalNoise', '.012', 3, 5 + z, nube, .5, -.2)); }
+  // madera: vetas largas, anillos, poros y (si tablas) uniones entre tablas
+  function madera(base, claro, oscuro, tablas, blanca){
+    var W = 1200, H = 800, s = '<rect width="100%" height="100%" fill="' + base + '"/>' + capa('c', 'fractalNoise', '.0025 .07', 4, 3, claro, 1.5, -.55) +
+      contorno('a', '.0011 .016', 4, 8, oscuro, '0 .5 0 0 .45 0 0 .5 0 0 .45 0 0 .5 0 0 .45 0 0 .5 0', .5) + capa('g', 'fractalNoise', '.004 .32', 3, 13, oscuro, 1.7, -.8) +
+      capa('p', 'fractalNoise', '.03 .9', 2, 17, oscuro, 2.6, -1.75) + capa('s', 'fractalNoise', '.0015 .006', 2, 5, oscuro, .7, -.28);
+    if(blanca) s += '<rect width="100%" height="100%" fill="#F4F1EC" opacity=".55"/>' + capa('b', 'fractalNoise', '.003 .2', 3, 23, '#FFFFFF', 1.4, -.5);
+    if(tablas){ var h = H / tablas;
+      for(var i = 0; i < tablas; i++){ var y = i * h, x = ((i * 467) % W);
+        s += '<rect y="' + y.toFixed(1) + '" width="' + W + '" height="' + h.toFixed(1) + '" fill="' + (i % 2 ? '#000' : '#fff') + '" opacity="' + (.035 + (i % 3) * .015) + '"/>' +
+          '<rect y="' + (y - 1).toFixed(1) + '" width="' + W + '" height="2.4" fill="' + oscuro + '" opacity=".75"/><rect y="' + (y + 1.4).toFixed(1) + '" width="' + W + '" height="1" fill="#fff" opacity=".18"/>' +
+          '<rect x="' + x + '" y="' + y.toFixed(1) + '" width="1.6" height="' + h.toFixed(1) + '" fill="' + oscuro + '" opacity=".32"/>'; } }
+    return svgTx(W, H, s); }
+  function motas(base, mota, f, k){ return svgTx(600, 600, '<rect width="100%" height="100%" fill="' + base + '"/>' + capa('m', 'fractalNoise', f || '.9', 2, 2, mota, k || 3.2, -1.9) + capa('s', 'fractalNoise', '.012', 3, 9, mota, .6, -.18)); }
+  function claro(c, p){ return 'color-mix(in srgb, ' + c + ', #fff ' + p + '%)'; }
+  function oscuro(c, p){ return 'color-mix(in srgb, ' + c + ', #000 ' + p + '%)'; }
+  function textura(k, color){
+    var T = TEXTURAS[k]; if(!T) return null; var img, base = T[1], tinte = /^#[0-9a-f]{6}$/i.test(color || '') ? color : '';
+    if(k === 'marmol') img = marmol('#F4F2EF', '#8E8A85', '#D9D5CF');
+    else if(k === 'calacatta') img = marmol('#F6F3EE', '#9C8055', '#E2DACB', 1.5, 30);
+    else if(k === 'marmol-gris') img = marmol('#E2E1DE', '#5F5D5A', '#C2C0BC', .9, 0);
+    else if(k === 'marmol-rosa') img = marmol('#F2E2DF', '#A87E7C', '#E0C6C2', 1, 70);
+    else if(k === 'marmol-negro') img = marmol('#141414', '#D9D5CE', '#2E2E2E', 1.12, 0);
+    else if(k === 'marmol-verde') img = marmol('#12302A', '#BFDCCB', '#1E4A3F', 1.12, 30);
+    else if(k === 'granito') img = svgTx(500, 500, '<rect width="100%" height="100%" fill="#8E8B88"/>' + capa('a', 'fractalNoise', '.55', 2, 3, '#1C1B1A', 5, -3.1) + capa('b', 'fractalNoise', '.6', 2, 9, '#F2EFEA', 5, -3.3) + capa('c', 'fractalNoise', '.5', 2, 15, '#B98E7A', 5, -3.4) + relieve('r', '.4', 2, 4, 1.2, .25, .2));
+    else if(k === 'piedra') img = svgTx(600, 600, '<rect width="100%" height="100%" fill="#ECE6DE"/>' + capa('m', 'fractalNoise', '.85', 2, 2, '#857B70', 3.4, -1.9) + capa('s', 'fractalNoise', '.012', 3, 9, '#857B70', .6, -.18) + relieve('r', '.035', 4, 6, 1.6, .22, .25));
+    else if(k === 'travertino') img = svgTx(900, 600, '<rect width="100%" height="100%" fill="#E5D9C6"/>' + capa('t', 'fractalNoise', '.002 .05', 4, 6, '#B09878', 1.6, -.6) + contorno('l', '.0015 .03', 3, 4, '#9C8466', picos(15, [5, 9], .35), .4) + capa('p', 'fractalNoise', '.25 .7', 2, 3, '#8A7258', 3.4, -2.3) + relieve('r', '.01 .08', 3, 9, 1.4, .2, .2));
+    else if(k === 'arena') img = svgTx(600, 600, '<rect width="100%" height="100%" fill="#E9DFCF"/>' + capa('m', 'fractalNoise', '.9', 2, 2, '#A8936F', 3.2, -1.95) + capa('o', 'fractalNoise', '.004 .012', 3, 6, '#C9B48F', 1.4, -.5) + relieve('r', '.012 .03', 3, 6, 2.4, .2, .16));
+    else if(k === 'hormigon') img = svgTx(700, 700, '<rect width="100%" height="100%" fill="#BDBAB4"/>' + capa('n', 'fractalNoise', '.006', 4, 3, '#8F8C86', 1.1, -.4) + capa('p', 'fractalNoise', '.35', 2, 7, '#55524D', 6, -4.15) + relieve('r', '.06', 4, 12, 1.8, .28, .22));
+    else if(k === 'cemento') img = motas('#CFCCC7', '#6E6B66', '.7', 2.6);
+    else if(k === 'lino') img = svgTx(400, 400, '<rect width="100%" height="100%" fill="#EFE9DE"/>' + capa('h', 'fractalNoise', '.02 .9', 2, 4, '#A79A82', 1.3, -.55) + capa('v', 'fractalNoise', '.9 .02', 2, 8, '#A79A82', 1.3, -.55) + capa('s', 'fractalNoise', '.01', 3, 3, '#A79A82', .5, -.18));
+    else if(k === 'algodon') img = svgTx(600, 600, '<rect width="100%" height="100%" fill="#FAF7F0"/>' + capa('f', 'fractalNoise', '.05 .5', 2, 5, '#D6CDB9', 2, -1.05) + capa('g', 'fractalNoise', '.5 .05', 2, 9, '#D6CDB9', 2, -1.1) + relieve('r', '.04', 4, 8, 2, .16, .22));
+    else if(k === 'papel') img = svgTx(600, 600, '<rect width="100%" height="100%" fill="#D6BE98"/>' + capa('p', 'fractalNoise', '.75', 3, 5, '#8E7047', 1.6, -.6) + capa('f', 'fractalNoise', '.05 .5', 2, 2, '#7A5A33', 2, -1.05) + capa('g', 'fractalNoise', '.008', 4, 9, '#F4E6CC', .9, -.32) + relieve('r', '.05', 3, 3, 1.2, .14, .14));
+    else if(k === 'terrazo') img = svgTx(500, 500, '<rect width="100%" height="100%" fill="#F1EEE9"/>' + capa('m', 'fractalNoise', '.9', 2, 4, '#A8A098', 2.2, -1.75) + (function(){ var s = '', c = ['#D7A487', '#93ABA0', '#C7BFB3', '#E6C79C', '#7F8E99'], x = 7;
+      for(var i = 0; i < 150; i++){ x = (x * 9301 + 49297) % 233280; var px = x % 500, py = (x * 7) % 500, r = 4 + x % 13, a = x % 360; s += '<path transform="translate(' + px + ' ' + py + ') rotate(' + a + ')" d="M0 ' + (-r) + 'L' + r * .9 + ' ' + (-r * .2) + 'L' + r * .5 + ' ' + r * .8 + 'L' + (-r * .7) + ' ' + r * .6 + 'L' + (-r * .9) + ' ' + (-r * .4) + 'Z" fill="' + c[i % 5] + '" opacity=".85"/>'; } return s; })());
+    else if(k === 'crema') img = 'radial-gradient(120% 90% at 30% 10%, rgba(255,255,255,.7), rgba(255,255,255,0) 60%), ' + motas('#F6EDE2', '#C9AE8C', '1.1', 1.8);
+    else if(k === 'corcho') img = svgTx(500, 500, '<rect width="100%" height="100%" fill="#C29467"/>' + capa('a', 'fractalNoise', '.09', 3, 3, '#7A5131', 2.6, -1.3) + capa('b', 'fractalNoise', '.25', 2, 8, '#E2BE8E', 2.6, -1.55) + capa('c', 'fractalNoise', '.7', 2, 13, '#4E301B', 4, -2.7) + relieve('r', '.12', 3, 5, 1.6, .25, .15));
+    else if(k === 'ratan') img = svgTx(48, 48, '<rect width="48" height="48" fill="#DDBF8F"/><g fill="none" stroke-linecap="round"><path d="M0 12H48M0 36H48M12 0V48M36 0V48" stroke="#B48C55" stroke-width="7"/><path d="M0 12H48M0 36H48M12 0V48M36 0V48" stroke="#EBD3A8" stroke-width="2.4"/><path d="M-6 6 6 -6M18 30 30 18M42 54 54 42M-6 30 30 -6M18 54 54 18M-6 54 54 -6" stroke="#C79F66" stroke-width="5"/><path d="M-6 54 54 -6M18 54 54 18M-6 30 30 -6" stroke="#F1DDB6" stroke-width="1.4"/></g><g fill="#6E4C25" opacity=".85"><circle cx="24" cy="24" r="5.2"/><circle cx="0" cy="0" r="5.2"/><circle cx="48" cy="0" r="5.2"/><circle cx="0" cy="48" r="5.2"/><circle cx="48" cy="48" r="5.2"/></g>');
+    else if(k === 'cuero') img = 'radial-gradient(130% 100% at 50% 30%, rgba(255,255,255,.08), rgba(0,0,0,.28)), ' + svgTx(500, 500, '<rect width="100%" height="100%" fill="#6B3F25"/>' + capa('n', 'fractalNoise', '.008', 3, 4, '#3E2213', 1, -.38) + relieve('r', '.16', 3, 7, 2.2, .45, .22) + capa('a', 'fractalNoise', '.9', 2, 9, '#2C170C', 2.4, -1.6));
+    else if(k === 'madera-blanca') img = madera('#E8E2D8', '#FFFFFF', '#8D7F6E', 5, true);
+    else if(k === 'madera-clara') img = madera('#E2CBA6', '#F3E2C3', '#9C7445');
+    else if(k === 'madera-roble') img = madera('#BF9262', '#D9B184', '#6A4322');
+    else if(k === 'tablas') img = madera('#B98A59', '#D4AA78', '#5E3A1C', 5);
+    else if(k === 'madera-miel') img = madera('#B0743B', '#D19A5C', '#4E2509');
+    else if(k === 'madera-nogal') img = madera('#5A3A26', '#7A5236', '#1B0E06');
+    else if(k === 'madera-ebano') img = madera('#2A1E17', '#46342A', '#0A0605');
+    else if(k === 'oro') img = 'linear-gradient(125deg, #A87A2D 0%, #E9CB82 22%, #C59A47 42%, #F6E1A6 60%, #B98B3B 80%, #E2C27C 100%), ' + motas('#D7B26A', '#7D5A1E', '1', 1.6);
+    else if(k === 'pizarra') img = svgTx(600, 600, '<rect width="100%" height="100%" fill="#1E2422"/>' + capa('c', 'fractalNoise', '.6', 3, 4, '#FFFFFF', .5, -.22) + capa('n', 'fractalNoise', '.008', 3, 2, '#FFFFFF', .35, -.12) + capa('t', 'fractalNoise', '.004 .03', 3, 7, '#FFFFFF', .5, -.2));
+    else if(k === 'terciopelo'){ var c = tinte || 'var(--oscuro)'; base = tinte || 'var(--oscuro)';
+      img = 'radial-gradient(130% 95% at 28% 12%, ' + claro(c, 32) + ' 0%, ' + c + ' 55%, ' + oscuro(c, 30) + ' 100%), ' + svgTx(400, 400, capa('n', 'fractalNoise', '.9', 2, 3, '#000000', .9, -.5)); }
+    else if(k === 'saten'){ var c2 = tinte || 'var(--resalte)'; base = tinte || 'var(--resalte)';
+      img = 'linear-gradient(115deg, ' + [[c2, 0], [claro(c2, 45), 14], [c2, 28], [oscuro(c2, 22), 40], [claro(c2, 30), 55], [c2, 66], [oscuro(c2, 14), 80], [claro(c2, 40), 92], [c2, 100]].map(function(x){ return x[0] + ' ' + x[1] + '%'; }).join(', ') + ')'; }
+    else if(k === 'acuarela') img = 'radial-gradient(40% 55% at 18% 25%, color-mix(in srgb, var(--resalte) 55%, transparent), transparent 70%), radial-gradient(45% 50% at 85% 30%, color-mix(in srgb, var(--acento) 28%, transparent), transparent 70%), radial-gradient(55% 45% at 50% 95%, color-mix(in srgb, var(--resalte) 40%, transparent), transparent 70%), ' + motas('#FBF7F2', '#C8B9A6', '1', 1.2);
+    return { img: img, base: base || 'var(--papel)', oscura: !!T[2], nombre: T[0], tinte: !!T[3] };
+  }
+
+
+  var HOJAS = '<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M4 56C14 40 24 26 44 8"/><path d="M14 41c-6-3-9-9-8-15 6 2 9 8 8 15zM20 33c-2-6 0-12 5-16 3 6 1 12-5 16zM27 25c-6-1-10-6-11-12 6 0 10 5 11 12zM33 18c-1-6 2-11 7-14 2 6-1 11-7 14zM24 37c6-3 12-2 16 3-6 3-12 2-16-3zM31 29c5-4 11-4 16 0-5 4-11 4-16 0z"/></svg>';
+  return { TEXTURAS: TEXTURAS, textura: textura, ORN: ORN, ornamento: ornamento, ICONOS: ICONOS, REGALOS: REGALOS, ADORNOS: ADORNOS, CONTORNOS: CONTORNOS, ESQUINAS: ESQUINAS, ACABADOS: ACABADOS, FORMAS: FORMAS, ANIMS: ANIMS, icono: icono, regaloSvg: regaloSvg, frente: frente, dorso: dorso };
+})();
+/* el nombre de la tarjeta entra entero: si con la letra elegida igual no entra, se achica hasta que entre */
+(function(){
+  if(typeof document === 'undefined' || typeof window === 'undefined') return;
+  function ajustar(el){
+    if(!el.isConnected || !el.clientWidth) return;
+    el.style.fontSize = ''; var cs = parseFloat(getComputedStyle(el).fontSize) || 12, min = cs * .5, n = 0;
+    while(el.scrollWidth > el.clientWidth + 1 && cs > min && n++ < 30){ cs *= .95; el.style.fontSize = cs + 'px'; }
+  }
+  function todos(){ Array.prototype.forEach.call(document.querySelectorAll('.tv-nom'), ajustar); }
+  var t = 0; function luego(){ clearTimeout(t); t = setTimeout(todos, 60); }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', luego); else luego();
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(luego);
+  window.addEventListener('resize', luego);
+  try{ new MutationObserver(function(ms){ for(var i = 0; i < ms.length; i++) if(ms[i].addedNodes.length){ luego(); return; } }).observe(document.documentElement, { childList: true, subtree: true }); }catch(e){}
 })();
 
 /* Decoración de las páginas públicas (la de la tarjeta y la del menú). La usan las dos igual:
    tfDecorar(C, encabezado, () => el logo del encabezado) pone el fondo de la página, el estilo del encabezado,
    los botones, los recuadros, cómo entra el contenido, el borde de abajo del encabezado y los detalles que se mueven. */
 function tfDecorar(C, hero, logoDe){
+  tfCursivas(document.body);
+  if(window.MutationObserver){ var curT = 0; new MutationObserver(function(){ clearTimeout(curT); curT = setTimeout(function(){ tfCursivas(document.body); }, 30); }).observe(document.body, { childList: true, subtree: true }); }
     var G = C.pagina || {}, root = document.documentElement, cs = getComputedStyle(root);
     var col = function(v){ return (cs.getPropertyValue(v) || '').trim() || '#888888'; };
     var svgUrl = function(x){ return 'url("data:image/svg+xml,' + encodeURIComponent(x) + '")'; };
@@ -1159,9 +1608,24 @@ function tfDecorar(C, hero, logoDe){
     FONDOS.granos = svgUrl('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><g fill="' + ac + '" fill-opacity=".14">' + [[24, 26, 30], [84, 18, -40], [56, 70, 70], [104, 92, 10], [18, 98, -20]].map(function(q){ return '<g transform="translate(' + q[0] + ' ' + q[1] + ') rotate(' + q[2] + ')"><ellipse rx="7" ry="9.6"/><path d="M-1.4-8.8C3.6-3.8-3.2 3.2 1.4 8.8" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/></g>'; }).join('') + '</g></svg>') + ' 0 0 / 120px 120px';
     FONDOS.tijeritas = svgUrl('<svg xmlns="http://www.w3.org/2000/svg" width="130" height="130" fill="none" stroke="' + ac + '" stroke-opacity=".16" stroke-width="2.2" stroke-linecap="round"><g transform="translate(30 34) rotate(-30) scale(.42)"><circle cx="22" cy="46" r="12"/><circle cx="22" cy="14" r="12"/><path d="M33 41 126 18M33 19 126 42"/></g><g transform="translate(78 92) rotate(25) scale(.36)"><circle cx="22" cy="46" r="12"/><circle cx="22" cy="14" r="12"/><path d="M33 41 126 18M33 19 126 42"/></g></svg>') + ' 0 0 / 130px 130px';
     if(FONDOS[G.fondo]) document.body.style.background = FONDOS[G.fondo] + ', var(--fondo)';
+    // texturas (mármol, madera, piedra, lino…): con un velo del color de fondo para que el texto se lea
+    else if(/^tx-/.test(G.fondo || '') && TV.textura){ var tf = TV.textura(G.fondo.slice(3), G.fondoColor); if(tf){ var vl = tf.oscura ? 84 : 30, velo = 'color-mix(in srgb, var(--fondo) ' + vl + '%, transparent)';
+      document.body.style.background = 'linear-gradient(' + velo + ', ' + velo + '), ' + tf.img + ', ' + tf.base; document.body.style.backgroundSize = 'auto'; } }
     // estilo del encabezado, botones, recuadros y cómo entra el contenido
     if(/^(acento|degrade|claro)$/.test(G.encabezado || '')) root.classList.add('enc-' + G.encabezado);
-    if(/^(pildora|rectos)$/.test(G.botones || '')) root.classList.add('bot-' + G.botones);
+    else if(/^tx-/.test(G.encabezado || '') && TV.textura){ var th = TV.textura(G.encabezado.slice(3), G.encColor); if(th){ root.style.setProperty('--hero-img', th.img); root.style.setProperty('--hero-fin', th.base); root.classList.add('enc-tx', th.oscura ? 'enc-txosc' : 'enc-txclaro'); } }
+    root.classList.add('bot-' + (/^(pildora|rectos)$/.test(G.botones || '') ? G.botones : 'redondeados'));
+    // alto del encabezado: el elegido en Diseño (o «a mano», en px); cada página puede tener el suyo (window.tfEncAlto)
+    var ENC0 = /^(compacto|normal|alto|auto|libre)$/.test(G.encAlto || '') ? G.encAlto : 'normal', ENC0PX = +G.encAltoPx || 380;
+    window.tfEncAlto = function(modo, px){
+      var m = /^(compacto|normal|alto|auto|libre)$/.test(modo || '') ? modo : ENC0, v = m === modo ? (+px || 380) : ENC0PX;
+      ['compacto', 'normal', 'alto', 'auto', 'libre'].forEach(function(k){ root.classList.remove('enc-a-' + k); });
+      root.classList.add('enc-a-' + m);
+      if(m === 'libre') root.style.setProperty('--enc-alto', Math.max(140, Math.min(760, v)) + 'px'); else root.style.removeProperty('--enc-alto');
+    };
+    var EP = (C.nav && C.nav.enc) || {}; window.tfEncAlto(EP.alto, EP.px);   // la de esta página (Servicios, Tarjeta, Turnos…)
+    // fotos: forma, tamaño y tamaño de los carretes (Diseño → Fotos)
+    root.classList.add('fa-' + (/^(horizontal|cuadrada|vertical|panoramica)$/.test(G.fotoForma || '') ? G.fotoForma : 'horizontal'), 'fg-' + (/^(chica|mediana|grande|completa)$/.test(G.fotoTam || '') ? G.fotoTam : 'mediana'), 'cg-' + (/^(chico|mediano|grande|entero)$/.test(G.carTam || '') ? G.carTam : 'grande'));
     if(/^(sombra|linea|color)$/.test(G.recuadros || '')) root.classList.add('rec-' + G.recuadros);
     if(/^(aparecer|zoom|ninguna)$/.test(G.entrada || '')) root.classList.add('ent-' + G.entrada);
     // borde de abajo del encabezado
@@ -1175,10 +1639,20 @@ function tfDecorar(C, hero, logoDe){
       gotas: (function(){ var d = 'M0 0 H400 V12', g = [[375, 16, 22], [330, 22, 30], [272, 14, 16], [214, 20, 26], [150, 16, 20], [96, 22, 32], [40, 14, 18]];
         g.forEach(function(q){ var x = q[0], w = q[1], L = q[2]; d += ' H' + (x + w / 2) + ' V' + (12 + L - w / 2) + ' A' + (w / 2) + ' ' + (w / 2) + ' 0 0 1 ' + (x - w / 2) + ' ' + (12 + L - w / 2) + ' V12'; }); return d + ' H0 Z'; })()
     };
-    var corte = G.corte || 'ola';
+    var corte = G.corte || 'ola', svgM = function(d){ return 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 46" preserveAspectRatio="none"><path d="' + d + '"/></svg>') + '")'; };
+    // el borde de abajo recorta el encabezado (máscara): el fondo (color, degradé o textura) sigue hasta la curva, sin cortes
+    var W2 = 'M0 36 C 100 54, 180 16, 270 32 S 360 46, 400 38 L400 0 L0 0 Z', BORDE = {
+      ola: 'M0 22 C 90 50, 170 4, 260 20 S 360 38, 400 26', curva: 'M0 0 Q200 84 400 0', diagonal: 'M400 6 L0 40', picos: 'M0 38 L50 16 L100 38 L150 8 L200 38 L250 18 L300 38 L350 10 L400 38',
+      zigzag: CAM.zigzag.replace(/^M0 0 V18/, 'M0 18').replace(/ V0 Z$/, ''), doble: 'M0 36 C 100 54, 180 16, 270 32 S 360 46, 400 38', gotas: CAM.gotas.replace(/^M0 0 H400 V12/, 'M400 12').replace(/ H0 Z$/, ' H0') };
+    var mH = 'linear-gradient(#000 0 0) top / 100% calc(100% - var(--corte-h, 40px) + 1px) no-repeat', mascara = '';
     if(CAM[corte]){
-      wave.querySelector('path').setAttribute('d', CAM[corte]);
-      if(corte === 'doble'){ var p2 = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p2.setAttribute('class', 'w2'); p2.setAttribute('d', 'M0 36 C 100 54, 180 16, 270 32 S 360 46, 400 38 L400 0 L0 0 Z'); wave.insertBefore(p2, wave.firstChild); }
+      wave.querySelector('path').setAttribute('d', corte === 'doble' ? W2 : CAM[corte]);
+      mascara = mH + ', ' + svgM(corte === 'doble' ? W2 : CAM[corte]) + ' bottom / 100% var(--corte-h, 40px) no-repeat';
+      // «Ola doble»: la segunda ola, más clara, del color del fondo de la página
+      if(corte === 'doble'){ var p2 = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p2.setAttribute('class', 'w2'); p2.setAttribute('fill-rule', 'evenodd'); p2.setAttribute('d', W2 + ' ' + CAM.ola); /* entre las dos olas (evenodd) */ wave.appendChild(p2); }
+      var ln = /^(fina|gruesa|doble|punteada)$/.test(G.corteLinea || '') ? G.corteLinea : '';
+      if(ln && BORDE[corte]){ var bd = BORDE[corte === 'doble' ? 'ola' : corte];
+        [[bd, '']].concat(ln === 'doble' ? [[bd, 'l2']] : []).forEach(function(x){ var l = document.createElementNS('http://www.w3.org/2000/svg', 'path'); l.setAttribute('d', x[0]); l.setAttribute('class', 'linea ' + ln + ' ' + x[1]); l.setAttribute('vector-effect', 'non-scaling-stroke'); wave.appendChild(l); }); }
     }
     else {
       var el = document.createElement('span'); el.setAttribute('aria-hidden', 'true');
@@ -1186,7 +1660,11 @@ function tfDecorar(C, hero, logoDe){
       if(corte === 'toldo') el.innerHTML = new Array(15).join('<i></i>');
       wave.parentNode.replaceChild(el, wave);
       root.style.setProperty('--corte-h', corte === 'feston' ? '16px' : corte === 'toldo' ? '24px' : corte === 'nubes' ? '26px' : '0px');
+      if(corte === 'feston') mascara = mH + ', radial-gradient(circle at 50% 0, #000 11px, transparent 11.5px) left bottom / 22px 16px repeat-x';
+      if(corte === 'nubes') mascara = mH + ', radial-gradient(circle at 50% 0, #000 16px, transparent 16.5px) left bottom / 48px 26px repeat-x, radial-gradient(circle at 50% 0, #000 10px, transparent 10.5px) 24px bottom / 48px 26px repeat-x';
+      if(corte === 'toldo') root.classList.add('corte-sin-mascara');
     }
+    if(mascara){ hero.style.webkitMask = mascara; hero.style.mask = mascara; hero.classList.add('con-mascara'); }
     tfAmbiente(C);
     // detalles del encabezado
     var D = G.heroDeco, h = '';
@@ -1211,6 +1689,11 @@ function tfDecorar(C, hero, logoDe){
     if(D === 'nieve') for(var ni = 0; ni < 34; ni++) h += '<i class="hd-copo" style="left:' + ((ni * 29 + 3) % 100) + '%;--t:' + (2 + (ni * 3) % 4) + 'px;--v:' + (5 + (ni * 7) % 6) + 's;animation-delay:-' + (ni * .37).toFixed(2) + 's"></i>';
     if(D === 'corazones') for(var ci = 0; ci < 10; ci++) h += '<i class="hd-corazon" style="left:' + ((ci * 41 + 7) % 96) + '%;--t:' + (10 + (ci * 5) % 10) + 'px;--v:' + (5 + (ci * 3) % 4) + 's;animation-delay:-' + (ci * .7).toFixed(2) + 's"><svg viewBox="-7 -6 14 13"><path d="' + HEART + '"/></svg></i>';
     if(D === 'rayos') h = '<i class="hd-rayos"></i>';
+    if(TV.ORN && TV.ORN[D]) h = TV.ornamento(D, 'hd');
+    if(D === 'marco') h = '<i class="hd-marco"></i>';
+    if(D === 'arco') h = '<i class="hd-arco"></i>';
+    if(D === 'ramas'){ var RM = '<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M4 56C14 40 24 26 44 8"/><path d="M14 41c-6-3-9-9-8-15 6 2 9 8 8 15zM20 33c-2-6 0-12 5-16 3 6 1 12-5 16zM27 25c-6-1-10-6-11-12 6 0 10 5 11 12zM33 18c-1-6 2-11 7-14 2 6-1 11-7 14zM24 37c6-3 12-2 16 3-6 3-12 2-16-3zM31 29c5-4 11-4 16 0-5 4-11 4-16 0z"/></svg>';
+      h = '<i class="hd-rama a">' + RM + '</i><i class="hd-rama b">' + RM + '</i><i class="hd-rama c">' + RM + '</i>'; }
     if(D === 'fugaces') [[6, 14, 5], [38, 6, 7], [64, 22, 6.2]].forEach(function(b, i){ h += '<i class="hd-fugaz" style="left:' + b[0] + '%;top:' + b[1] + '%;--v:' + b[2] + 's;animation-delay:' + (i * 1.7).toFixed(1) + 's"></i>'; });
     if(D === 'orbita') h = '<i class="hd-orbita"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="47" ry="17" transform="rotate(-14 50 50)"/><path transform="translate(83 31) scale(.4)" d="' + STAR + '"/><path transform="translate(16 68) scale(.28)" d="' + STAR + '"/></svg></i>';
     var dv = document.createElement('div'); dv.className = 'hdeco'; dv.setAttribute('aria-hidden', 'true'); dv.innerHTML = h; hero.insertBefore(dv, hero.firstChild);
@@ -1261,8 +1744,603 @@ function tfResena(C, dentro, donde){
   return box;
 }
 
+/* *palabra* en un título → la palabra sale en la letra cursiva del diseño (--cursiva). Solo toca texto, nunca HTML. */
+function tfCursivas(raiz){
+  if(!raiz || !raiz.querySelectorAll) return;
+  raiz.querySelectorAll('h1, h2, h3, .baj, .frase, .cur-ok').forEach(function(el){
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), ns = [], n;
+    while((n = w.nextNode())) if(/\*[^*\n]+\*/.test(n.nodeValue)) ns.push(n);
+    ns.forEach(function(t){
+      var fr = document.createDocumentFragment(), partes = t.nodeValue.split(/\*([^*\n]+)\*/);
+      partes.forEach(function(x, i){ if(!x) return; if(i % 2){ var e = document.createElement('em'); e.className = 'cur'; e.textContent = x; fr.appendChild(e); } else fr.appendChild(document.createTextNode(x)); });
+      t.parentNode.replaceChild(fr, t);
+    });
+  });
+}
+
+/* Navegación entre las páginas públicas del sitio (Inicio, Sobre nosotros, Información, Menú, Tarjeta, Turnos).
+   La usan tarjeta.html, menu.html y sitio.html. C.nav = { items:[{ k, t, u }], actual, entre: 'transicion' | 'splash' | 'nada' }.
+   - Pone una fila de botones arriba del encabezado (#hero) si hay más de una página.
+   - Al ir a otra página: con «transicion» se cierra un círculo del color oscuro y la otra página lo abre;
+     con «splash» la otra página muestra la bienvenida otra vez (splash.js); con «nada», cambia sin más.
+   - Dentro de sitio.html los links a #pagina no recargan: los atiende sitio.html (window.tfIrPagina). */
+function tfNav(C, hero){
+  var N = C.nav || {}, items = (N.items || []).filter(function(x){ return x && x.t && x.u; }), P = C.prefijo || 'tf_', PREVIA = !!C.vistaPrevia;
+  var root = document.documentElement, quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  // llegó desde otra página del sitio: abre el círculo (la bienvenida, si toca, la decide splash.js)
+  var vino = false; try{ vino = sessionStorage.getItem(P + 'nav-vino') === '1'; sessionStorage.removeItem(P + 'nav-vino'); }catch(e){}
+  if(vino && N.entre === 'transicion' && !quieto){
+    var o = document.createElement('div'); o.className = 'tf-tr abre'; o.innerHTML = '<i></i>'; document.body.appendChild(o);
+    setTimeout(function(){ o.remove(); }, 900);
+  }
+  if(PREVIA) tfPrevia(C, items);
+  if(!hero || items.length < 2) return null;
+  // estilo elegido en el editor (C.pagina.nav): dónde van, forma, efecto, alineación, tamaño, color y letra
+  var E = (C.pagina || {}).nav || {}, OK = { lugar: /^(arriba|encabezado|debajo|fija|abajo|menu)$/, forma: /^(pildora|contorno|solida|cuadrada|texto|subrayado|vidrio)$/, efecto: /^(nada|subir|linea|brillo|relleno|zoom)$/, alin: /^(centro|izq|der|estirar)$/, tam: /^(chico|normal|grande)$/, color: /^(resalte|acento|papel|oscuro)$/, letra: /^(sans|serif|mayus)$/ };
+  OK.fondo = /^(encabezado|contraste|fondo)$/; OK.estilo = /^(lista|carrete|botones|grandes|grandesc)$/;
+  if(!E.estilo && E.pocas) E.estilo = E.pocas;   // antes se llamaba «pocas»
+  var DEF = { lugar: 'arriba', fondo: 'encabezado', estilo: 'lista', forma: 'pildora', efecto: 'nada', alin: 'centro', tam: 'normal', color: 'resalte', letra: 'sans' }, cl = ['tf-nav'];
+  Object.keys(DEF).forEach(function(k){ var v = OK[k].test(E[k] || '') ? E[k] : DEF[k]; E[k] = v; if(k !== 'estilo') cl.push('nv-' + k.charAt(0) + '-' + v); });
+  if(/^(abajo|menu)$/.test(E.lugar) && E.estilo !== 'carrete') E.estilo = 'lista';   // la barra de abajo y el ☰ son siempre de píldoras
+  cl.push('nv-s-' + E.estilo);
+  // en el celular, con más de 3 botones apilados en el encabezado (o arriba), pasan a carrete: el encabezado no se estira tanto
+  if(/^(encabezado|arriba)$/.test(E.lugar) && /^(botones|grandes)$/.test(E.estilo) && items.length - 1 > 3 && window.innerWidth < 640){ E.estilo = E.estilo === 'grandes' ? 'grandesc' : 'carrete'; cl = cl.filter(function(c){ return !/^nv-s-/.test(c); }); cl.push('nv-s-' + E.estilo); }
+  var GR = /^(botones|grandes|grandesc)$/.test(E.estilo);   // botones como los del encabezado o los grandes del Inicio
+  var nav = document.createElement('nav'); nav.className = cl.join(' '); nav.setAttribute('aria-label', 'Páginas');
+  // los botones (grandes o como los del encabezado) llevan a las OTRAS páginas: la actual no va
+  nav.innerHTML = items.map(function(x){
+    var t = esc(String(x.t).replace(/\*/g, '')), on = x.k === N.actual ? ' class="on" aria-current="page"' : '', h = esc(PREVIA && !/^#/.test(x.u) ? '#' : x.u);
+    if(E.estilo === 'botones') t = tfIcono(x.k) + '<span>' + t + '</span>';
+    else if(GR) t = '<span class="nv-ic">' + tfIcono(x.k) + '</span><span class="nv-tx"><b>' + t + '</b>' + (TF_SUB[x.k] ? '<small>' + TF_SUB[x.k] + '</small>' : '') + '</span><svg class="nv-fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+    return '<a href="' + h + '" data-k="' + esc(x.k) + '"' + on + (GR && x.k === N.actual ? ' hidden' : '') + '>' + t + '</a>';
+  }).join('');
+  if(E.lugar === 'debajo') hero.parentNode.insertBefore(nav, hero.nextSibling);
+  else if(E.lugar === 'fija') hero.parentNode.insertBefore(nav, hero);
+  else if(E.lugar === 'abajo'){ document.body.appendChild(nav); root.classList.add('nv-abajo'); }
+  else if(E.lugar === 'menu'){
+    document.body.appendChild(nav);
+    var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'tf-nav-btn'; bt.setAttribute('aria-label', 'Páginas'); bt.setAttribute('aria-expanded', 'false');
+    bt.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'; hero.appendChild(bt);
+    var abrir = function(si){ nav.classList.toggle('abierto', si); bt.setAttribute('aria-expanded', si ? 'true' : 'false'); };
+    bt.addEventListener('click', function(e){ e.stopPropagation(); abrir(!nav.classList.contains('abierto')); });
+    document.addEventListener('click', function(e){ if(!nav.contains(e.target)) abrir(false); });
+    window.addEventListener('scroll', function(){ abrir(false); }, { passive: true });
+  }
+  else if(E.lugar === 'encabezado'){
+    // adentro del encabezado, después de sus botones («Ver los servicios», «Pedir turno»…)
+    var bh = document.createElement('div'); bh.className = 'tf-navbar en-hero'; bh.appendChild(nav); hero.appendChild(bh);
+  }
+  else {
+    // arriba: barra propia ANTES del encabezado (nunca encima del logo ni cortada por el borde)
+    // fondo «encabezado»: va adentro del encabezado (con su fondo y su animación); si no, franja propia arriba
+    var barra = document.createElement('div'); barra.className = 'tf-navbar'; barra.appendChild(nav);
+    if(E.fondo === 'encabezado'){ barra.classList.add('en-enc'); hero.insertBefore(barra, hero.firstChild); }
+    else hero.parentNode.insertBefore(barra, hero);
+    root.classList.add('nv-arriba');
+  }
+  // si no entran todas en una fila (celular), la barra se pliega: «Página actual ▾» abre la lista entera.
+  // Así nunca quedan botones cortados por el borde.
+  var caja = nav.parentNode && nav.parentNode.classList.contains('tf-navbar') ? nav.parentNode : null, tog = null;
+  if(GR && !caja && (E.lugar === 'debajo' || E.lugar === 'fija')){ caja = document.createElement('div'); caja.className = 'tf-navbar nv-caja-' + E.lugar; nav.parentNode.insertBefore(caja, nav); caja.appendChild(nav); }
+  if(caja && GR){ caja.classList.add('nb-' + E.fondo, 'nv-caja-gr'); caja = null; }
+  if(!GR && (caja || E.lugar === 'debajo' || E.lugar === 'fija')){
+    if(!caja){ caja = document.createElement('div'); caja.className = 'tf-navbar nv-caja-' + E.lugar; nav.parentNode.insertBefore(caja, nav); caja.appendChild(nav); }
+    var act = items.filter(function(x){ return x.k === N.actual; })[0];
+    tog = document.createElement('button'); tog.type = 'button'; tog.className = 'tf-nav-tog'; tog.setAttribute('aria-expanded', 'false');
+    tog.innerHTML = '<span>' + esc(String(act ? act.t : 'Páginas').replace(/\*/g, '')) + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    caja.insertBefore(tog, nav); caja.classList.add('nb-' + E.fondo);
+    var abrirL = function(si){
+      if(si && (caja.classList.contains('en-enc') || caja.classList.contains('en-hero'))){ var rr = tog.getBoundingClientRect(); nav.style.top = Math.round(rr.bottom + 6) + 'px'; }   // adentro del encabezado la lista va «fija» para que no la corte
+      caja.classList.toggle('abierta', si); tog.setAttribute('aria-expanded', si ? 'true' : 'false');
+    };
+    window.addEventListener('scroll', function(){ if(caja.classList.contains('en-enc') || caja.classList.contains('en-hero')) abrirL(false); }, { passive: true });
+    tog.addEventListener('click', function(e){ e.stopPropagation(); abrirL(!caja.classList.contains('abierta')); });
+    document.addEventListener('click', function(e){ if(!caja.contains(e.target)) abrirL(false); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') abrirL(false); });
+  }
+  var medir = function(){
+    if(!caja || getComputedStyle(caja).display === 'none') return;   // escondida (en el Inicio): se mide al mostrarse
+    if(E.estilo === 'carrete'){   // carrete de píldoras: nunca se pliega; si no entran, se deslizan con los bordes esfumados
+      nav.classList.add('carrete'); var d = nav.scrollWidth > nav.clientWidth + 2; nav.classList.toggle('desborda', d);
+      var on = nav.querySelector('.on'); if(on && d) nav.scrollLeft = Math.max(0, on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2);
+      return;
+    }
+    // «lista desplegable»: en el celular va siempre plegada (igual en todas las páginas); en compu, solo si no entra
+    if(window.innerWidth < 640){ caja.classList.add('plegada'); return; }
+    caja.classList.remove('plegada');
+    var ancho = 0; Array.prototype.forEach.call(nav.children, function(a){ ancho += a.offsetWidth + 6; });
+    var cs = getComputedStyle(nav), lugar = nav.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+    caja.classList.toggle('plegada', ancho - 6 > lugar - 24);   // con margen: así no depende de un par de píxeles de cada página
+  };
+  // al cambiar de página adentro del sitio (sin recargar): se marca la nueva y, en los botones, se esconde
+  window.tfNavActual = function(k){
+    N.actual = k;
+    Array.prototype.forEach.call(nav.children, function(a){ var on = a.getAttribute('data-k') === k; a.classList.toggle('on', on); if(on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); if(GR) a.hidden = on; });
+    if(tog){ var it = items.filter(function(x){ return x.k === k; })[0]; if(it) tog.querySelector('span').textContent = String(it.t).replace(/\*/g, ''); }
+    medir();
+  };
+  var altoEnc = function(){ var b = nav.parentNode; if(b && (b.classList.contains('en-hero') || b.classList.contains('en-enc'))) hero.style.setProperty('--nv-h', (b.offsetHeight + 16) + 'px'); };
+  var medir0 = medir; medir = function(){ medir0(); altoEnc(); };
+  medir(); window.addEventListener('resize', medir); if(document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
+  nav.addEventListener('click', function(e){
+    var a = e.target.closest('a'); if(!a) return;
+    var u = a.getAttribute('href');
+    if(/^#/.test(u)){ if(window.tfIrPagina){ e.preventDefault(); window.tfIrPagina(u.slice(1)); } return; }
+    if(PREVIA){ e.preventDefault(); return; }
+    if(e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault(); tfIr(u, e.clientX, e.clientY);
+  });
+  return nav;
+  function tfIr(u, x, y){
+    try{ sessionStorage.setItem(P + 'nav-vino', '1'); }catch(e){}
+    if(N.entre !== 'transicion' || quieto){ location.href = u; return; }
+    var o = document.createElement('div'); o.className = 'tf-tr cierra'; o.style.setProperty('--x', (x || innerWidth / 2) + 'px'); o.style.setProperty('--y', (y || 60) + 'px'); o.innerHTML = '<i></i>';
+    document.body.appendChild(o);
+    setTimeout(function(){ location.href = u; }, 430);
+    window.addEventListener('pageshow', function(ev){ if(ev.persisted) o.remove(); }); // volver atrás sin recargar
+  }
+}
+var TF_SUB = { inicio: 'La página principal', nosotros: 'Quiénes somos', info: 'Horarios, contacto y preguntas', servicios: 'Precios y servicios', menu: 'Precios y servicios', tarjeta: 'Sumá sellos y llevate premios', turnos: 'Elegí el día y el horario', mayoristas: 'Precios por cantidad' };
+function tfIcono(k){
+  var P = { inicio: '<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V19.5h13V9.5"/>', nosotros: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    servicios: '<path d="M6 3.5h12v17H6z"/><path d="M9 8h6M9 12h6M9 16h4"/>', tarjeta: '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8" cy="12" r="1.6"/><circle cx="12.5" cy="12" r="1.6"/><circle cx="17" cy="12" r="1.6"/>',
+    turnos: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', mayoristas: '<path d="M3 7h18l-2 12H5z"/><path d="M8 7V5h8v2"/>' };
+  return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (P[k === 'menu' ? 'servicios' : k] || '<path d="M7 4h7l4 4v12H7z"/><path d="M14 4v4h4"/>') + '</svg>';
+}
+/* lo mismo para cualquier link del sitio que no esté en la fila (botones de las secciones, el pie) */
+function tfNavLink(C, a){
+  if(!a || a.__tfNav) return; a.__tfNav = true;
+  a.addEventListener('click', function(e){
+    var u = a.getAttribute('href') || ''; if(!u || /^(#|https?:|mailto:|tel:)/.test(u) || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if(C.vistaPrevia){ e.preventDefault(); return; }
+    var P = C.prefijo || 'tf_', N = C.nav || {};
+    try{ sessionStorage.setItem(P + 'nav-vino', '1'); }catch(er){}
+    if(N.entre !== 'transicion' || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    e.preventDefault();
+    var o = document.createElement('div'); o.className = 'tf-tr cierra'; o.style.setProperty('--x', e.clientX + 'px'); o.style.setProperty('--y', e.clientY + 'px'); o.innerHTML = '<i></i>';
+    document.body.appendChild(o); setTimeout(function(){ location.href = u; }, 430);
+  });
+}
+
+/* En la vista previa (editor o Studio) ningún link se va a otra dirección: tocar una página le pide
+   a quien la muestra que cambie de pantalla ({ tfVista: { k, u } }); si esa página no existe en el
+   proyecto, avisa «Página aún no disponible» con el motivo. Los links de afuera se abren aparte. */
+var TF_NOMBRES = { inicio: 'Inicio', nosotros: 'Sobre nosotros', info: 'Información', servicios: 'Servicios', menu: 'Servicios', tarjeta: 'Tarjeta', turnos: 'Turnos', mayoristas: 'Mayoristas', web: 'Inicio' };
+function tfDestino(u, items){
+  var lim = function(x){ return String(x || '').replace(/^(\.\.\/|\.\/)+/, '').replace(/index\.html$/, '').replace(/\/(#|$)/, '$1').replace(/\/$/, ''); }, uu = lim(u);
+  for(var i = 0; i < items.length; i++) if(lim(items[i].u) === uu) return items[i].k;
+  var m = /^([a-z0-9-]+)(?:#([a-z0-9-]+))?/.exec(uu); if(!m) return '';
+  if(m[1] === 'web') return m[2] || 'inicio';
+  return m[1] === 'menu' ? 'servicios' : m[1];
+}
+function tfNoDisponible(nombre, motivo){
+  var v = document.querySelector('.tf-nd'); if(v) v.remove();
+  v = document.createElement('div'); v.className = 'tf-nd'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-live', 'polite');
+  v.innerHTML = '<div class="tf-nd-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg><b>Página aún no disponible</b><small></small><button type="button">Entendido</button></div>';
+  v.querySelector('small').textContent = motivo || ('«' + nombre + '» todavía no está armada en este proyecto.');
+  var cerrar = function(){ v.classList.add('fuera'); setTimeout(function(){ v.remove(); }, 220); };
+  v.querySelector('button').onclick = cerrar; v.addEventListener('click', function(e){ if(e.target === v) cerrar(); });
+  document.body.appendChild(v); setTimeout(function(){ try{ v.querySelector('button').focus(); }catch(e){} }, 30);
+}
+function tfPrevia(C, items){
+  var raiz = document.documentElement; if(raiz.__tfPrevia) return; raiz.__tfPrevia = true; // (la vista previa a veces reescribe el documento: la marca va en el <html> nuevo)
+  var actual = (C.nav || {}).actual;
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if(!a) return;
+    var u = a.getAttribute('href') || '', k = a.getAttribute('data-k') || '';
+    if(/^(mailto:|tel:|sms:)/i.test(u)) return;
+    if(/^https?:/i.test(u)){ if(a.target !== '_blank'){ e.preventDefault(); try{ window.open(u, '_blank', 'noopener'); }catch(er){} } return; }
+    if(!k && /^#/.test(u)){
+      // en la vista previa (srcdoc) un «#algo» se iría a la dirección de quien la muestra: acá solo se baja hasta esa parte
+      e.preventDefault(); var id = u.slice(1), el = id && document.getElementById(id);
+      if(el && !(window.tfIrPagina && items.some(function(x){ return x.u === u; }))) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if(!k && /^#/.test(u) === false) k = tfDestino(u, items);
+    e.preventDefault(); e.stopPropagation();
+    if(k && window.tfIrPagina && items.some(function(x){ return x.k === k && /^#/.test(x.u); })) return window.tfIrPagina(items.filter(function(x){ return x.k === k; })[0].u.slice(1));
+    if(!k || k === actual) return;
+    var it = items.filter(function(x){ return x.k === k; })[0];
+    if(!it) return tfNoDisponible(TF_NOMBRES[k] || k, '«' + (TF_NOMBRES[k] || k) + '» todavía no está prendida en este proyecto. Se prende en Studio → Páginas.');
+    var resp = false;
+    try{ window.parent.postMessage({ tfVista: { k: k, u: it.u, t: it.t } }, '*'); resp = window.parent !== window; }catch(er){}
+    if(!resp) tfNoDisponible(it.t, 'En la vista previa no se puede ir a otra página.');
+  }, true);
+}
+
 </script>
 <script>
+/* ==========================================================================
+   Lógica de la tarjeta de sellos. Este bloque es IGUAL en el script de Google
+   y en la app de sellos (lo pega el TarjetaEditor): el script es el que manda,
+   la app lo usa para mostrar el cambio al instante mientras sube.
+   Cada cliente: s = sellos en la tarjeta actual, tot = sellos de siempre,
+   cic = tarjetas completas, dp = premios intermedios ganados sin usar,
+   rp = regalos guardados (tarjetas llenas que siguieron sumando), cup = cupones,
+   dg = 1 si en esta tarjeta ya se dio el premio intermedio (así quitar y volver a sumar
+   un sello no lo da dos veces), om = 1 si se sumó desde la página del menú.
+   ========================================================================== */
+var FID = (function(){
+  var DEF = { regalo: 10, regaloTxt: 'Un regalo', desc: 5, descTipo: 'pct', pct: 10, descTxt: '' };
+  var TOK = /^[a-z0-9]{20}$/, OPID = /^[a-z0-9-]{8,40}$/;
+  var MAX_MOVS = 2000, MAX_CUP = 8, MAX_CLIENTES = 5000;
+  var CUP_K = ['percent', '2x1', 'gift', 'custom'];
+  function ent(v, min, max, d){ v = typeof v === 'string' && v.trim() !== '' ? Number(v) : v; return typeof v === 'number' && isFinite(v) && Math.floor(v) === v && v >= min && v <= max ? v : d; }
+  function txt(v, max){ return String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max); }
+  function nota(v){ return String(v == null ? '' : v).replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u2028\u2029]/g, ' ').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, 300); }
+  function cfg(c){
+    c = c && typeof c === 'object' ? c : {};
+    var r = ent(c.regalo, 4, 12, DEF.regalo);
+    var o = {
+      regalo: r,
+      regaloTxt: txt(c.regaloTxt, 40) || DEF.regaloTxt,
+      desc: ent(c.desc, 0, r - 1, Math.min(DEF.desc, r - 1)),
+      descTipo: c.descTipo === 'txt' ? 'txt' : 'pct',
+      pct: ent(c.pct, 1, 90, DEF.pct),
+      descTxt: txt(c.descTxt, 40)
+    };
+    if(o.descTipo === 'txt' && !o.descTxt) o.descTipo = 'pct';
+    return o;
+  }
+  /* ---------- verificación invisible contra robots (prueba de trabajo, sin servicios de afuera) ----------
+     El celular busca un número n tal que SHA-256("accion|b|r|n") empiece con POW_BITS ceros (unas decenas de miles
+     de intentos: medio segundo en un celular, sin que la persona lo note). El script lo comprueba con una sola cuenta,
+     y cada r se acepta una sola vez. A un robot que manda miles de pedidos le sale carísimo. */
+  var POW_BITS = 16;
+  var SHA_K = [0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2];
+  function utf8b(s){ s = String(s); var o = []; for(var i = 0; i < s.length; i++){ var c = s.charCodeAt(i);
+    if(c >= 0xd800 && c < 0xdc00 && i + 1 < s.length){ var d = s.charCodeAt(i + 1); if(d >= 0xdc00 && d < 0xe000){ c = 0x10000 + ((c - 0xd800) << 10) + (d - 0xdc00); i++; } }
+    if(c < 0x80) o.push(c); else if(c < 0x800) o.push(0xc0 | c >> 6, 0x80 | c & 63); else if(c < 0x10000) o.push(0xe0 | c >> 12, 0x80 | c >> 6 & 63, 0x80 | c & 63); else o.push(0xf0 | c >> 18, 0x80 | c >> 12 & 63, 0x80 | c >> 6 & 63, 0x80 | c & 63); }
+    return o; }
+  function sha256(str){
+    var m = utf8b(str), l = m.length * 8, H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19], W = new Array(64), i, j;
+    m.push(0x80); while(m.length % 64 !== 56) m.push(0);
+    for(i = 7; i >= 0; i--) m.push(i >= 4 ? 0 : (l >>> (i * 8)) & 255);
+    for(i = 0; i < m.length; i += 64){
+      for(j = 0; j < 16; j++) W[j] = (m[i + 4 * j] << 24) | (m[i + 4 * j + 1] << 16) | (m[i + 4 * j + 2] << 8) | m[i + 4 * j + 3];
+      for(j = 16; j < 64; j++){ var x = W[j - 15], y = W[j - 2];
+        W[j] = ((((x >>> 7) | (x << 25)) ^ ((x >>> 18) | (x << 14)) ^ (x >>> 3)) + W[j - 16] + (((y >>> 17) | (y << 15)) ^ ((y >>> 19) | (y << 13)) ^ (y >>> 10)) + W[j - 7]) | 0; }
+      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for(j = 0; j < 64; j++){
+        var t1 = (h + (((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7))) + ((e & f) ^ (~e & g)) + SHA_K[j] + W[j]) | 0;
+        var t2 = ((((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10))) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0; H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    var out = ''; for(i = 0; i < 8; i++) out += ('00000000' + (H[i] >>> 0).toString(16)).slice(-8);
+    return out;
+  }
+  function ceros(hex){ var n = 0; for(var i = 0; i < hex.length; i++){ var v = parseInt(hex.charAt(i), 16); if(v === 0){ n += 4; continue; } return n + (v < 2 ? 3 : v < 4 ? 2 : v < 8 ? 1 : 0); } return n; }
+  function powBalde(ts){ return Math.floor((ts || Date.now()) / 600000); }
+  /* la busca de a pedacitos (así la página no se traba) y avisa con fin({ b, r, n }) */
+  function powBuscar(accion, fin, bits){
+    bits = bits || POW_BITS;
+    var b = powBalde(), r = '', A = 'abcdefghijklmnopqrstuvwxyz0123456789', n = 0, cancelado = false;
+    for(var i = 0; i < 16; i++) r += A.charAt(Math.floor(Math.random() * 36));
+    var pre = accion + '|' + b + '|' + r + '|';
+    (function tramo(){
+      if(cancelado) return;
+      var hasta = n + 4000;
+      for(; n < hasta; n++) if(ceros(sha256(pre + n)) >= bits){ fin({ b: b, r: r, n: n }); return; }
+      setTimeout(tramo, 0);
+    })();
+    return function(){ cancelado = true; };
+  }
+  function powOk(accion, p, ahora, bits){
+    if(!p || typeof p !== 'object' || !/^[a-z0-9]{12,24}$/.test(String(p.r || '')) || typeof p.b !== 'number' || typeof p.n !== 'number' || p.n < 0 || p.n > 1e8) return false;
+    if(Math.abs(powBalde(ahora) - p.b) > 2) return false;
+    return ceros(sha256(accion + '|' + p.b + '|' + p.r + '|' + p.n)) >= (bits || POW_BITS);
+  }
+  function telClave(t){ var d = String(t || '').replace(/\D/g, ''); return d.length >= 8 ? d.slice(-8) : ''; }
+  function mailOk(m){ return /^[^\s@\/:]+@[^\s@\/:]+\.[^\s@\/:]{2,}$/.test(m); }
+  function cumOk(c){
+    var m = /^(\d\d)-(\d\d)$/.exec(c || ''); if(!m) return false;
+    var mes = +m[1], dia = +m[2];
+    return mes >= 1 && mes <= 12 && dia >= 1 && dia <= [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mes - 1];
+  }
+  function pila(n){ n = String(n || ''); var s = (n.indexOf(',') >= 0 ? n.slice(n.indexOf(',') + 1) : n).trim().split(/\s+/)[0] || ''; return s.slice(0, 30); }
+  function vacio(){ return { s: 0, tot: 0, cic: 0, dp: 0, rp: 0, dg: 0, cup: [] }; }
+  function cupCopia(l){ return (Array.isArray(l) ? l : []).map(function(x){ return { id: x.id, k: x.k, v: x.v, l: x.l, ts: x.ts }; }); }
+  function foto(c){ return { s: c.s, tot: c.tot, cic: c.cic, dp: c.dp, rp: c.rp, dg: c.dg, cup: cupCopia(c.cup) }; }
+  function restaurar(c, a){ c.s = a.s; c.tot = a.tot; c.cic = a.cic; c.dp = a.dp; c.rp = a.rp; if(a.dg == null) delete c.dg; else c.dg = a.dg; c.cup = cupCopia(a.cup); }
+  /* ¿ya se dio el premio intermedio en esta tarjeta? (clientes de antes, sin dg: si ya pasaron ese sello, sí) */
+  function dio(c, cf){ return c.dg != null ? !!c.dg : c.s >= cf.desc; }
+  function regalos(c, cf){ return (c.s >= cf.regalo ? 1 : 0) + (c.rp || 0); }
+  function sumarUno(c, cf){
+    if(c.s >= cf.regalo){ c.rp++; c.s = 0; c.dg = 0; } // tarjeta llena sin canjear: el regalo queda guardado y arranca otra
+    if(c.s === 0) c.dg = 0;
+    c.s++; c.tot++;
+    if(cf.desc > 0 && c.s === cf.desc && !c.dg){ c.dp++; c.dg = 1; }
+    if(c.s === cf.regalo) c.cic++;
+  }
+  function quitarUno(c, cf){
+    if(c.s <= 0) return false;
+    if(cf.desc > 0 && c.s === cf.desc && dio(c, cf)){
+      if(c.dp > 0){ c.dp--; c.dg = 0; } // el premio de esta tarjeta todavía no se usó: se saca
+      else c.dg = 1;                    // ya lo canjeó: al volver a sumar no se da otra vez
+    }
+    if(c.s === cf.regalo && c.cic > 0) c.cic--;
+    c.s--; if(c.tot > 0) c.tot--;
+    return true;
+  }
+  /* lo que ve el cliente en "Mi tarjeta" (nunca teléfono, mail ni cumpleaños) */
+  function publico(c, cf){
+    var R = regalos(c, cf), cup = [], i;
+    for(i = 0; i < Math.min(c.dp, 3); i++) cup.push(cf.descTipo === 'txt' ? { k: 'gift', l: cf.descTxt, p: 1 } : { k: 'percent', v: cf.pct, p: 1 });
+    for(i = 0; i < Math.min(R, 3); i++) cup.push({ k: 'gift', l: cf.regaloTxt, p: 1 });
+    (c.cup || []).forEach(function(x){ cup.push({ k: x.k, v: x.v, l: x.l }); });
+    return { ok: true, nombre: pila(c.n), sellos: Math.min(c.s, cf.regalo), premio: R > 0 ? 'regalo' : c.dp > 0 ? 'desc' : '', tot: c.tot, cic: c.cic,
+      regalo: cf.regalo, regaloTxt: cf.regaloTxt, desc: cf.desc, descTipo: cf.descTipo, pct: cf.pct, descTxt: cf.descTxt, cupones: cup.slice(0, 8) };
+  }
+  function nuevoDatos(c0){ return { v: 1, rev: 0, cfg: cfg(c0), pin: '', c: {}, m: [], ops: {}, non: {}, rep: { d: '', n: 0 } }; }
+  function normDatos(D, c0){
+    if(!D || typeof D !== 'object' || D.v !== 1) D = nuevoDatos(c0);
+    D.cfg = cfg(D.cfg || c0);
+    if(!D.c || typeof D.c !== 'object') D.c = {};
+    if(!Array.isArray(D.m)) D.m = [];
+    if(!D.ops || typeof D.ops !== 'object') D.ops = {};
+    if(!D.non || typeof D.non !== 'object') D.non = {};
+    if(!D.rep || typeof D.rep !== 'object') D.rep = { d: '', n: 0 };
+    if(typeof D.rev !== 'number') D.rev = 0;
+    if(typeof D.pin !== 'string') D.pin = '';
+    return D;
+  }
+  function mov(D, m){ D.m.push(m); if(D.m.length > MAX_MOVS) D.m.splice(0, D.m.length - MAX_MOVS); return m; }
+  /* último movimiento que se puede deshacer de ese cliente (los que guardan cómo estaba antes) */
+  function ultimoDeshacible(D, t){
+    for(var i = D.m.length - 1, n = 0; i >= 0 && n < 600; i--, n++){
+      var m = D.m[i];
+      if(m.t !== t) continue;
+      if(m.k === 'alta' || m.k === 'editar' || m.k === 'visto') continue;
+      if(m.k === 'deshacer') continue;
+      if(m.x) continue;
+      return m.a ? m : null;
+    }
+    return null;
+  }
+  function campos(c, op, nuevo){
+    if(op.n != null || nuevo){ var n = txt(op.n, 60); if(n.length < 2) return 'nombre'; c.n = n; }
+    if(op.tel != null){ var tel = txt(op.tel, 30); if(tel && (!/^[\d\s()+.\-]+$/.test(tel) || tel.replace(/\D/g, '').length < 6 || tel.replace(/\D/g, '').length > 15)) return 'teléfono'; c.tel = tel; }
+    if(op.mail != null){ var ml = txt(op.mail, 80).toLowerCase(); if(ml && !mailOk(ml)) return 'mail'; c.mail = ml; }
+    if(op.cum != null){ var cu = String(op.cum || ''); if(cu && !cumOk(cu)) return 'cumpleaños'; c.cum = cu; }
+    if(op.nota != null) c.nota = nota(op.nota);
+    return '';
+  }
+  /* aplica una operación de la app. ctx = { ts, quien }. Devuelve { ok, error?, t?, cambio } */
+  function aplicar(D, op, ctx){
+    if(!op || typeof op !== 'object' || !OPID.test(String(op.id || ''))) return { ok: false, error: 'dato' };
+    var k = String(op.a || ''), ts = ctx.ts, q = txt(ctx.quien, 24);
+    if(typeof op.ts === 'number' && op.ts > ctx.ts - 30 * 864e5 && op.ts < ctx.ts + 5 * 6e4) ts = Math.round(op.ts);
+    var cf = D.cfg;
+    if(k === 'cfg'){
+      D.cfg = cfg(op.cfg);
+      mov(D, { id: op.id, ts: ts, t: '', k: 'cfg', q: q });
+      return { ok: true, cambio: true };
+    }
+    if(k === 'pin'){
+      var pin = String(op.pin || '');
+      if(!/^\d{4,8}$/.test(pin)) return { ok: false, error: 'dato' };
+      D.pin = pin; mov(D, { id: op.id, ts: ts, t: '', k: 'pin', q: q });
+      return { ok: true, cambio: true };
+    }
+    var t = String(op.t || '');
+    if(!TOK.test(t)) return { ok: false, error: 'dato' };
+    var has = Object.prototype.hasOwnProperty.call(D.c, t), c = has ? D.c[t] : null;
+    if(k === 'alta'){
+      if(has) return { ok: false, error: 'ya existe', t: t };
+      if(Object.keys(D.c).length >= MAX_CLIENTES) return { ok: false, error: 'lleno' };
+      var nc = vacio(); nc.n = ''; nc.tel = ''; nc.mail = ''; nc.cum = ''; nc.nota = ''; nc.o = 'app'; nc.ts = ts; nc.u = 0; nc.nv = 0;
+      var e1 = campos(nc, op, true); if(e1) return { ok: false, error: e1 };
+      D.c[t] = nc; mov(D, { id: op.id, ts: ts, t: t, k: 'alta', q: q });
+      return { ok: true, t: t, cambio: true };
+    }
+    if(!has) return { ok: false, error: 'no existe', t: t };
+    if(k === 'visto'){ if(!c.nv) return { ok: true, t: t, cambio: false }; c.nv = 0; return { ok: true, t: t, cambio: true }; }
+    if(k === 'editar'){
+      var copia = JSON.parse(JSON.stringify(c)), e2 = campos(copia, op, false);
+      if(e2) return { ok: false, error: e2, t: t };
+      D.c[t] = copia; copia.nv = 0; mov(D, { id: op.id, ts: ts, t: t, k: 'editar', q: q });
+      return { ok: true, t: t, cambio: true };
+    }
+    if(k === 'borrar'){
+      delete D.c[t];
+      D.m.forEach(function(m){ if(m.t === t) delete m.a; }); // no queda nada suyo para deshacer
+      mov(D, { id: op.id, ts: ts, t: t, k: 'borrar', q: q });
+      return { ok: true, t: t, cambio: true };
+    }
+    var antes = foto(c), m = { id: op.id, ts: ts, t: t, k: k, q: q, a: antes };
+    if(k === 'mas'){
+      var n = ent(op.n, 1, 20, 0); if(!n) return { ok: false, error: 'dato', t: t };
+      // sello por un turno («Vino»): uno solo por turno, aunque lo marquen dos equipos o dos veces
+      var tu = op.tu != null ? String(op.tu).slice(0, 40) : '';
+      if(tu && !/^[\w.-]+$/.test(tu)) return { ok: false, error: 'dato', t: t };
+      if(tu && D.m.some(function(x){ return x.k === 'mas' && x.tu === tu && x.t === t && !x.x; })) return { ok: false, error: 'ya sumado', t: t };
+      if(tu) m.tu = tu;
+      for(var i = 0; i < n; i++) sumarUno(c, cf);
+      c.u = ts; c.nv = 0; m.n = n;
+    } else if(k === 'menos'){
+      var u = ultimoDeshacible(D, t);
+      if(u && u.k === 'mas' && u.n === 1 && ts - u.ts < 30 * 6e4){ restaurar(c, u.a); u.x = 1; m.ref = u.id; } // fue un toque de más: vuelve exacto a como estaba
+      else if(!quitarUno(c, cf)) return { ok: false, error: 'sin sellos', t: t };
+      c.nv = 0;
+    } else if(k === 'canjeD'){
+      if(c.dp <= 0) return { ok: false, error: 'sin premio', t: t };
+      c.dp--; c.nv = 0;
+    } else if(k === 'canjeR'){
+      if(c.s >= cf.regalo){ c.s = 0; c.dg = 0; } else if(c.rp > 0) c.rp--; else return { ok: false, error: 'sin premio', t: t };
+      c.nv = 0;
+    } else if(k === 'cupDar'){
+      var ck = String(op.k || ''); if(CUP_K.indexOf(ck) < 0) return { ok: false, error: 'dato', t: t };
+      if((c.cup || []).length >= MAX_CUP) return { ok: false, error: 'lleno', t: t };
+      var cp = { id: op.id, k: ck, ts: ts, l: txt(op.l, 40) };
+      if(ck === 'percent'){ cp.v = ent(op.v, 1, 90, 0); if(!cp.v) return { ok: false, error: 'dato', t: t }; }
+      if((ck === 'custom' || ck === 'gift') && !cp.l) return { ok: false, error: 'dato', t: t };
+      c.cup = (c.cup || []).concat([cp]); c.nv = 0; m.l = cp.l || (ck === 'percent' ? cp.v + '%' : ck);
+    } else if(k === 'cupUsar'){
+      var cid = String(op.cid || ''), idx = -1;
+      (c.cup || []).forEach(function(x, j){ if(x.id === cid) idx = j; });
+      if(idx < 0) return { ok: false, error: 'no existe', t: t };
+      var usado = c.cup[idx]; c.cup = c.cup.slice(0, idx).concat(c.cup.slice(idx + 1)); c.nv = 0;
+      m.l = usado.l || (usado.k === 'percent' ? usado.v + '%' : usado.k);
+    } else if(k === 'ajustar'){
+      var s = ent(op.s, 0, cf.regalo, -1), dp = ent(op.dp, 0, 20, -1), rp = ent(op.rp, 0, 20, -1);
+      if(s < 0 || dp < 0 || rp < 0) return { ok: false, error: 'dato', t: t };
+      c.tot = Math.max(0, c.tot + (s - c.s)); c.s = s; c.dp = dp; c.rp = rp; c.dg = cf.desc > 0 && s >= cf.desc ? 1 : 0; c.nv = 0;
+    } else if(k === 'deshacer'){
+      var ref = String(op.ref || ''), ud = ultimoDeshacible(D, t);
+      if(!ud || ud.id !== ref) return { ok: false, error: 'no se puede deshacer', t: t };
+      restaurar(c, ud.a); ud.x = 1; delete m.a; m.ref = ref;
+    } else return { ok: false, error: 'dato', t: t };
+    mov(D, m);
+    return { ok: true, t: t, cambio: true };
+  }
+  /* datos de un respaldo (el de Drive, el que se descarga desde la app o el archivo de datos) → datos limpios; null si no sirve */
+  function importar(o, c0){
+    if(!o || typeof o !== 'object') return null;
+    var src = o.tipo === 'respaldo-tarjeta' ? (o.datos || o.base) : o;
+    if(!src || typeof src !== 'object' || !src.c || typeof src.c !== 'object' || Array.isArray(src.c)) return null;
+    var D = nuevoDatos(src.cfg || c0), n = 0, num = function(v){ return typeof v === 'number' && isFinite(v) && v > 0 ? Math.round(v) : 0; };
+    D.rev = typeof src.rev === 'number' && isFinite(src.rev) ? Math.max(0, Math.round(src.rev)) : 0;
+    Object.keys(src.c).forEach(function(t){
+      var x = src.c[t]; if(!TOK.test(t) || !x || typeof x !== 'object' || n >= MAX_CLIENTES) return;
+      var c = vacio();
+      c.n = txt(x.n, 60) || 'Sin nombre'; c.tel = txt(x.tel, 30); c.mail = txt(x.mail, 80).toLowerCase(); if(c.mail && !mailOk(c.mail)) c.mail = '';
+      c.cum = cumOk(x.cum) ? x.cum : ''; c.nota = nota(x.nota); c.o = x.o === 'web' ? 'web' : 'app'; if(x.om) c.om = 1;
+      c.ts = num(x.ts); c.u = num(x.u); c.nv = x.nv ? 1 : 0;
+      c.s = ent(x.s, 0, 12, 0); c.tot = Math.max(ent(x.tot, 0, 1e7, 0), c.s); c.cic = ent(x.cic, 0, 1e6, 0); c.dp = ent(x.dp, 0, 999, 0); c.rp = ent(x.rp, 0, 999, 0);
+      if(x.dg != null) c.dg = x.dg ? 1 : 0; else delete c.dg;
+      c.cup = (Array.isArray(x.cup) ? x.cup : []).filter(function(u){ return u && OPID.test(String(u.id || '')) && CUP_K.indexOf(u.k) >= 0; }).slice(0, MAX_CUP)
+        .map(function(u){ var r = { id: u.id, k: u.k, ts: num(u.ts), l: txt(u.l, 40) }; if(u.k === 'percent') r.v = ent(u.v, 1, 90, 10); return r; });
+      D.c[t] = c; n++;
+    });
+    D.m = (Array.isArray(src.m) ? src.m : []).filter(function(m){ return m && typeof m === 'object' && typeof m.k === 'string' && typeof m.ts === 'number'; }).slice(-MAX_MOVS)
+      .map(function(m){ return JSON.parse(JSON.stringify(m)); });
+    return D;
+  }
+  /* ---------------- menú (opcional): secciones y productos ----------------
+     { v: 1, titulo, bajada, nota, secciones: [{ id, nombre, nota, items: [{ id, nombre, desc, precio (número o null),
+       variantes: [{ nombre, precio }], etiquetas: [...], agotado, oculto }] }] }
+     Lo limpian igual el script (al guardar), la app (al editar) y la página (al mostrar). */
+  var MENU_ET = ['nuevo', 'recomendado', 'promo', 'top', 'sintacc', 'vegano', 'vegetariano', 'sinlactosa', 'sinazucar', 'picante'];
+  var MENU_ET_TXT = { nuevo: 'Nuevo', recomendado: 'Recomendado', promo: 'Promo', top: 'Más pedido', sintacc: 'Sin TACC', vegano: 'Vegano', vegetariano: 'Vegetariano', sinlactosa: 'Sin lactosa', sinazucar: 'Sin azúcar', picante: 'Picante' };
+  /* las que se ofrecen según lo que se lista (las otras igual se aceptan) */
+  var MENU_ET_DE = { productos: MENU_ET, servicios: ['nuevo', 'recomendado', 'promo', 'top'] };
+  var MENU_MAX = { secciones: 30, items: 80, total: 400, variantes: 6, etiquetas: 4 };
+  function largo(v, max){ return String(v == null ? '' : v).replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u2028\u2029]/g, ' ').replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, max); }
+  /* precio: número (hasta 2 decimales) o null; acepta «1.500», «$ 1500», «1500,50», «1,5» */
+  function menuPrecio(v){
+    if(typeof v === 'number') return isFinite(v) && v >= 0 && v < 1e8 ? Math.round(v * 100) / 100 : null;
+    var s = String(v == null ? '' : v).replace(/[^\d.,]/g, '');
+    if(!/\d/.test(s)) return null;
+    if(s.indexOf(',') >= 0){ s = s.replace(/\./g, '').replace(/,(?=.*,)/g, '').replace(',', '.'); }
+    else if(/\.\d{3}(\.|$)/.test(s) || (s.match(/\./g) || []).length > 1) s = s.replace(/\./g, '');
+    var n = Number(s); return isFinite(n) && n >= 0 && n < 1e8 ? Math.round(n * 100) / 100 : null;
+  }
+  function menuPrecioTxt(n, moneda){
+    if(typeof n !== 'number' || !isFinite(n)) return '';
+    var m = moneda == null ? '$' : String(moneda).slice(0, 4), ent = Math.floor(n), dec = Math.round((n - ent) * 100);
+    var t = String(ent).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (dec ? ',' + (dec < 10 ? '0' : '') + dec : '');
+    return !m ? t : m === '€' ? t + ' €' : m + ' ' + t;
+  }
+  function menuId(v, pre, usados, i){
+    var id = String(v || ''); if(!/^[a-z0-9-]{3,24}$/.test(id) || usados[id]){ var k = 0; do { id = pre + '-' + (i + 1) + (k ? '-' + k : ''); k++; } while(usados[id]); }
+    usados[id] = 1; return id;
+  }
+  function menuLimpiar(o){
+    if(!o || typeof o !== 'object' || Array.isArray(o)) return null;
+    var out = { v: 1, titulo: txt(o.titulo, 40), bajada: txt(o.bajada, 240), nota: largo(o.nota, 800), secciones: [] }, usados = {}, total = 0;
+    (Array.isArray(o.secciones) ? o.secciones : []).slice(0, MENU_MAX.secciones).forEach(function(s, i){
+      if(!s || typeof s !== 'object') return;
+      var sc = { id: menuId(s.id, 's', usados, i), nombre: txt(s.nombre, 40) || 'Sección', nota: largo(s.nota, 300), items: [] };
+      (Array.isArray(s.items) ? s.items : []).slice(0, MENU_MAX.items).forEach(function(x, j){
+        if(!x || typeof x !== 'object' || total >= MENU_MAX.total) return;
+        var nom = txt(x.nombre, 60); if(!nom) return;
+        var it = { id: menuId(x.id, 'p', usados, total), nombre: nom, desc: largo(x.desc, 500), precio: menuPrecio(x.precio), variantes: [], etiquetas: [], agotado: !!x.agotado, oculto: !!x.oculto, dur: txt(x.dur, 20), dura: txt(x.dura, 30), desde: !!x.desde };
+        var mn = parseInt(x.minimo, 10); if(mn > 1 && mn <= 9999) it.minimo = mn;   // lista mayorista: cantidad mínima
+        (Array.isArray(x.variantes) ? x.variantes : []).slice(0, MENU_MAX.variantes).forEach(function(v){
+          if(!v || typeof v !== 'object') return; var vn = txt(v.nombre, 30), vp = menuPrecio(v.precio);
+          if(vn || vp != null) it.variantes.push({ nombre: vn, precio: vp });
+        });
+        if(it.variantes.length === 1 && !it.variantes[0].nombre){ if(it.precio == null) it.precio = it.variantes[0].precio; it.variantes = []; }
+        if(it.variantes.length) it.precio = null;
+        (Array.isArray(x.etiquetas) ? x.etiquetas : []).forEach(function(e){ e = String(e); if(MENU_ET.indexOf(e) >= 0 && it.etiquetas.indexOf(e) < 0 && it.etiquetas.length < MENU_MAX.etiquetas) it.etiquetas.push(e); });
+        sc.items.push(it); total++;
+      });
+      out.secciones.push(sc);
+    });
+    return out;
+  }
+  /* contenido del sitio que el negocio edita desde su panel (etapa 4): textos, teléfonos, ubicaciones, horarios, pagos,
+     preguntas y reseñas reales. Todo se limpia acá (el script y el panel usan lo mismo). Nada de HTML: solo texto. */
+  function urlOk(v){ v = txt(v, 600); return /^https:\/\/[^\s"'<>]+$/.test(v) ? v : ''; }
+  function lista(l, max, fn){ var o = []; (Array.isArray(l) ? l : []).slice(0, max).forEach(function(x, i){ if(x && typeof x === 'object'){ var y = fn(x, i); if(y) o.push(y); } }); return o; }
+  function sitioLimpiar(o){
+    if(!o || typeof o !== 'object' || Array.isArray(o)) return null;
+    var no = o.nosotros && typeof o.nosotros === 'object' ? o.nosotros : {}, rs = o.resenas && typeof o.resenas === 'object' ? o.resenas : {};
+    return { v: 1, eslogan: txt(o.eslogan, 120),
+      telefonos: lista(o.telefonos, 6, function(x){ var n = txt(x.numero, 30); return n ? { etiqueta: txt(x.etiqueta, 30), numero: n, whatsapp: !!x.whatsapp } : null; }),
+      ubicaciones: lista(o.ubicaciones, 6, function(x){ var d = txt(x.direccion, 160), l = urlOk(x.link); return d || l ? { id: txt(x.id, 24), nombre: txt(x.nombre, 40), direccion: d, link: l, mapa: urlOk(x.mapa), mostrar: x.mostrar !== false } : null; }),
+      horarios: lista(o.horarios, 14, function(x){ var d = txt(x.dias, 40), h = txt(x.horas, 40); return d || h ? { dias: d, horas: h } : null; }),
+      pagos: (Array.isArray(o.pagos) ? o.pagos : []).slice(0, 12).map(function(x){ return txt(x, 30); }).filter(Boolean),
+      nosotros: { titulo: txt(no.titulo, 80), parrafos: (Array.isArray(no.parrafos) ? no.parrafos : []).slice(0, 8).map(function(x){ return largo(x, 1200); }).filter(Boolean) },
+      preguntas: lista(o.preguntas, 20, function(x){ var p = txt(x.p, 160), r = largo(x.r, 800); return p && r ? { p: p, r: r } : null; }),
+      resenas: { link: urlOk(rs.link), items: lista(rs.items, 30, function(x){ var t = largo(x.texto, 600), n = txt(x.nombre, 40); if(!t || !n) return null; var e = Math.round(+x.estrellas); return { id: txt(x.id, 24), nombre: n, texto: t, estrellas: e >= 1 && e <= 5 ? e : 5, fecha: txt(x.fecha, 20) }; }) }
+    };
+  }
+  /* lo que ve el público: sin lo oculto ni las secciones vacías */
+  function menuPublico(m){
+    m = menuLimpiar(m) || menuLimpiar({});
+    m.secciones = m.secciones.map(function(s){ s.items = s.items.filter(function(x){ return !x.oculto; }); return s; }).filter(function(s){ return s.items.length; });
+    return m;
+  }
+  function menuContar(m){
+    var r = { secciones: 0, items: 0, visibles: 0, agotados: 0 };
+    ((m && m.secciones) || []).forEach(function(s){ r.secciones++; (s.items || []).forEach(function(x){ r.items++; if(!x.oculto) r.visibles++; if(x.agotado) r.agotados++; }); });
+    return r;
+  }
+  /* una lista pegada (de WhatsApp, de un Word…) → secciones y productos.
+     «Tortas» (sin precio) = sección · «Torta de chocolate ..... $1.500» = producto ·
+     «Café: Chico $900 / Grande $1.200» = producto con tamaños · lo demás = descripción del producto de arriba */
+  function menuDeTexto(texto){
+    var secs = [], sec = null, ult = null, PR = /^(.*?)[\s.·…_\-–—:|=>]*\$?\s*(\d[\d.,]*)\s*(?:\$|pesos)?\s*$/i;
+    var nuevaSec = function(n){ sec = { nombre: txt(n, 40) || 'Sección', items: [] }; secs.push(sec); ult = null; };
+    // «Corte (45 min)», «Color desde», «Alisado · 2 h»: la duración y el «desde» salen del nombre
+    var DUR = /[\s(·\-–—|]*\(?\s*((?:\d+(?:[.,]\d+)?\s*(?:h|hs|hora|horas)\b(?:\s*(?:y\s*)?\d+\s*(?:min|minutos)\b)?)|(?:\d+\s*(?:min|minutos)\b))\s*\)?/i;
+    var extras = function(x){
+      var n = String(x.nombre || ''), d = DUR.exec(n);
+      if(d){ x.dur = d[1].replace(/\s+/g, ' ').replace(/minutos/i, 'min').replace(/\b(horas?|hs)\b/i, 'h'); n = (n.slice(0, d.index) + ' ' + n.slice(d.index + d[0].length)).trim(); }
+      if(/\s+desde$/i.test(n)){ x.desde = true; n = n.replace(/\s+desde$/i, ''); }
+      x.nombre = txt(n.replace(/[\s:·\-–—]+$/, ''), 60); return x;
+    };
+    String(texto || '').split(/\r?\n/).forEach(function(l){
+      l = l.replace(/^[\s•*\-–—·>]+/, '').replace(/\s+/g, ' ').trim(); if(!l) return;
+      var dos = /^(.+?)\s*:\s*(.+)$/.exec(l), vars = null;
+      if(dos && /\d/.test(dos[2])){
+        var partes = dos[2].split(/\s*[\/|·]\s*|\s+-\s+/).filter(Boolean);
+        if(partes.length > 1){ vars = partes.map(function(pt){ var q = PR.exec(pt); return q ? { nombre: txt(q[1].replace(/[\s:$]+$/, ''), 30), precio: menuPrecio(q[2]) } : null; }); if(vars.some(function(v){ return !v; })) vars = null; }
+      }
+      if(vars){ if(!sec) nuevaSec('Menú'); ult = extras({ nombre: dos[1], desc: '', precio: null, variantes: vars }); sec.items.push(ult); return; }
+      var m = PR.exec(l);
+      if(m && txt(m[1], 60).length >= 2 && !/^\d+$/.test(m[1].trim())){ if(!sec) nuevaSec('Menú'); ult = extras({ nombre: m[1].replace(/[\s:$]+$/, ''), desc: '', precio: menuPrecio(m[2]), variantes: [] }); sec.items.push(ult); return; }
+      var esTitulo = /:$/.test(l) || (l.length <= 40 && l === l.toUpperCase() && /[A-ZÁÉÍÓÚÑ]/.test(l)) || !ult || ult.desc;
+      if(esTitulo) nuevaSec(l.replace(/:$/, '')); else ult.desc = txt(l, 500);
+    });
+    return menuLimpiar({ secciones: secs.filter(function(s){ return s.items.length; }) }).secciones;
+  }
+  return { POW_BITS: POW_BITS, sha256: sha256, ceros: ceros, powBuscar: powBuscar, powOk: powOk, powBalde: powBalde, DEF: DEF, TOK: TOK, OPID: OPID, MAX_MOVS: MAX_MOVS, cfg: cfg, txt: txt, telClave: telClave, mailOk: mailOk, cumOk: cumOk, pila: pila, vacio: vacio,
+    regalos: regalos, publico: publico, nuevoDatos: nuevoDatos, normDatos: normDatos, aplicar: aplicar, ultimoDeshacible: ultimoDeshacible, importar: importar,
+    MENU_ET: MENU_ET, MENU_ET_TXT: MENU_ET_TXT, MENU_ET_DE: MENU_ET_DE, MENU_MAX: MENU_MAX, menuLimpiar: menuLimpiar, menuPublico: menuPublico, sitioLimpiar: sitioLimpiar, menuPrecio: menuPrecio, menuPrecioTxt: menuPrecioTxt, menuContar: menuContar, menuDeTexto: menuDeTexto };
+})();
+
+</script>
+<script>
+/* Bienvenida (splash) de las páginas públicas: la usan la tarjeta y el sitio (sitio.html).
+   Lee C (la config de la página) y el #splash del documento. Se ve una vez por sesión en todo el sitio. */
 (function(){
   var C = JSON.parse(document.getElementById('cfg').textContent || '{}'), P = C.prefijo || 'tf_';
   var sp = document.getElementById('splash');
@@ -1287,10 +2365,11 @@ function tfResena(C, dentro, donde){
     latido: [1.75, 2.15], rebote: [1.8, 2.2], confeti: [1.75, 2.15], persiana: [1.15, 2.0], maquina: [2, 2.4], zoom: [1.15, 1.8], abanico: [1.6, 2.45],
     cafe: [2.75, 3.15], latte: [2.1, 2.9], tijeras: [1.8, 2.5], poste: [2.45, 2.85], esmalte: [2.4, 2.8], melena: [2.35, 2.75],
     granos: [1.95, 2.35], latteart: [2.7, 3.1], franjas: [1.4, 2.2], secador: [2.4, 2.8], frasco: [3.0, 3.4], espejo: [2.75, 3.15] };
-  var escribir = String(C.tarjeta || C.nombre || '').slice(0, 36);
+  var TXT_SP = String(C.splashTexto || '').trim(); // el texto de la bienvenida (editable); si no, el nombre de la tarjeta o del negocio
+  var escribir = String(TXT_SP || C.tarjeta || C.nombre || '').slice(0, 36);
   if(C.splash === 'maquina'){ var tm = .4 + escribir.length * .065 + .5; TIEMPOS.maquina = [Math.min(3.2, tm), Math.min(3.6, tm + .4)]; }
   var V = TIEMPOS[C.splash] ? C.splash : C.splash === 'ninguna' ? 'ninguna' : 'clasica';
-  var dot = '<i>' + TV.icono(C.icono, C.inicial) + '</i>', nom = esc(C.tarjeta || C.nombre || ''), sub = '<div class="sp-sub">' + nom + '</div>';
+  var dot = '<i>' + TV.icono(C.icono, C.inicial) + '</i>', nom = esc(TXT_SP || C.tarjeta || C.nombre || ''), sub = '<div class="sp-sub">' + nom + '</div>';
   var deco = C.borde === 'toldo' ? '<div class="awning"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' :
     C.borde === 'orbita' ? '<svg class="sp-orbita" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="50" rx="47" ry="17" transform="rotate(-14 50 50)"/><path transform="translate(82 30) scale(.45)" d="M0-10C.6-3.4 3.4-.6 10 0 3.4.6.6 3.4 0 10-.6 3.4-3.4.6-10 0-3.4-.6-.6-3.4 0-10z"/><path transform="translate(17 70) scale(.32)" d="M0-10C.6-3.4 3.4-.6 10 0 3.4.6.6 3.4 0 10-.6 3.4-3.4.6-10 0-3.4-.6-.6-3.4 0-10z"/></svg>' : '';
   var firma = !!C.logo && LF === 'libre';
@@ -1298,7 +2377,7 @@ function tfResena(C, dentro, donde){
     var pr = C.premios || {}, mia = /^#(?:.*&)?t=[a-z0-9]{20}/.test(location.hash);
     try{ mia = mia || /^[a-z0-9]{20}$/.test(localStorage.getItem(P + 'mi-tarjeta') || ''); }catch(e){}
     return TV.frente({ regalo: pr.regalo || 10, desc: pr.desc || 0, etiqueta: pr.desc ? (pr.descTipo === 'txt' ? 'Premio' : (pr.pct || 10) + '%') : '', sellos: mia ? 0 : null, animar: !mia, icono: C.icono, regaloIcono: C.regaloIcono, logo: C.logo, inicial: C.inicial, nombre: C.tarjeta || C.nombre, leyenda: C.leyenda,
-      borde: C.borde, estilo: C.estilo, disp: C.disp, sello: C.sello, fondo: C.fondoTarjeta, logoAjuste: C.logoAjuste, logoFondo: C.logoFondo, logoRedondo: C.logoTar || '', dorso: C.dorso || null, ajuste: C.ajuste, contorno: C.contorno, esquinas: C.esquinas, acabado: C.acabado, anim: C.anim, forma: C.forma });
+      borde: C.borde, estilo: C.estilo, disp: C.disp, sello: C.sello, fondo: C.fondoTarjeta, textura: C.texturaTarjeta, texColor: C.texColorTarjeta, frente: C.tarFrente, frenteFoto: C.tarFoto, logoAjuste: C.logoAjuste, logoFondo: C.logoFondo, logoRedondo: C.logoTar || '', dorso: C.dorso || null, ajuste: C.ajuste, contorno: C.contorno, esquinas: C.esquinas, acabado: C.acabado, anim: C.anim, forma: C.forma });
   }
   var tinta = ''; for(var k = 0; k < 9; k++) tinta += '<i style="--a:' + (k * 40 + 12) + 'deg;--d:' + (110 + (k * 37) % 70) + 'px;--t:' + (8 + (k * 5) % 9) + 'px"></i>';
   var HTML = {
@@ -1375,7 +2454,9 @@ function tfResena(C, dentro, donde){
     return;
   }
   var visto = false;
-  try{ visto = !C.forzarSplash && sessionStorage.getItem(P + 'tarjeta-splash') === '1'; sessionStorage.setItem(P + 'tarjeta-splash', '1'); }catch(e){}
+  // entre páginas del sitio: con «splash» se vuelve a ver al cambiar de página; con «transicion» o «nada», solo la primera vez (nav.js)
+  var vino = false; try{ vino = sessionStorage.getItem(P + 'nav-vino') === '1'; }catch(e){}
+  try{ visto = !C.forzarSplash && !(vino && C.nav && C.nav.entre === 'splash') && sessionStorage.getItem(P + 'tarjeta-splash') === '1'; sessionStorage.setItem(P + 'tarjeta-splash', '1'); }catch(e){}
   if(visto || quieto || (V === 'tarjeta' && !Element.prototype.animate)){ sp.remove(); root.classList.add('sin-splash'); return; }
   var T = TIEMPOS[V], cerrado = false;
   root.style.setProperty('--d0', T[0] + 's');
@@ -1422,6 +2503,7 @@ function tfResena(C, dentro, donde){
     setTimeout(function tipea(){ if(cerrado || n >= escribir.length) return; n++; txt.textContent = escribir.slice(0, n); setTimeout(tipea, 65); }, 400);
   }
 })();
+
 </script>
 <header class="hero" id="hero">
   <span id="heroLogo"></span>
@@ -1522,6 +2604,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   "use strict";
   var C = JSON.parse(document.getElementById('cfg').textContent || '{}'), P = C.prefijo || 'tf_';
   var T0 = Date.now();
+  // verificación invisible contra robots: se calcula sola de fondo (ver FID.powBuscar en logica.js)
+  var POW = null, POW_ESP = [];
+  function powNuevo(){ POW = null; if(window.FID && FID.powBuscar) FID.powBuscar('fidAlta', function(p){ POW = p; var l = POW_ESP; POW_ESP = []; l.forEach(function(f){ f(p); }); }); }
+  function powListo(){ return new Promise(function(ok){ if(POW || !(window.FID && FID.powBuscar)) ok(POW); else POW_ESP.push(ok); }); }
+  setTimeout(powNuevo, 1200);
   var DESDE = /[?&]desde=menu(?:&|$)/.test(location.search || '') ? 'menu' : ''; // llegó desde la página del menú
   var NONCE = (function(){ try{ var a = new Uint32Array(4); crypto.getRandomValues(a); return Array.prototype.map.call(a, function(x){ return x.toString(36); }).join('').replace(/[^a-z0-9]/g, '').slice(0, 32); }catch(e){ return ''; } })();
   var URL_APP = String(C.url || '');
@@ -1553,7 +2640,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   if(MI) document.documentElement.classList.add('modo-mi');
   function opc(extra){
     var o = { regalo: cfg.regalo, desc: cfg.desc, etiqueta: etiqueta(cfg), icono: C.icono, regaloIcono: C.regaloIcono, logo: C.logo, inicial: C.inicial, nombre: C.tarjeta || C.nombre, leyenda: C.leyenda,
-      borde: C.borde, estilo: C.estilo, disp: C.disp, sello: C.sello, fondo: C.fondoTarjeta, logoAjuste: C.logoAjuste, logoFondo: C.logoFondo, logoRedondo: C.logoTar || '', dorso: C.dorso || null, ajuste: C.ajuste, contorno: C.contorno, esquinas: C.esquinas, acabado: C.acabado, anim: C.anim, forma: C.forma };
+      borde: C.borde, estilo: C.estilo, disp: C.disp, sello: C.sello, fondo: C.fondoTarjeta, textura: C.texturaTarjeta, texColor: C.texColorTarjeta, frente: C.tarFrente, frenteFoto: C.tarFoto, logoAjuste: C.logoAjuste, logoFondo: C.logoFondo, logoRedondo: C.logoTar || '', dorso: C.dorso || null, ajuste: C.ajuste, contorno: C.contorno, esquinas: C.esquinas, acabado: C.acabado, anim: C.anim, forma: C.forma };
     for(var k in extra) o[k] = extra[k];
     return o;
   }
@@ -1577,7 +2664,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(C.pedirCumple === 'opcional') $('cumOpc').hidden = false;
     if(C.pedirCumple === 'no') $('lblCumple').hidden = true;
     var k = C.contacto || {}, links = [];
-    if(C.menu){ var mv = C.menuVer || 'Ver el menú'; links.push('<a href="' + esc(C.vistaPrevia ? '#' : C.menu) + '">' + esc(mv) + '</a>'); var hm = $('heroMenu'); hm.href = C.vistaPrevia ? '#' : C.menu; hm.querySelector('span').textContent = mv; hm.hidden = false; }
+    if(C.menu){ var mv = C.menuVer || 'Ver el menú'; links.push('<a href="' + esc(C.menu) + '">' + esc(mv) + '</a>'); var hm = $('heroMenu'); hm.href = C.menu; hm.querySelector('span').textContent = mv; hm.hidden = false; }
     if(k.web) links.push('<a href="' + esc(k.web) + '">' + esc(k.webTxt || 'Ver la web') + '</a>');
     links.push('<button type="button" id="openLegal" aria-haspopup="dialog">Legales</button>');
     $('footLinks').innerHTML = links.join('');
@@ -1591,6 +2678,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   })();
   /* decoraciones de la página (elegidas en el editor): pagina.js */
   tfDecorar(C, $('hero'), function(){ return $('heroLogo').firstChild; });
+  tfNav(C, $('hero')); // las otras páginas del sitio (Inicio, Menú, Tarjeta…)
   // reseña en Google (opcional): en «Mi tarjeta» justo abajo de los sellos; al sumarse, al final
   tfResena(C, document.querySelector('main'), MI ? $('miEstado') : null);
   function pintar(){
@@ -1642,7 +2730,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $('miCupones').hidden = !ok.length;
     return ok;
   }
-  var okUrl = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(URL_APP);
+  var okUrl = /^https:\/\/[\w.-]+(:\d+)?(\/[^\s?#]*)?$/.test(URL_APP);
   function revelar(){ if(window.tfRevelar) window.tfRevelar(confeti); }
   try{ sessionStorage.removeItem(P + 'tarjeta-nueva'); }catch(e){}
   if(MI){
@@ -1812,9 +2900,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(!okUrl || !window.fetch) return err('Todavía no se puede sumar desde acá. Escribinos y te sumamos.');
     err('');
     var b = $('send'); b.disabled = true; b.classList.add('loading');
-    var body = JSON.stringify({ nombre: nom, cumple: C.pedirCumple === 'no' || !(dia && mes) ? '' : mes + '-' + dia, tel: tel, mail: C.pedirMail === 'no' ? '' : mail, acepto: true, t: Date.now() - T0, web: $('kbx9').value, n: NONCE || undefined, desde: DESDE || undefined });
-    fetch(URL_APP + '?action=fidAlta', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body })
-      .then(function(r){ return r.json(); })
+    var body0 = { nombre: nom, cumple: C.pedirCumple === 'no' || !(dia && mes) ? '' : mes + '-' + dia, tel: tel, mail: C.pedirMail === 'no' ? '' : mail, acepto: true, t: Date.now() - T0, web: $('kbx9').value, n: NONCE || undefined, desde: DESDE || undefined };
+    var mandar = function(p){ var bb = Object.assign({}, body0, { pow: p || undefined }); return fetch(URL_APP + '?action=fidAlta', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(bb) }).then(function(r){ return r.json(); }); };
+    powListo().then(mandar)
+      .then(function(j){ if(j && j.error === 'verificacion'){ powNuevo(); return powListo().then(mandar); } powNuevo(); return j; })
       .then(function(j){
         if(!j || !j.ok) throw new Error((j && j.error) || 'error');
         if(/^[a-z0-9]{20}$/.test(String(j.t || ''))) return transicion(j.t);
