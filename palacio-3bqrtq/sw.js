@@ -1,8 +1,8 @@
 // Service worker de la app de sellos (generado por el editor de tarjetas).
 // Permite instalarla y abrirla sin internet. Siempre busca primero la versión más nueva.
 // Solo toca SUS cachés: en usuario.github.io todas las apps, webs y tarjetas comparten el mismo espacio.
-const CACHE_NAME = 'sellos-tf-palaciostudio-y6yn-v2026-12-17.1';
-const FAMILIA = 'sellos-tf-palaciostudio-y6yn-', VIEJA = 'sellos-palacio-studio-2-';
+const CACHE_NAME = 'sellos-tf-palaciostudio-67e6-v2026-12-17.9';
+const FAMILIA = 'sellos-tf-palaciostudio-67e6-', VIEJA = 'sellos-palacio-studio-';
 function esPropio(k){ return k.indexOf(FAMILIA) === 0 || (k.indexOf(VIEJA) === 0 && /^\d/.test(k.slice(VIEJA.length))); }
 const APP_SHELL = ["./","./index.html","./manifest.json","./icon-192.png","./icon-512.png","./logo.png","./logo-pagina.png","./logo-tarjeta.png"];
 self.addEventListener('install', function(e){ e.waitUntil(caches.open(CACHE_NAME).then(function(c){ return c.addAll(APP_SHELL).catch(function(){}); })); self.skipWaiting(); });

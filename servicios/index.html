@@ -479,6 +479,7 @@ em.cur{font-family:var(--cursiva, var(--serif)); font-style:var(--cursiva-estilo
 body{min-height:100vh; min-height:100dvh; display:flex; flex-direction:column}
 /* una palabra muy larga (o un texto sin espacios) corta en renglones y nunca se sale de la pantalla */
 body{overflow-wrap:break-word}
+html{scrollbar-gutter:stable}
 h1, h2, h3, h4, p, li, dd, dt, figcaption, blockquote, small, summary, label, .hero p, .caja{overflow-wrap:anywhere}
 body > .foot{margin-top:auto}
 body > main, body > .foot{width:100%; box-sizing:border-box}
@@ -528,6 +529,116 @@ html.fg-chica{--ft-col:.55fr; --foto-max:240px} html.fg-mediana{--ft-col:1fr; --
 html.cg-chico{--car-w:min(46%, 220px); --fila-w:96px} html.cg-mediano{--car-w:min(64%, 320px); --fila-w:112px} html.cg-grande{--car-w:min(78%, 420px); --fila-w:132px} html.cg-entero{--car-w:100%; --fila-w:180px}
 html.fa-cuadrada{--fila-ar:1 / 1} html.fa-vertical{--fila-ar:3 / 4} html.fa-panoramica{--fila-ar:4 / 3}
 html.enc-txclaro .hero .hero-turno{background:var(--acento); color:var(--papel)}   /* «Pedir turno» legible sobre mármol y texturas claras */
+
+/* ===== 17/12/2026 · pie común, ventanas, cookies, transición y carretes ===== */
+/* carretes: centrados si entran todas; con el mouse se arrastran; flechas en la compu */
+.tf-car-centro{justify-content:center}
+.tf-car-centro::after{display:none}
+.car-in, .fila-fotos, .tf-nav.nv-s-grandesc{cursor:grab}
+.arrastrando{cursor:grabbing; scroll-snap-type:none !important; scroll-behavior:auto !important; user-select:none}
+.arrastrando *{pointer-events:none}
+.tf-car-fl{position:absolute; top:50%; z-index:4; width:40px; height:40px; margin-top:-20px; border-radius:50%; border:0; background:var(--papel); color:var(--texto); box-shadow:0 6px 18px -6px rgba(0,0,0,.45); display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; transition:opacity .2s, transform .2s}
+.tf-car-fl.izq{left:-6px} .tf-car-fl.der{right:-6px}
+.tf-car-fl svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
+*:hover > .tf-car-fl:not([hidden]){opacity:1}
+.tf-car-fl:hover{transform:scale(1.08)}
+.tf-car-fl[hidden]{display:flex; opacity:0 !important; pointer-events:none}
+@media (pointer:coarse){ .tf-car-fl{display:none !important} }
+
+/* transición entre páginas: un velo del color de la página que sube; el contenido se va y vuelve suave */
+.tf-velo{position:fixed; inset:0; z-index:140; pointer-events:none; background:var(--fondo); border-radius:28px 28px 0 0}
+.tf-velo::after{content:''; position:absolute; left:50%; top:50%; width:44px; height:44px; margin:-22px 0 0 -22px; border-radius:50%; border:3px solid color-mix(in srgb, var(--acento) 25%, transparent); border-top-color:var(--acento); opacity:0}
+.tf-velo.sale{animation:tfVeloSube .38s cubic-bezier(.7,0,.3,1) both}
+.tf-velo.sale::after{animation:tfGira .8s .3s linear infinite, tfAparece .2s .3s both}
+.tf-velo.llega{border-radius:0 0 28px 28px; animation:tfVeloSeVa .6s .05s cubic-bezier(.6,0,.2,1) both}
+@keyframes tfVeloSube{from{transform:translateY(100%)} to{transform:none}}
+@keyframes tfVeloSeVa{from{transform:none} to{transform:translateY(-100%)}}
+@keyframes tfGira{to{transform:rotate(360deg)}}
+@keyframes tfAparece{to{opacity:1}}
+html.tf-saliendo main, html.tf-saliendo .hero > :not(.wave):not([class^="corte-"]){transition:opacity .3s, transform .3s, filter .3s; opacity:0; transform:translateY(-10px) scale(.99); filter:blur(3px)}
+html.tf-llegando main{animation:tfSube .7s .2s cubic-bezier(.2,.8,.3,1) both}
+html.tf-cambia main{transition:opacity .2s, transform .2s, filter .2s; opacity:0; transform:translateY(10px); filter:blur(2px)}
+html.tf-cambia .hero h1, html.tf-cambia .hero .tagline, html.tf-cambia .hero p.baj{transition:opacity .2s, transform .2s; opacity:0; transform:translateY(-6px)}
+html.tf-entra main{animation:tfSube .5s cubic-bezier(.2,.8,.3,1) both}
+html.tf-entra .hero h1, html.tf-entra .hero .tagline, html.tf-entra .hero p.baj{animation:tfSube .45s cubic-bezier(.2,.8,.3,1) both}
+@keyframes tfSube{from{opacity:0; transform:translateY(16px); filter:blur(3px)}}
+
+/* el pie: botones de páginas, columnas (el negocio y Legales), contacto y firma */
+.foot-in.tf-pie{max-width:760px; gap:18px}
+.tf-pbs{display:flex; flex-wrap:wrap; justify-content:center; gap:10px}
+.tf-pb{display:inline-flex; align-items:center; height:40px; padding:0 18px; border-radius:999px; border:1px solid color-mix(in srgb, var(--papel) 28%, transparent); background:transparent; color:var(--papel); font:inherit; font-weight:600; font-size:14px; letter-spacing:.01em; cursor:pointer; text-decoration:none; transition:background .2s, border-color .2s, transform .15s}
+.tf-pb:hover{background:color-mix(in srgb, var(--papel) 12%, transparent); border-color:color-mix(in srgb, var(--papel) 55%, transparent)}
+.tf-pb:active{transform:scale(.97)}
+html.bot-rectos .tf-pb{border-radius:6px} html.bot-redondeados .tf-pb{border-radius:12px}
+.tf-pcols{display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:18px 40px; width:100%; max-width:440px; margin:6px auto 0; text-align:left; padding-bottom:18px; border-bottom:1px solid color-mix(in srgb, var(--papel) 18%, transparent)}
+.tf-pcols h4{margin:0 0 8px; font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--resalte)}
+.tf-pcols a, .tf-pcols button{display:block; padding:3px 0; border:0; background:none; color:var(--papel); font:inherit; font-weight:600; font-size:14px; text-align:left; cursor:pointer; text-decoration:none; letter-spacing:.01em}
+.tf-pcols a:hover, .tf-pcols button:hover{text-decoration:underline; text-underline-offset:3px}
+.tf-pcon{display:flex; flex-direction:column; align-items:center; gap:4px; font-weight:600}
+.tf-pcopy{margin:0; font-size:12.5px; opacity:.75}
+.tf-pcopy a{font-weight:700}
+@media (max-width:420px){ .tf-pcols{grid-template-columns:1fr 1fr; gap:14px 18px} }
+
+/* ventanas (Legales, Nosotros, Preguntas frecuentes) */
+html.tf-ven-on{overflow:hidden}
+.tf-ven{position:fixed; inset:0; z-index:160; display:flex; align-items:flex-start; justify-content:center; padding:max(16px, env(safe-area-inset-top)) 12px 16px; background:color-mix(in srgb, var(--oscuro) 55%, transparent); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); animation:tfVenFondo .25s ease both; overflow-y:auto}
+.tf-ven.fuera{animation:tfVenFondo .25s ease reverse both}
+.tf-ven-c{position:relative; width:min(640px, 100%); margin:auto 0; background:var(--fondo); color:var(--texto); border-radius:22px; box-shadow:0 30px 80px -20px rgba(0,0,0,.6); animation:tfVenEntra .35s cubic-bezier(.2,.9,.3,1.1) both; overflow:hidden}
+.tf-ven.fuera .tf-ven-c{animation:tfVenEntra .25s ease reverse both}
+@keyframes tfVenFondo{from{opacity:0}}
+@keyframes tfVenEntra{from{opacity:0; transform:translateY(24px) scale(.97)}}
+.tf-ven-x{position:absolute; top:14px; right:14px; z-index:3; height:36px; padding:0 16px; border-radius:999px; border:1px solid color-mix(in srgb, var(--texto) 25%, transparent); background:var(--fondo); color:var(--texto); font:inherit; font-size:14px; font-weight:600; cursor:pointer}
+/* Legales: cabecera oscura con pestañas */
+.tf-leg .tf-ven-c{width:min(760px, 100%); max-height:calc(100dvh - 32px); display:flex; flex-direction:column}
+.tf-leg-cab{background:var(--oscuro); color:var(--papel); padding:22px 26px 14px}
+.tf-leg-top{display:flex; align-items:center; justify-content:space-between; gap:12px}
+.tf-leg-top h2{margin:0; font-family:var(--serif); font-weight:400; font-size:30px}
+.tf-leg .tf-ven-x{position:static; background:transparent; color:var(--papel); border-color:color-mix(in srgb, var(--papel) 40%, transparent)}
+.tf-leg-tabs{display:flex; gap:8px; margin-top:14px; flex-wrap:wrap}
+.tf-leg-tabs button{height:34px; padding:0 15px; border-radius:999px; border:1px solid color-mix(in srgb, var(--papel) 30%, transparent); background:transparent; color:var(--papel); font:inherit; font-size:13.5px; font-weight:600; cursor:pointer}
+.tf-leg-tabs button.on{background:var(--fondo); color:var(--texto); border-color:var(--fondo)}
+.tf-leg-body{overflow-y:auto; padding:26px 30px 34px}
+.tf-leg-body article{max-width:600px; margin:0 auto; animation:tfSube .3s ease both}
+.tf-leg-body h3{margin:0; font-family:var(--serif); font-weight:400; font-size:clamp(26px, 5vw, 34px); line-height:1.15}
+.tf-leg-body .fecha{margin:6px 0 18px; font-size:13px; opacity:.7}
+.tf-leg-body h4{margin:20px 0 6px; font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--acento)}
+.tf-leg-body p{margin:0 0 10px; line-height:1.65}
+.tf-leg-body a{color:var(--acento)}
+/* Nosotros: título con líneas y foto tipo polaroid colgada */
+.tf-nos .tf-ven-c{padding:64px 0 30px}
+.tf-nos-t{display:flex; align-items:center; gap:16px; margin:0 0 26px; font-family:var(--serif); font-weight:400; font-size:clamp(24px, 6vw, 32px); text-transform:uppercase; letter-spacing:.04em; justify-content:center}
+.tf-nos-t::before, .tf-nos-t::after{content:''; flex:1; height:1px; background:color-mix(in srgb, var(--texto) 30%, transparent)}
+.tf-nos-t b{font-weight:700; color:var(--acento); letter-spacing:.08em}
+.tf-polar{position:relative; width:min(76%, 380px); margin:0 auto 26px; padding:14px 14px 0; background:color-mix(in srgb, var(--papel) 70%, var(--fondo)); border-radius:8px; box-shadow:0 18px 40px -16px rgba(0,0,0,.45); transform:rotate(-1.5deg); animation:tfPolar .7s .15s cubic-bezier(.2,.9,.3,1.2) both}
+.tf-polar img{display:block; width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:6px}
+.tf-polar figcaption{padding:10px 8px 14px; text-align:center; font-family:var(--script, var(--serif)); font-style:italic; font-size:22px; color:var(--acento)}
+.tf-clips{position:absolute; left:6%; right:6%; top:-14px; height:24px; background:radial-gradient(circle at 50% 70%, var(--texto) 0 5px, transparent 5.5px) 0 0 / calc(100% / 7) 100% repeat-x}
+.tf-clips::before{content:''; position:absolute; inset:0 0 8px; background:linear-gradient(90deg, transparent calc(50% - 1px), var(--texto) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) 0 0 / calc(100% / 7) 100% repeat-x}
+@keyframes tfPolar{from{opacity:0; transform:translateY(-30px) rotate(-6deg)}}
+.tf-nos-tx{padding:0 clamp(22px, 7vw, 56px)}
+.tf-nos-tx h3{margin:0 0 10px; font-family:var(--serif); font-weight:400; font-size:22px; line-height:1.25}
+.tf-nos-tx p{margin:0 0 12px; line-height:1.7; opacity:.9}
+/* Preguntas frecuentes */
+.tf-faqv .tf-ven-c{padding:64px clamp(18px, 6vw, 44px) 30px}
+.tf-faq-t{margin:0 0 18px; text-align:center; font-family:var(--serif); font-weight:400; font-size:clamp(26px, 6vw, 34px)}
+.tf-faq details{border-radius:14px; background:color-mix(in srgb, var(--papel) 70%, var(--fondo)); margin-bottom:10px; overflow:hidden}
+.tf-faq summary{list-style:none; cursor:pointer; padding:15px 48px 15px 18px; font-weight:700; position:relative}
+.tf-faq summary::-webkit-details-marker{display:none}
+.tf-faq summary::after{content:''; position:absolute; right:20px; top:50%; width:9px; height:9px; margin-top:-6px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg); transition:transform .2s}
+.tf-faq details[open] summary::after{transform:rotate(225deg); margin-top:-2px}
+.tf-faq p{margin:0; padding:0 18px 16px; line-height:1.6; opacity:.9}
+/* aviso de cookies */
+.tf-cook{position:fixed; left:50%; bottom:max(14px, env(safe-area-inset-bottom)); z-index:150; width:min(560px, calc(100% - 24px)); transform:translateX(-50%); display:flex; align-items:center; gap:14px; padding:14px 14px 14px 18px; border-radius:16px; background:var(--fondo); color:var(--texto); box-shadow:0 16px 44px -12px rgba(0,0,0,.5); animation:tfCook .45s cubic-bezier(.2,.9,.3,1.1) both}
+.tf-cook p{margin:0; flex:1; font-size:13.5px; line-height:1.45}
+.tf-cook-mas{border:0; background:none; padding:0; color:var(--acento); font:inherit; font-weight:600; text-decoration:underline; cursor:pointer}
+.tf-cook-ok{flex:none; height:40px; padding:0 18px; border-radius:12px; border:0; background:var(--oscuro); color:var(--papel); font:inherit; font-weight:700; cursor:pointer}
+.tf-cook.fuera{animation:tfCook .3s ease reverse both}
+@keyframes tfCook{from{opacity:0; transform:translate(-50%, 24px)}}
+@media (prefers-reduced-motion: reduce){ .tf-velo, html.tf-saliendo main, html.tf-llegando main, html.tf-entra main{animation:none !important; transition:none !important} }
+.tf-nos-t{overflow-wrap:normal; word-break:normal; font-size:clamp(20px, 5.4vw, 32px); padding:0 18px}
+.tf-nos-t .in{max-width:78%; text-align:center; line-height:1.15}
+.tf-nos-t::before, .tf-nos-t::after{min-width:18px}
+.tf-pb.on{background:var(--papel); color:var(--oscuro); border-color:var(--papel); pointer-events:none}
 
 /* Navegación entre páginas del sitio (nav.js): fila de botones arriba del encabezado y transición */
 .tf-nav{position:relative; z-index:3; display:flex; gap:6px; justify-content:center; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin:-10px -16px 16px; padding:2px 16px 4px; grid-column:1 / -1}
@@ -712,6 +823,14 @@ html.enc-txclaro .tf-nav, html.enc-claro .tf-nav, html.enc-txclaro .tf-navbar.nb
 .tf-navbar:has(> .tf-nav.nv-t-chico){--nv-tog-h:32px} .tf-navbar:has(> .tf-nav.nv-t-grande){--nv-tog-h:46px}
 .tf-navbar.plegada:has(> .tf-nav.nv-t-chico) .tf-nav-tog{font-size:12.5px} .tf-navbar.plegada:has(> .tf-nav.nv-t-grande) .tf-nav-tog{font-size:16px}
 .tf-navbar.plegada > .tf-nav.nv-t-chico a{height:38px; font-size:13.5px} .tf-navbar.plegada > .tf-nav.nv-t-grande a{height:52px; font-size:17px}
+/* la página en la que estás: marcada, en su lugar (17/12/2026) */
+.tf-nav.nv-s-grandes a.on, .tf-nav.nv-s-grandesc a.on{background:var(--papel); color:var(--texto); border-color:var(--nv-on); box-shadow:0 0 0 2px var(--nv-on), 0 10px 26px -14px rgba(0,0,0,.4); pointer-events:none; cursor:default}
+.tf-nav.nv-s-grandes a.on .nv-ic, .tf-nav.nv-s-grandesc a.on .nv-ic{background:var(--nv-on); color:var(--nv-on-t)}
+.tf-nav.nv-s-grandes a.on .nv-fl, .tf-nav.nv-s-grandesc a.on .nv-fl{opacity:0}
+.tf-nav a.on{pointer-events:none}
+
+/* «Sin la fila acá» (por página): la fila de botones de arriba no se ve en esa página */
+html.sin-fila .tf-navbar, html.sin-fila .tf-nav:not(.tf-pbs), html.sin-fila .tf-nav-btn{display:none !important}
 
 /* Carrito de pedidos por WhatsApp (carrito.js) */
 .car-mas{position:relative; flex:none; width:32px; height:32px; margin-left:8px; border-radius:50%; border:1.5px solid var(--acento); background:#fff; color:var(--acento); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; align-self:center; transition:background .15s, color .15s, transform .15s}
@@ -1100,7 +1219,7 @@ html.bot-rectos .foot-links a{border-radius:4px}
 </style>
 </head>
 <body>
-<script id="cfg" type="application/json">{"nombre":"Palacio Studio","tarjeta":"Tarjeta Palacio Studio","leyenda":"","frase":"tarjeta Palacio Studio","inicial":"P","logo":"logo.png","logoAjuste":"entero","logoFondo":"","resena":"https://www.google.com/maps/place/Palaciostudio+Skin+%26+Beauty/@-34.3426564,-58.7907793,17z/data=!4m8!3m7!1s0x95bb61af720a1c05:0xd86996862d7fa592!8m2!3d-34.3426564!4d-58.7907793!9m1!1b1!16s%2Fg%2F11z6tmgcmv?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D","resenaTxt":"","logoPag":"logo-pagina.png","logoTar":"logo-tarjeta.png","logoForma":"circulo","logoTam":100,"dorso":{"sinTitulo":true,"leyenda":"","extra":"@palaciostudio_cb","forma":"circulo","tam":167},"icono":"chispa","regaloIcono":"regalo","borde":"ramita","estilo":"claro","disp":"costado","sello":"relleno","fondoTarjeta":"","texturaTarjeta":"","texColorTarjeta":"","tarFrente":"logo","tarFoto":"","ajuste":{"tam":100,"x":0,"y":0,"filas":0,"sep":100},"contorno":"doble","esquinas":"redondeadas","acabado":"brillo","anim":"brillo","forma":"circulo","unidad":"turno","url":"","pais":"54","prefijo":"tf_palaciostudio_y6yn_","premios":{"regalo":10,"regaloTxt":"Un servicio de regalo","desc":5,"descTipo":"pct","pct":10,"descTxt":""},"firma":true,"momento":"termine tu turno","titular":"Cintia Buch","fecha":"17/12/2026","contacto":{"whatsapp":"5491144039048","whatsappVer":"11 4403-9048","mail":"","instagram":"palaciostudio_cb","web":"https://www.instagram.com/palaciostudio_cb/","webTxt":"Ver la web"},"pedirMail":"obligatorio","pedirCumple":"opcional","driveAdmin":true,"splashCol":null,"pagina":{"fondo":"tx-marmol","corte":"recto","heroDeco":"burbujas","encabezado":"claro","botones":"redondeados","recuadros":"blanco","entrada":"zoom","encAlto":"normal","corteLinea":"nada","ambiente":"burbujas","encColor":"","fondoColor":"","nav":{"lugar":"debajo","inicio":"grandes","estilo":"grandesc","fondo":"encabezado","forma":"pildora","efecto":"brillo","alin":"centro","tam":"chico","color":"resalte","letra":"sans"},"fotoTam":"chica","fotoForma":"","carTam":""},"nav":{"items":[{"k":"inicio","t":"Inicio","u":"../inicio/"},{"k":"info","t":"Información","u":"../inicio/#info"},{"k":"servicios","t":"Servicios","u":"../servicios/"},{"k":"tarjeta","t":"Tarjeta","u":"../tarjeta/"}],"actual":"servicios","entre":"transicion","enc":{"alto":"normal","px":0}},"splashTexto":"","tarjetaUrl":"../tarjeta/","turnosUrl":"","menu":{"contenido":{"v":1,"titulo":"Nuestros servicios","bajada":"","nota":"","secciones":[{"id":"s-4t8zybqm","nombre":"Limpieza","nota":"","items":[{"id":"p-sfq5bwuc","nombre":"Limpieza Facial Profunda Con Microdermabrasión","desc":"• Elimina células muertas\n• Limpieza profunda de poros\n• Mejora la textura y el tono de la piel\n• Piel más luminosa, suave y saludable","precio":35000,"variantes":[],"etiquetas":["recomendado"],"agotado":false,"oculto":false,"dur":"45 minutos","dura":"","desde":false}]},{"id":"s-gbwd6aef","nombre":"Tratamientos Capilares","nota":"","items":[{"id":"p-eu2jya7z","nombre":"Nutrición Capilar","desc":"Tratamiento de reparación, fuerza y brillo.\n• Hidratación profunda\n• Repara la fibra capilar\n• Cabello más fuerte, suave y saludable","precio":null,"variantes":[],"etiquetas":["nuevo"],"agotado":false,"oculto":false,"dur":"1 h 20 m","dura":"Dura un mes","desde":false}]},{"id":"s-rhnkvkdp","nombre":"Servicio","nota":"Aclaración del servicio","items":[{"id":"p-fnm4w323","nombre":"Tratamiento","desc":"Descripción del mismo","precio":null,"variantes":[{"nombre":"Opcion 1","precio":10000},{"nombre":"Opcion 2","precio":20000},{"nombre":"Combo","precio":25000}],"etiquetas":["promo"],"agotado":false,"oculto":false,"dur":"Duración del turno","dura":"Duración del tratamiento","desde":false},{"id":"p-67kwdgvp","nombre":"Tratamiento 2","desc":"Descripcion","precio":15000,"variantes":[],"etiquetas":[],"agotado":true,"oculto":false,"dur":"Duración del turno","dura":"Duración del tratamiento","desde":false}]}]},"estilo":{"fondo":"pagina","desplegar":"no","seccion":"marco","items":"clasico","titulos":"centrado","indice":"ninguno","cabecera":"completa","tarjeta":"cinta","buscador":true,"etiquetas":true,"turnos":true},"moneda":"$","nombres":{"tab":"Servicios","titulo":"Nuestros servicios","el":"los servicios","ver":"Ver los servicios","buscar":"Buscar un servicio","item":"servicio","items":"servicios","tipo":"servicios"},"fotos":null,"fotosCat":{},"fotosPos":{},"carrito":null}}</script>
+<script id="cfg" type="application/json">{"nombre":"Palacio Studio","tarjeta":"Tarjeta de cliente","leyenda":"","frase":"tarjeta de cliente","inicial":"P","logo":"logo.png","logoAjuste":"entero","logoFondo":"","resena":"https://www.google.com/maps/place/Palaciostudio+Skin+%26+Beauty/@-34.3426564,-58.7907793,17z/data=!4m8!3m7!1s0x95bb61af720a1c05:0xd86996862d7fa592!8m2!3d-34.3426564!4d-58.7907793!9m1!1b1!16s%2Fg%2F11z6tmgcmv?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D","resenaTxt":"","logoPag":"logo-pagina.png","logoTar":"logo-tarjeta.png","logoForma":"circulo","logoTam":100,"dorso":{"sinTitulo":true,"leyenda":"","extra":"@palaciostudio_cb","forma":"circulo","tam":167},"icono":"chispa","regaloIcono":"regalo","borde":"ramita","estilo":"claro","disp":"costado","sello":"relleno","fondoTarjeta":"","texturaTarjeta":"","texColorTarjeta":"","tarFrente":"logo","tarFoto":"","ajuste":{"tam":100,"x":0,"y":0,"filas":0,"sep":100},"contorno":"doble","esquinas":"redondeadas","acabado":"brillo","anim":"brillo","forma":"circulo","unidad":"turno","url":"","pais":"54","prefijo":"tf_palaciostudio_67e6_","premios":{"regalo":10,"regaloTxt":"Un servicio de regalo","desc":5,"descTipo":"pct","pct":10,"descTxt":""},"firma":true,"momento":"termine tu turno","titular":"Cintia Buch","fecha":"17/12/2026","contacto":{"whatsapp":"5491144039048","whatsappVer":"11 4403-9048","mail":"","instagram":"palaciostudio_cb","web":"https://www.instagram.com/palaciostudio_cb/","webTxt":"Ver la web"},"pedirMail":"obligatorio","pedirCumple":"opcional","driveAdmin":true,"splashCol":null,"pagina":{"fondo":"tx-marmol","corte":"recto","heroDeco":"burbujas","encabezado":"claro","botones":"redondeados","recuadros":"blanco","entrada":"zoom","anchoInicio":"igual","encAlto":"normal","corteLinea":"fina","ambiente":"burbujas","encColor":"","fondoColor":"","nav":{"lugar":"debajo","inicio":"igual","estilo":"grandesc","fondo":"encabezado","forma":"pildora","efecto":"brillo","alin":"centro","tam":"normal","color":"resalte","letra":"sans"},"fotoTam":"chica","fotoForma":"","carTam":""},"nav":{"sinFila":false,"items":[{"k":"inicio","t":"Inicio","u":"../inicio/"},{"k":"info","t":"Información","u":"../inicio/#info"},{"k":"servicios","t":"Servicios","u":"../servicios/"},{"k":"tarjeta","t":"Tarjeta","u":"../tarjeta/"}],"actual":"servicios","entre":"transicion","enc":{"alto":"compacto","px":0}},"splashTexto":"","pie":{"pags":[{"t":"Inicio","u":"../inicio/"},{"t":"Información","u":"../inicio/#info"},{"t":"Servicios","u":"../servicios/"},{"t":"Tarjeta de cliente","u":"../tarjeta/"}],"col":[{"t":"Servicios","u":"../servicios/"},{"t":"Tarjeta de cliente","u":"../tarjeta/"}],"titulo":"Palacio Studio","legales":{"terminos":"\u003ch3>Términos y condiciones de uso\u003c/h3>\u003cp class=\"fecha\">Última actualización: 17 de diciembre de 2026\u003c/p>\u003ch4>1. Quiénes somos\u003c/h4>\u003cp>Palacio Studio es un emprendimiento de estética integral a cargo de Cintia Buch. Podés contactarnos por WhatsApp al 11 4403-9048 o por Instagram en @palaciostudio_cb.\u003c/p>\u003ch4>2. Uso del sitio\u003c/h4>\u003cp>Este sitio muestra nuestros servicios y precios y te ofrece una tarjeta de sellos. Al usarlo aceptás estos términos. Si no estás de acuerdo con alguno de ellos, te pedimos que no lo uses.\u003c/p>\u003ch4>3. Precios\u003c/h4>\u003cp>Los precios están expresados en pesos argentinos y son finales. Pueden cambiar sin previo aviso; se respeta el precio vigente al momento de confirmar la compra.\u003c/p>\u003ch4>4. Tarjeta de sellos\u003c/h4>\u003cp>La tarjeta es gratuita, personal e intransferible. Los sellos y premios no se cambian por dinero. Podemos modificar los premios para adelante; los que ya ganaste se respetan. Si el programa terminara, te avisamos con tiempo.\u003c/p>\u003ch4>5. Servicios y resultados\u003c/h4>\u003cp>Las fotos publicadas son ilustrativas y los resultados pueden variar según cada persona. Si tenés alguna condición de salud, alergia, estás embarazada o tomás alguna medicación, avisanos antes del servicio para cuidarte y, si hace falta, adaptarlo.\u003c/p>\u003ch4>6. Cambios, cancelaciones y arrepentimiento\u003c/h4>\u003cp>Si necesitás cambiar o cancelar un turno o un servicio, avisanos lo antes posible. Una vez prestado el servicio no aplica el derecho de revocación (art. 1116 del Código Civil y Comercial de la Nación).\u003c/p>\u003ch4>7. Reclamos\u003c/h4>\u003cp>Si tuviste algún problema, escribinos dentro de las 24 horas, en lo posible con una foto, y lo resolvemos. También podés acudir a \u003ca href=\"https://www.argentina.gob.ar/economia/industria-y-comercio/defensadelconsumidor\" target=\"_blank\" rel=\"noopener\">Defensa de las y los consumidores\u003c/a>, conforme a la Ley 24.240.\u003c/p>\u003ch4>8. Propiedad intelectual\u003c/h4>\u003cp>El nombre Palacio Studio, el logo, las ilustraciones, las fotos y los textos de este sitio pertenecen a Palacio Studio y no pueden usarse sin autorización.\u003c/p>\u003ch4>9. Cambios en estos términos\u003c/h4>\u003cp>Podemos actualizar estos términos en cualquier momento. La versión vigente es siempre la publicada en este sitio, con su fecha de actualización.\u003c/p>\u003ch4>10. Ley aplicable\u003c/h4>\u003cp>Estos términos se rigen por las leyes de la República Argentina.\u003c/p>","privacidad":"\u003ch3>Política de privacidad\u003c/h3>\u003cp class=\"fecha\">Última actualización: 17 de diciembre de 2026\u003c/p>\u003ch4>Qué datos usamos\u003c/h4>\u003cp>Este sitio no tiene registro de usuarios ni contraseñas.\u003c/p>\u003cp>Si te sumás a la tarjeta de sellos, nos dejás tu nombre, tu teléfono, el día y mes de tu cumpleaños y tu mail. Se guardan mientras uses la tarjeta o hasta que nos pidas la baja. Tu tarjeta se abre con un link personal («Mi tarjeta») que queda guardado en tu celular: conviene no compartirlo.\u003c/p>\u003ch4>Para qué los usamos\u003c/h4>\u003cp>Solo para atenderte: llevar tu tarjeta: contar tus sellos, avisarte de tus premios y saludarte en tu cumple. No los vendemos, no los cedemos a terceros y no los usamos para enviarte publicidad de otros.\u003c/p>\u003ch4>Dónde se guardan\u003c/h4>\u003cp>En un archivo privado de la cuenta de Google del negocio, sin acceso público, y viajan siempre por conexión segura (https).\u003c/p>\u003ch4>Servicios de terceros\u003c/h4>\u003cp>Los mensajes que nos mandás por WhatsApp o Instagram quedan sujetos a las políticas de privacidad de Meta. El sitio está alojado en GitHub Pages, puede mostrar un mapa de Google Maps y los datos se guardan en servicios de Google. Estos servicios pueden registrar datos técnicos de tu conexión, como la dirección IP, según sus propias políticas.\u003c/p>\u003ch4>Quién guarda tus datos\u003c/h4>\u003cp>Responsable de estos datos: Cintia Buch (Palacio Studio). Contacto: por WhatsApp al 11 4403-9048 o por Instagram en @palaciostudio_cb.\u003c/p>\u003cp>El sitio y su sistema los hace y los mantiene Jampert E. Juan — \u003ca href=\"https://www.instagram.com/nuv.ear/\" target=\"_blank\" rel=\"noopener\">@nuv.ear\u003c/a>, que solo accede a los datos para dar soporte técnico.\u003c/p>\u003ch4>Tus derechos\u003c/h4>\u003cp>Podés pedirnos en cualquier momento que te informemos, corrijamos o eliminemos tus datos, escribiéndonos por WhatsApp al 11 4403-9048 o por Instagram en @palaciostudio_cb, conforme a la Ley 25.326 de Protección de Datos Personales.\u003c/p>\u003cp>El titular de los datos personales tiene la facultad de ejercer el derecho de acceso a los mismos en forma gratuita a intervalos no inferiores a seis meses, salvo que se acredite un interés legítimo al efecto conforme lo establecido en el artículo 14, inciso 3 de la Ley N° 25.326. La Agencia de Acceso a la Información Pública, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.\u003c/p>","cookies":"\u003ch3>Política de cookies\u003c/h3>\u003cp class=\"fecha\">Última actualización: 17 de diciembre de 2026\u003c/p>\u003ch4>Qué son\u003c/h4>\u003cp>Las cookies son pequeños archivos que algunos sitios guardan en tu dispositivo para recordar información sobre tu visita.\u003c/p>\u003ch4>Cómo las usamos\u003c/h4>\u003cp>Usamos el almacenamiento de tu navegador, que funciona como las cookies, solo para agilizar tu experiencia: recordar tu tarjeta, que ya viste la pantalla de bienvenida y este aviso. Esos datos quedan en tu dispositivo y no nos llegan. No usamos cookies de análisis, publicidad ni seguimiento.\u003c/p>\u003ch4>Cookies de terceros\u003c/h4>\u003cp>Si se muestra un mapa, se carga desde Google Maps, que puede usar sus propias cookies según la \u003ca href=\"https://policies.google.com/technologies/cookies?hl=es\" target=\"_blank\" rel=\"noopener\">política de Google\u003c/a>.\u003c/p>\u003ch4>Sitios externos\u003c/h4>\u003cp>Si seguís un enlace a Instagram, Facebook, TikTok o WhatsApp, esos servicios pueden usar sus propias cookies según sus políticas. Podés administrarlas o borrarlas desde la configuración de tu navegador.\u003c/p>\u003ch4>Cambios\u003c/h4>\u003cp>Si en el futuro incorporamos cookies, por ejemplo para medir visitas, vamos a actualizar esta política y pedir tu consentimiento cuando corresponda.\u003c/p>"},"nosotros":null,"faq":[],"contacto":{"wa":"5491144039048","waVer":"11 4403-9048","mail":"","ig":"palaciostudio_cb"},"titular":"Cintia Buch","firma":true},"tarjetaUrl":"../tarjeta/","turnosUrl":"","menu":{"contenido":{"v":1,"titulo":"Nuestros servicios","bajada":"","nota":"","secciones":[{"id":"s-4t8zybqm","nombre":"Limpieza","nota":"","items":[{"id":"p-sfq5bwuc","nombre":"Limpieza Facial Profunda Con Microdermabrasión","desc":"• Elimina células muertas\n• Limpieza profunda de poros\n• Mejora la textura y el tono de la piel\n• Piel más luminosa, suave y saludable","precio":35000,"variantes":[],"etiquetas":["recomendado"],"agotado":false,"oculto":false,"dur":"45 minutos","dura":"","desde":false}]},{"id":"s-gbwd6aef","nombre":"Tratamientos Capilares","nota":"","items":[{"id":"p-eu2jya7z","nombre":"Nutrición Capilar","desc":"Tratamiento de reparación, fuerza y brillo.\n• Hidratación profunda\n• Repara la fibra capilar\n• Cabello más fuerte, suave y saludable","precio":null,"variantes":[],"etiquetas":["nuevo"],"agotado":false,"oculto":false,"dur":"1 h 20 m","dura":"Dura un mes","desde":false}]},{"id":"s-rhnkvkdp","nombre":"Servicio","nota":"Aclaración del servicio","items":[{"id":"p-fnm4w323","nombre":"Tratamiento","desc":"Descripción del mismo","precio":null,"variantes":[{"nombre":"Opcion 1","precio":10000},{"nombre":"Opcion 2","precio":20000},{"nombre":"Combo","precio":25000}],"etiquetas":["promo"],"agotado":false,"oculto":false,"dur":"Duración del turno","dura":"Duración del tratamiento","desde":false},{"id":"p-67kwdgvp","nombre":"Tratamiento 2","desc":"Descripcion","precio":15000,"variantes":[],"etiquetas":[],"agotado":true,"oculto":false,"dur":"Duración del turno","dura":"Duración del tratamiento","desde":false}]}]},"estilo":{"fondo":"pagina","desplegar":"no","seccion":"marco","items":"clasico","titulos":"centrado","indice":"ninguno","cabecera":"completa","tarjeta":"cinta","buscador":true,"etiquetas":true,"turnos":true},"moneda":"$","nombres":{"tab":"Servicios","titulo":"Nuestros servicios","el":"los servicios","ver":"Ver los servicios","buscar":"Buscar un servicio","item":"servicio","items":"servicios","tipo":"servicios"},"fotos":null,"fotosCat":{},"fotosPos":{},"carrito":null}}</script>
 <header class="hero" id="hero">
   <span id="heroLogo"></span>
   <p class="tagline rise" style="animation-delay:.06s" id="heroTag"></p>
@@ -1741,6 +1860,161 @@ function tfCursivas(raiz){
   });
 }
 
+/* =========================================================
+   17/12/2026 · lo común de todas las páginas publicadas:
+   carretes con el mouse, transición entre páginas, el pie (botones, Legales, contacto, firma),
+   la ventana de Legales (Términos, Privacidad, Cookies), el aviso de cookies y las ventanas de
+   «Nosotros» y «Preguntas frecuentes». Todo sale de C.pie (lo arma el editor: 28-pie.js).
+   ========================================================= */
+function tfEsc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+/* carretes: se arrastran con el mouse, tienen flechas en la compu y, si entran todas, quedan centradas */
+var TF_CARRETES = '.car-in, .fila-fotos, .tf-nav.nv-s-grandesc, .dias';
+function tfCarretes(raiz){
+  var fino = window.matchMedia && matchMedia('(pointer: fine)').matches;
+  Array.prototype.forEach.call((raiz || document).querySelectorAll(TF_CARRETES), function(el){
+    if(el.__tfCar) { tfCarCentrar(el); return; } el.__tfCar = true;
+    tfCarCentrar(el);
+    if(window.ResizeObserver) new ResizeObserver(function(){ tfCarCentrar(el); }).observe(el);
+    if(!fino) return;
+    // arrastrar con el mouse
+    var x0 = 0, s0 = 0, mov = false, abajo = false;
+    el.addEventListener('pointerdown', function(e){ if(e.pointerType !== 'mouse' || e.button) return; abajo = true; mov = false; x0 = e.clientX; s0 = el.scrollLeft; });
+    window.addEventListener('pointermove', function(e){ if(!abajo) return; var d = e.clientX - x0; if(!mov && Math.abs(d) > 5){ mov = true; el.classList.add('arrastrando'); } if(mov){ el.scrollLeft = s0 - d; e.preventDefault(); } });
+    window.addEventListener('pointerup', function(){ if(!abajo) return; abajo = false; if(mov){ el.classList.remove('arrastrando'); setTimeout(function(){ mov = false; }, 0); } });
+    el.addEventListener('click', function(e){ if(mov){ e.preventDefault(); e.stopPropagation(); } }, true);
+    el.addEventListener('dragstart', function(e){ e.preventDefault(); });
+    // flechas (solo si hay para mover)
+    if(el.classList.contains('dias') || el.classList.contains('tf-nav')) return;
+    var cont = el.parentNode; if(!cont || cont.querySelector(':scope > .tf-car-fl')) return;
+    if(getComputedStyle(cont).position === 'static') cont.style.position = 'relative';
+    ['izq', 'der'].forEach(function(lado){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'tf-car-fl ' + lado; b.setAttribute('aria-label', lado === 'izq' ? 'Anterior' : 'Siguiente');
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (lado === 'izq' ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6') + '"/></svg>';
+      b.onclick = function(){ el.scrollBy({ left: (lado === 'izq' ? -1 : 1) * Math.max(240, el.clientWidth * .8), behavior: 'smooth' }); };
+      cont.appendChild(b);
+    });
+    var pinta = function(){ var f = cont.querySelectorAll(':scope > .tf-car-fl'), hay = el.scrollWidth > el.clientWidth + 4; if(f.length < 2) return; f[0].hidden = !hay || el.scrollLeft < 8; f[1].hidden = !hay || el.scrollLeft + el.clientWidth > el.scrollWidth - 8; };
+    el.addEventListener('scroll', pinta, { passive: true }); window.addEventListener('resize', pinta); setTimeout(pinta, 300); pinta();
+  });
+}
+function tfCarCentrar(el){ var cabe = el.scrollWidth <= el.clientWidth + 2; el.classList.toggle('tf-car-centro', cabe); }
+
+/* transición entre páginas (distinta de la bienvenida): un velo del color de la página sube y la página nueva aparece */
+function tfTransicion(C){
+  var P = C.prefijo || 'tf_', N = C.nav || {}, root = document.documentElement;
+  var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.tfVelo = function(u){
+    if(quieto || C.vistaPrevia || N.entre === 'nada'){ location.href = u; return; }
+    try{ sessionStorage.setItem(P + 'velo', '1'); }catch(e){}
+    var v = document.createElement('div'); v.className = 'tf-velo sale'; document.body.appendChild(v); root.classList.add('tf-saliendo');
+    setTimeout(function(){ location.href = u; }, 380);
+    window.addEventListener('pageshow', function(ev){ if(ev.persisted){ v.remove(); root.classList.remove('tf-saliendo'); } });
+  };
+  var vino = false; try{ vino = sessionStorage.getItem(P + 'velo') === '1'; sessionStorage.removeItem(P + 'velo'); }catch(e){}
+  if(vino && !quieto){ var v = document.createElement('div'); v.className = 'tf-velo llega'; document.body.appendChild(v); root.classList.add('tf-llegando'); setTimeout(function(){ v.remove(); root.classList.remove('tf-llegando'); }, 900); }
+  // dentro del sitio (Inicio ↔ Información…): la misma idea, sin recargar
+  if(typeof window.tfIrPagina === 'function' && !window.tfIrPagina.__velo){
+    var ir0 = window.tfIrPagina;
+    window.tfIrPagina = function(id){
+      if(quieto || N.entre === 'nada'){ ir0(id); return; }
+      root.classList.add('tf-cambia');
+      setTimeout(function(){ ir0(id); root.classList.remove('tf-cambia'); root.classList.add('tf-entra'); setTimeout(function(){ root.classList.remove('tf-entra'); }, 520); }, 220);
+    };
+    window.tfIrPagina.__velo = true;
+  }
+}
+/* las ventanas (Legales, Nosotros, Preguntas frecuentes) */
+function tfVentana(html, cls){
+  var v = document.createElement('div'); v.className = 'tf-ven ' + (cls || ''); v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true');
+  v.innerHTML = '<div class="tf-ven-c">' + html + '</div>';
+  var antes = document.activeElement, cerrar = function(){ v.classList.add('fuera'); document.documentElement.classList.remove('tf-ven-on'); setTimeout(function(){ v.remove(); }, 260); document.removeEventListener('keydown', tecla); if(antes && antes.focus) antes.focus(); };
+  var tecla = function(e){ if(e.key === 'Escape') cerrar(); };
+  v.addEventListener('click', function(e){ if(e.target === v || e.target.closest('[data-cerrar]')) cerrar(); });
+  document.addEventListener('keydown', tecla);
+  document.body.appendChild(v); document.documentElement.classList.add('tf-ven-on');
+  var b = v.querySelector('[data-cerrar]'); if(b) b.focus();
+  return v;
+}
+function tfLegales(C, tab){
+  var L = (C.pie || {}).legales; if(!L) return;
+  var T = [['terminos', 'Términos'], ['privacidad', 'Privacidad'], ['cookies', 'Cookies']].filter(function(t){ return L[t[0]]; });
+  var v = tfVentana('<div class="tf-leg-cab"><div class="tf-leg-top"><h2>Legales</h2><button type="button" class="tf-ven-x" data-cerrar>Cerrar</button></div><div class="tf-leg-tabs" role="tablist">' +
+    T.map(function(t){ return '<button type="button" role="tab" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div></div><div class="tf-leg-body"></div>', 'tf-leg');
+  var body = v.querySelector('.tf-leg-body');
+  var pon = function(k){ Array.prototype.forEach.call(v.querySelectorAll('[data-tab]'), function(b){ var on = b.getAttribute('data-tab') === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }); body.innerHTML = '<article>' + L[k] + '</article>'; body.scrollTop = 0; };
+  Array.prototype.forEach.call(v.querySelectorAll('[data-tab]'), function(b){ b.onclick = function(){ pon(b.getAttribute('data-tab')); }; });
+  pon(tab && L[tab] ? tab : T[0][0]);
+}
+window.tfPopNosotros = null; window.tfPopFaq = null;
+/* el pie, igual en todas las páginas */
+function tfPie(C){
+  var F = C.pie; if(!F) return;
+  var pie = document.querySelector('footer.foot .foot-in'), PREV = !!C.vistaPrevia, aqui = location.pathname.replace(/[^\/]*$/, '');
+  tfCarretes(document); tfTransicion(C);
+  // carretes que se arman después (el sitio repinta al cambiar de página)
+  if(window.MutationObserver){ var mt = 0; new MutationObserver(function(){ clearTimeout(mt); mt = setTimeout(function(){ tfCarretes(document); }, 60); }).observe(document.body, { childList: true, subtree: true }); }
+  if(F.nosotros) window.tfPopNosotros = function(){ var N = F.nosotros;
+    tfVentana('<button type="button" class="tf-ven-x" data-cerrar>Cerrar</button><h2 class="tf-nos-t"><span class="in"><span>' + tfEsc(N.antes || 'Somos') + '</span> <b>' + tfEsc(N.nombre || C.nombre || '') + '</b></span></h2>' +
+      (N.foto ? '<figure class="tf-polar"><i class="tf-clips" aria-hidden="true"></i><img src="' + tfEsc(N.foto) + '" alt=""><figcaption>' + tfEsc(N.pie || '') + '</figcaption></figure>' : '') +
+      '<div class="tf-nos-tx">' + N.html + '</div>', 'tf-nos'); };
+  if(F.faq && F.faq.length) window.tfPopFaq = function(){
+    tfVentana('<button type="button" class="tf-ven-x" data-cerrar>Cerrar</button><h2 class="tf-faq-t">Preguntas frecuentes</h2><div class="tf-faq">' +
+      F.faq.map(function(x){ return '<details><summary>' + tfEsc(x.q) + '</summary><p>' + tfEsc(x.a).replace(/\n/g, '<br>') + '</p></details>'; }).join('') + '</div>', 'tf-faqv'); };
+  if(window.tfPopNosotros && typeof window.tfIrPagina === 'function'){
+    var irN = window.tfIrPagina; window.tfIrPagina = function(id){ if(id === 'nosotros'){ window.tfPopNosotros(); return; } irN(id); }; window.tfIrPagina.__velo = true;
+    if(location.hash === '#nosotros'){ try{ history.replaceState(null, '', location.pathname); }catch(e){} irN(''); setTimeout(window.tfPopNosotros, 400); }
+  }
+  if(!pie) return;
+  var ir = function(u){ return PREV ? '#' : u; }, h = '';
+  // los botones de abajo: las páginas (la actual no) + Legales
+  var bots = (F.pags || []).map(function(x){ return '<a class="tf-pb" href="' + tfEsc(ir(x.u)) + '" data-u="' + tfEsc(x.u) + '">' + tfEsc(x.t) + '</a>'; });
+  if(F.legales) bots.push('<button type="button" class="tf-pb" data-legal="terminos">Legales</button>');
+  h += '<nav class="tf-pbs" aria-label="Páginas">' + bots.join('') + '</nav>';
+  // columnas: el negocio y los legales
+  var col1 = (F.col || []).map(function(x){ return x.pop ? '<button type="button" data-pop="' + x.pop + '">' + tfEsc(x.t) + '</button>' : '<a href="' + tfEsc(ir(x.u)) + '">' + tfEsc(x.t) + '</a>'; });
+  var col2 = F.legales ? ['<button type="button" data-legal="terminos">Términos y condiciones</button>', '<button type="button" data-legal="privacidad">Privacidad</button>', '<button type="button" data-legal="cookies">Cookies</button>'] : [];
+  if(col1.length || col2.length) h += '<div class="tf-pcols">' + (col1.length ? '<div><h4>' + tfEsc(F.titulo || C.nombre || '') + '</h4>' + col1.join('') + '</div>' : '') + (col2.length ? '<div><h4>Legales</h4>' + col2.join('') + '</div>' : '') + '</div>';
+  var k = F.contacto || {}, con = [];
+  if(k.wa) con.push('<a href="' + tfEsc(ir('https://wa.me/' + k.wa)) + '" target="_blank" rel="noopener noreferrer">WhatsApp ' + tfEsc(k.waVer || '') + '</a>');
+  if(k.mail) con.push('<a href="' + tfEsc(ir('mailto:' + k.mail)) + '">' + tfEsc(k.mail) + '</a>');
+  if(k.ig) con.push('<a href="' + tfEsc(ir('https://www.instagram.com/' + k.ig + '/')) + '" target="_blank" rel="noopener noreferrer">@' + tfEsc(k.ig) + '</a>');
+  h += '<div class="tf-pcon">' + con.join('') + '</div>';
+  h += '<p class="tf-pcopy">© ' + new Date().getFullYear() + ' ' + tfEsc(C.nombre || '') + (F.titular ? ' by ' + tfEsc(F.titular) : '') + (F.firma !== false ? ' | <a href="https://www.instagram.com/nuv.ear/" target="_blank" rel="noopener noreferrer">@nuv.ear</a>' : '') + '</p>';
+  pie.innerHTML = h; pie.classList.add('tf-pie');
+  // la página en la que estás queda marcada (en el sitio cambia sin recargar)
+  var marcar = function(){
+    if(PREV) return;
+    var bs = Array.prototype.slice.call(pie.querySelectorAll('.tf-pb[data-u]')), act = window.tfPaginaActual || location.hash.replace(/^#/, '');
+    var info = bs.map(function(b){ var abs = null; try{ abs = new URL(b.getAttribute('data-u'), location.href); }catch(e){} return { b: b, mismo: !!abs && abs.pathname === location.pathname, h: abs ? abs.hash.replace(/^#/, '') : '' }; });
+    var hayH = info.some(function(x){ return x.mismo && x.h && x.h === act; });
+    info.forEach(function(x){ var on = x.mismo && (x.h ? x.h === act : !hayH); x.b.classList.toggle('on', on); if(on) x.b.setAttribute('aria-current', 'page'); else x.b.removeAttribute('aria-current'); });
+  };
+  marcar(); window.addEventListener('hashchange', marcar); window.addEventListener('popstate', marcar);
+  if(typeof window.tfIrPagina === 'function'){ var irM = window.tfIrPagina; window.tfIrPagina = function(id){ irM(id); setTimeout(marcar, 260); }; window.tfIrPagina.__velo = true; }
+  pie.addEventListener('click', function(e){
+    var lg = e.target.closest('[data-legal]'); if(lg){ tfLegales(C, lg.getAttribute('data-legal')); return; }
+    var pp = e.target.closest('[data-pop]'); if(pp){ var f = pp.getAttribute('data-pop') === 'nosotros' ? window.tfPopNosotros : window.tfPopFaq; if(f) f(); return; }
+    var a = e.target.closest('a[href]'); if(!a || PREV) { if(a && PREV) e.preventDefault(); return; }
+    var u = a.getAttribute('href'); if(/^(https?:|mailto:|tel:)/.test(u) || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    // dentro del mismo sitio: a una página interna sin recargar
+    var abs; try{ abs = new URL(u, location.href); }catch(er){ return; }
+    if(abs.pathname === location.pathname && abs.hash && typeof window.tfIrPagina === 'function'){ e.preventDefault(); window.tfIrPagina(abs.hash.slice(1)); return; }
+    if(window.tfVelo){ e.preventDefault(); window.tfVelo(u); }
+  });
+  // aviso de cookies (una vez)
+  var CK = (C.prefijo || 'tf_') + 'cookies';
+  var ya = false; try{ ya = localStorage.getItem(CK) === '1'; }catch(e){}
+  if(F.legales && !ya && !PREV){
+    setTimeout(function(){
+      var b = document.createElement('div'); b.className = 'tf-cook'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Aviso de cookies');
+      b.innerHTML = '<p>Al navegar por este sitio aceptás el uso de cookies para agilizar tu experiencia. <button type="button" class="tf-cook-mas">Más info</button></p><button type="button" class="tf-cook-ok">Aceptar</button>';
+      b.querySelector('.tf-cook-mas').onclick = function(){ tfLegales(C, 'cookies'); };
+      b.querySelector('.tf-cook-ok').onclick = function(){ try{ localStorage.setItem(CK, '1'); }catch(e){} b.classList.add('fuera'); setTimeout(function(){ b.remove(); }, 300); };
+      document.body.appendChild(b);
+    }, 2600);
+  }
+}
+
 /* Navegación entre las páginas públicas del sitio (Inicio, Sobre nosotros, Información, Menú, Tarjeta, Turnos).
    La usan tarjeta.html, menu.html y sitio.html. C.nav = { items:[{ k, t, u }], actual, entre: 'transicion' | 'splash' | 'nada' }.
    - Pone una fila de botones arriba del encabezado (#hero) si hay más de una página.
@@ -1753,10 +2027,12 @@ function tfNav(C, hero){
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   // llegó desde otra página del sitio: abre el círculo (la bienvenida, si toca, la decide splash.js)
   var vino = false; try{ vino = sessionStorage.getItem(P + 'nav-vino') === '1'; sessionStorage.removeItem(P + 'nav-vino'); }catch(e){}
-  if(vino && N.entre === 'transicion' && !quieto){
+  var conVelo = false; try{ conVelo = sessionStorage.getItem(P + 'velo') === '1'; }catch(e){}
+  if(vino && N.entre === 'transicion' && !quieto && !conVelo){
     var o = document.createElement('div'); o.className = 'tf-tr abre'; o.innerHTML = '<i></i>'; document.body.appendChild(o);
     setTimeout(function(){ o.remove(); }, 900);
   }
+  if(N.sinFila) document.documentElement.classList.add('sin-fila');
   if(PREVIA) tfPrevia(C, items);
   if(!hero || items.length < 2) return null;
   // estilo elegido en el editor (C.pagina.nav): dónde van, forma, efecto, alineación, tamaño, color y letra
@@ -1771,12 +2047,12 @@ function tfNav(C, hero){
   if(/^(encabezado|arriba)$/.test(E.lugar) && /^(botones|grandes)$/.test(E.estilo) && items.length - 1 > 3 && window.innerWidth < 640){ E.estilo = E.estilo === 'grandes' ? 'grandesc' : 'carrete'; cl = cl.filter(function(c){ return !/^nv-s-/.test(c); }); cl.push('nv-s-' + E.estilo); }
   var GR = /^(botones|grandes|grandesc)$/.test(E.estilo);   // botones como los del encabezado o los grandes del Inicio
   var nav = document.createElement('nav'); nav.className = cl.join(' '); nav.setAttribute('aria-label', 'Páginas');
-  // los botones (grandes o como los del encabezado) llevan a las OTRAS páginas: la actual no va
+  // los botones: todas las páginas, la actual marcada (no se puede tocar)
   nav.innerHTML = items.map(function(x){
     var t = esc(String(x.t).replace(/\*/g, '')), on = x.k === N.actual ? ' class="on" aria-current="page"' : '', h = esc(PREVIA && !/^#/.test(x.u) ? '#' : x.u);
     if(E.estilo === 'botones') t = tfIcono(x.k) + '<span>' + t + '</span>';
     else if(GR) t = '<span class="nv-ic">' + tfIcono(x.k) + '</span><span class="nv-tx"><b>' + t + '</b>' + (TF_SUB[x.k] ? '<small>' + TF_SUB[x.k] + '</small>' : '') + '</span><svg class="nv-fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
-    return '<a href="' + h + '" data-k="' + esc(x.k) + '"' + on + (GR && x.k === N.actual ? ' hidden' : '') + '>' + t + '</a>';
+    return '<a href="' + h + '" data-k="' + esc(x.k) + '"' + on + '>' + t + '</a>';   // (17/12: la actual también va, marcada: así los botones quedan en el mismo lugar en todas las páginas)
   }).join('');
   if(E.lugar === 'debajo') hero.parentNode.insertBefore(nav, hero.nextSibling);
   else if(E.lugar === 'fija') hero.parentNode.insertBefore(nav, hero);
@@ -1839,7 +2115,7 @@ function tfNav(C, hero){
   // al cambiar de página adentro del sitio (sin recargar): se marca la nueva y, en los botones, se esconde
   window.tfNavActual = function(k){
     N.actual = k;
-    Array.prototype.forEach.call(nav.children, function(a){ var on = a.getAttribute('data-k') === k; a.classList.toggle('on', on); if(on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); if(GR) a.hidden = on; });
+    Array.prototype.forEach.call(nav.children, function(a){ var on = a.getAttribute('data-k') === k; a.classList.toggle('on', on); if(on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if(tog){ var it = items.filter(function(x){ return x.k === k; })[0]; if(it) tog.querySelector('span').textContent = String(it.t).replace(/\*/g, ''); }
     medir();
   };
@@ -1857,6 +2133,7 @@ function tfNav(C, hero){
   return nav;
   function tfIr(u, x, y){
     try{ sessionStorage.setItem(P + 'nav-vino', '1'); }catch(e){}
+    if(window.tfVelo){ window.tfVelo(u); return; }   // (17/12: la transición nueva, pagina.js)
     if(N.entre !== 'transicion' || quieto){ location.href = u; return; }
     var o = document.createElement('div'); o.className = 'tf-tr cierra'; o.style.setProperty('--x', (x || innerWidth / 2) + 'px'); o.style.setProperty('--y', (y || 60) + 'px'); o.innerHTML = '<i></i>';
     document.body.appendChild(o);
@@ -1879,6 +2156,7 @@ function tfNavLink(C, a){
     if(C.vistaPrevia){ e.preventDefault(); return; }
     var P = C.prefijo || 'tf_', N = C.nav || {};
     try{ sessionStorage.setItem(P + 'nav-vino', '1'); }catch(er){}
+    if(window.tfVelo){ e.preventDefault(); window.tfVelo(u); return; }
     if(N.entre !== 'transicion' || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
     e.preventDefault();
     var o = document.createElement('div'); o.className = 'tf-tr cierra'; o.style.setProperty('--x', e.clientX + 'px'); o.style.setProperty('--y', e.clientY + 'px'); o.innerHTML = '<i></i>';
@@ -2717,6 +2995,7 @@ var FID = (function(){
     if(!datos || JSON.stringify([datos.menu, datos.cfg, datos.ts]) !== JSON.stringify([o.menu, o.cfg, o.ts])){ var y = window.scrollY; pintar(o); window.scrollTo(0, y); }
   }).catch(function(){ if(!datos) pintar(inicial); });
   window.__menu = { datos: function(){ return datos; }, pintar: pintar };
+  try{ tfPie(C); }catch(e){ if(window.console) console.error(e); }   // pie común, legales, cookies, transición y carretes (pagina.js)
 })();
 </script>
 </body>
